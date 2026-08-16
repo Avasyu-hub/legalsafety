@@ -1,4 +1,4 @@
-"""OpenRouter client for structured Legal DNA LLM extraction."""
+"""OpenRouter client for LLM calls: Legal DNA extraction and procedure step generation."""
 import json
 import os
 from pathlib import Path
@@ -31,56 +31,127 @@ def _content_from_response(body: dict) -> str:
     try:
         content = body["choices"][0]["message"]["content"]
     except (KeyError, IndexError, TypeError) as exc:
-        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="OpenRouter returned an unexpected response shape") from exc
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="OpenRouter returned an unexpected response shape",
+        ) from exc
     if not isinstance(content, str) or not content.strip():
-        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="OpenRouter returned an empty model response")
-    # Models occasionally wrap otherwise-valid JSON in a Markdown code fence.
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="OpenRouter returned an empty model response",
+        )
     content = content.strip()
     if content.startswith("```") and content.endswith("```"):
         content = content.split("\n", 1)[-1].rsplit("```", 1)[0].strip()
     return content
 
 
-async def generate_legal_dna(system_prompt: str, user_prompt: str) -> LegalDNAResponse:
-    """Request one JSON-only Legal DNA response and validate its complete schema."""
-    print(f"[openrouter] generate_legal_dna invoked (model={OPENROUTER_MODEL})")
+async def _post_to_openrouter(
+    system_prompt: str,
+    user_prompt: str,
+    x_title: str = "Nyaya360",
+) -> str:
+    """Make one OpenRouter request and return the raw content string."""
+    print(f"[openrouter] POST /api/v1/chat/completions (model={OPENROUTER_MODEL})")
     api_key = os.getenv("OPENROUTER_API_KEY")
     if not api_key:
         print("[openrouter] OPENROUTER_API_KEY is not configured")
-        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="OPENROUTER_API_KEY is not configured")
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="OPENROUTER_API_KEY is not configured",
+        )
 
     payload = {
         "model": OPENROUTER_MODEL,
-        "messages": [{"role": "system", "content": system_prompt}, {"role": "user", "content": user_prompt}],
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ],
         "temperature": 0,
         "response_format": {"type": "json_object"},
     }
-    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json", "X-Title": "Nyaya360 Legal DNA"}
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "X-Title": x_title,
+    }
     try:
-        print("[openrouter] POST /api/v1/chat/completions")
         async with httpx.AsyncClient(timeout=httpx.Timeout(75.0, connect=15.0)) as client:
             response = await client.post(OPENROUTER_CHAT_URL, headers=headers, json=payload)
     except httpx.TimeoutException as exc:
         print("[openrouter] request timed out")
-        raise HTTPException(status_code=status.HTTP_504_GATEWAY_TIMEOUT, detail="OpenRouter request timed out; please try again") from exc
+        raise HTTPException(
+            status_code=status.HTTP_504_GATEWAY_TIMEOUT,
+            detail="OpenRouter request timed out; please try again",
+        ) from exc
     except httpx.HTTPError as exc:
         print(f"[openrouter] request failed: {type(exc).__name__}")
-        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="Could not reach OpenRouter") from exc
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Could not reach OpenRouter",
+        ) from exc
 
     print(f"[openrouter] response status={response.status_code}")
-
     if response.status_code == status.HTTP_429_TOO_MANY_REQUESTS:
-        raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail="OpenRouter free-tier rate limit or daily request cap reached; please try again later")
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="OpenRouter free-tier rate limit reached; please try again later",
+        )
     if response.status_code in {status.HTTP_401_UNAUTHORIZED, status.HTTP_403_FORBIDDEN}:
-        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="OpenRouter API key was rejected or is unavailable")
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="OpenRouter API key was rejected or is unavailable",
+        )
     if response.status_code >= 400:
-        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="OpenRouter could not complete the Legal DNA request")
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="OpenRouter could not complete the request",
+        )
 
+    return _content_from_response(response.json())
+
+
+async def generate_legal_dna(system_prompt: str, user_prompt: str) -> LegalDNAResponse:
+    """Request one JSON-only Legal DNA response and validate its complete schema."""
+    print(f"[openrouter] generate_legal_dna invoked (model={OPENROUTER_MODEL})")
     try:
-        content = _content_from_response(response.json())
+        content = await _post_to_openrouter(system_prompt, user_prompt, x_title="Nyaya360 Legal DNA")
         result = LegalDNAResponse.model_validate_json(content)
         print("[openrouter] response JSON validated against LegalDNAResponse")
         return result
     except (ValueError, ValidationError, json.JSONDecodeError) as exc:
         print(f"[openrouter] invalid model JSON: {type(exc).__name__}")
-        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="OpenRouter returned invalid Legal DNA JSON; please try again") from exc
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="OpenRouter returned invalid Legal DNA JSON; please try again",
+        ) from exc
+
+
+async def generate_procedure_steps(system_prompt: str, user_prompt: str) -> list[dict]:
+    """Request a JSON array of procedure steps and return as a raw list of dicts.
+
+    Validation into ProcedureStep models is done by the caller (service layer)
+    to keep this function schema-agnostic and easily testable via mocking.
+    """
+    print("[openrouter] generate_procedure_steps invoked")
+    try:
+        content = await _post_to_openrouter(
+            system_prompt, user_prompt, x_title="Nyaya360 Justice Router"
+        )
+        # The model must return either a bare JSON array or {"steps": [...]}
+        parsed = json.loads(content)
+        if isinstance(parsed, list):
+            return parsed
+        if isinstance(parsed, dict):
+            # Accept {"steps": [...]} or {"procedureSteps": [...]}
+            for key in ("steps", "procedureSteps", "procedure_steps"):
+                if key in parsed and isinstance(parsed[key], list):
+                    return parsed[key]
+        print("[openrouter] generate_procedure_steps: unexpected shape, returning empty")
+        return []
+    except (ValueError, json.JSONDecodeError) as exc:
+        print(f"[openrouter] generate_procedure_steps JSON error: {type(exc).__name__}")
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="OpenRouter returned invalid procedure steps JSON; please try again",
+        ) from exc
