@@ -2,7 +2,8 @@ from pathlib import Path
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile, status
 
-from app.models.legal_dna import Language, LegalDNAResponse, TextLegalDNARequest
+from app.models.legal_dna import ConfirmedLegalDNAResponse, Language, LegalDNAConfirmRequest, LegalDNAResponse, TextLegalDNARequest
+from app.services.confirmation import confirm_legal_dna
 from app.services.extraction import extract_legal_dna
 from app.services.stt import transcribe_audio
 
@@ -14,7 +15,22 @@ MAX_AUDIO_BYTES = 25 * 1024 * 1024
 
 @router.post("/text", response_model=LegalDNAResponse)
 async def legal_dna_from_text(payload: TextLegalDNARequest) -> LegalDNAResponse:
-    return extract_legal_dna(payload.userStory, payload.language)
+    return await extract_legal_dna(payload.userStory, payload.language)
+
+
+@router.post(
+    "/confirm",
+    response_model=ConfirmedLegalDNAResponse,
+    summary="Confirm and enrich an extracted Legal DNA record",
+    description=(
+        "Accepts the complete LegalDNAResponse returned by extraction plus answers keyed by its "
+        "missingData questions. The LLM merges supported answers into the structured case and their "
+        "resolved questions are removed from missingData. The response is marked confirmed and is "
+        "ready to pass unchanged to the Rights Radar module."
+    ),
+)
+async def confirm_extracted_legal_dna(payload: LegalDNAConfirmRequest) -> ConfirmedLegalDNAResponse:
+    return await confirm_legal_dna(payload)
 
 
 @router.post("/voice", response_model=LegalDNAResponse)
@@ -31,4 +47,4 @@ async def legal_dna_from_voice(
     if len(content) > MAX_AUDIO_BYTES:
         raise HTTPException(status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, detail="Audio file exceeds the 25 MB upload limit")
     transcript = await transcribe_audio(audio.filename or f"audio{suffix}", content, audio.content_type, language)
-    return extract_legal_dna(transcript, language, transcribed_text=transcript)
+    return await extract_legal_dna(transcript, language, transcribed_text=transcript)

@@ -1,8 +1,9 @@
 # Nyaya360 Legal DNA API
 
 Backend-only FastAPI module that turns an unstructured legal story (text or voice)
-into a structured Legal DNA summary. Voice uses Sarvam's Saaras v3 REST speech-to-text
-API; its synchronous endpoint is intended for clips up to 30 seconds.
+into a structured Legal DNA summary using NVIDIA Nemotron 3 Ultra through OpenRouter's
+free tier. Voice uses Sarvam's Saaras v3 REST speech-to-text API; its synchronous endpoint
+is intended for clips up to 30 seconds.
 
 ## Setup and run
 
@@ -12,7 +13,10 @@ API; its synchronous endpoint is intended for clips up to 30 seconds.
    python -m pip install -r requirements.txt
    ```
 
-2. Keep `SARVAM_API_KEY=...` in the existing `.env` file. It is ignored by Git.
+2. Keep `OPENROUTER_API_KEY=...` (and `SARVAM_API_KEY=...` for voice) in the existing `.env` file. It is ignored by Git.
+
+   The selected free model is `nvidia/nemotron-3-ultra-550b-a55b:free`. Free-tier capacity
+   is rate-limited and should not receive confidential personal data; see OpenRouter's model page.
 
 3. Start the server from the repository root:
 
@@ -41,4 +45,68 @@ curl -X POST http://127.0.0.1:8000/api/legal-dna/voice \
   -F "language=hinglish"
 ```
 
-Run the text tests with `pytest`.
+## Confirm extracted Legal DNA
+
+`POST /api/legal-dna/confirm` accepts the full JSON returned by `/text` or `/voice`,
+plus an `answers` object keyed by the questions in `missingData`. It intelligently merges
+answers into the structured fields, removes resolved questions from `missingData`, and
+returns the same Legal DNA fields with `confirmed: true`. This confirmed payload is the
+handoff contract for the Rights Radar module.
+
+Request body:
+
+```json
+{
+  "disputeType": "consumer complaint",
+  "disputeTypeConfidence": "high",
+  "claimant": "Anita Sharma",
+  "claimantConfidence": "high",
+  "respondent": "Unknown",
+  "respondentConfidence": "low",
+  "amount": null,
+  "amountConfidence": "low",
+  "keyEvents": [],
+  "currentStatus": "Case status is not clearly stated.",
+  "currentStatusConfidence": "low",
+  "missingData": ["Respondent's identity", "Monetary amount or relief sought"],
+  "detectedLanguage": "en",
+  "transcribedText": null,
+  "answers": {
+    "Respondent's identity": "the seller's Instagram handle is @xyzshop",
+    "Monetary amount or relief sought": "Rs. 15,000 refund"
+  }
+}
+```
+
+Response body:
+
+```json
+{
+  "disputeType": "consumer complaint",
+  "disputeTypeConfidence": "high",
+  "claimant": "Anita Sharma",
+  "claimantConfidence": "high",
+  "respondent": "@xyzshop",
+  "respondentConfidence": "high",
+  "amount": 15000.0,
+  "amountConfidence": "high",
+  "keyEvents": [],
+  "currentStatus": "Case status is not clearly stated.",
+  "currentStatusConfidence": "low",
+  "missingData": [],
+  "detectedLanguage": "en",
+  "transcribedText": null,
+  "confirmed": true
+}
+```
+
+Run the live OpenRouter integration tests with `pytest`. They require a valid API key and can
+be rate-limited by OpenRouter's free daily request cap.
+
+## Automatically proceed to Rights Radar
+
+`POST /api/case/proceed` is the automatic frontend path after the user clicks
+**Go Ahead**. Send it the exact same body as `/api/legal-dna/confirm`. It first
+confirms and merges the case, then evaluates Rights Radar with that confirmed case.
+The response contains both `confirmedCase` and `rightsAnalysis` (`rights` and
+`uncertaintyFlags`). If confirmation fails, Rights Radar is not run.

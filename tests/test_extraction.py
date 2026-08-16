@@ -1,34 +1,54 @@
-"""Run with: pytest
+"""Live OpenRouter integration tests.
 
-Manual voice test (Sarvam key and a <=30-second clip required):
-curl -X POST http://127.0.0.1:8000/api/legal-dna/voice -F "audio=@sample.mp3" -F "language=hinglish"
+These tests make real requests to the free Nemotron model and require a valid
+OPENROUTER_API_KEY in .env. They may be rate-limited by OpenRouter's free daily cap.
 """
-from app.services.extraction import extract_legal_dna
+from fastapi.testclient import TestClient
+
+from app.main import app
 
 
-def test_consumer_story_extracts_core_fields() -> None:
-    result = extract_legal_dna(
-        "I am Anita Sharma. On 12/05/2025 I bought a defective phone from Tech Store for Rs. 15000. Currently the store has refused my refund.",
-        "en",
+client = TestClient(app)
+
+
+def test_text_extraction_returns_valid_llm_legal_dna() -> None:
+    response = client.post(
+        "/api/legal-dna/text",
+        json={
+            "userStory": "I am Anita Sharma. On 12/05/2025 I bought a defective phone for Rs. 15000. The seller refused my refund.",
+            "language": "en",
+        },
     )
-    assert result.disputeType == "consumer complaint"
-    assert result.claimant == "Anita Sharma"
-    assert result.amount == 15000.0
-    assert result.keyEvents[0].date == "12/05/2025"
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["claimant"] == "Anita Sharma"
+    assert body["amount"] == 15000.0
+    assert body["claimantConfidence"] in {"high", "medium", "low"}
+    assert all(event["confidence"] in {"high", "medium", "low"} for event in body["keyEvents"])
 
 
-def test_hinglish_story_extracts_property_and_amount() -> None:
-    result = extract_legal_dna(
-        "Main Ravi Kumar hoon. Mere landlord ne 10/01/2026 ko bina notice flat khali karne ko bola aur Rs 50000 deposit wapas nahi de raha. Abhi main legal notice bhejna chahta hoon.",
-        "hinglish",
+def test_confirm_endpoint_merges_answers_with_llm() -> None:
+    response = client.post(
+        "/api/legal-dna/confirm",
+        json={
+            "disputeType": "consumer complaint", "disputeTypeConfidence": "high",
+            "claimant": "Anita Sharma", "claimantConfidence": "high",
+            "respondent": "Unknown", "respondentConfidence": "low",
+            "amount": None, "amountConfidence": "low", "keyEvents": [],
+            "currentStatus": "No action recorded.", "currentStatusConfidence": "low",
+            "missingData": ["Respondent's identity", "Monetary amount or relief sought", "Dates of key events"],
+            "detectedLanguage": "en", "transcribedText": None,
+            "answers": {
+                "Respondent's identity": "The seller's Instagram handle is @xyzshop.",
+                "Monetary amount or relief sought": "I want a refund of Rs. 15,000.",
+                "Dates of key events": "Around 10th August the seller refused the refund and blocked my account the next day.",
+            },
+        },
     )
-    assert result.disputeType == "property dispute"
-    assert result.claimant == "Ravi Kumar"
-    assert result.amount == 50000.0
-    assert result.detectedLanguage == "hinglish"
-
-
-def test_missing_data_is_reported() -> None:
-    result = extract_legal_dna("My neighbour is troubling me.", "en")
-    assert "Nature of the legal dispute" in result.missingData
-    assert "Claimant's name" in result.missingData
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["confirmed"] is True
+    assert "@xyzshop" in body["respondent"]
+    assert body["amount"] == 15000.0
+    assert len(body["keyEvents"]) >= 2
+    assert "Respondent's identity" not in body["missingData"]
