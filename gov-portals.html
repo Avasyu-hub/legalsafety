@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Verified Government Legal Portals — Juris Path</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Google Fonts & Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#fdf9ef",
+            "surface-bright": "#fdf9ef",
+            "outline": "#74777d",
+            "error": "#ba1a1a",
+            "primary-container": "#0f1c2c",
+            "surface-variant": "#e6e2d8",
+            "secondary-fixed": "#d1e4ff",
+            "secondary-container": "#c2dcff",
+            "surface-container": "#f1eee4",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#0f1c2c",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#4f3e00",
+            "surface-container-high": "#ece8de",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#2f4865",
+            "on-error": "#ffffff",
+            "on-primary-container": "#778598",
+            "inverse-primary": "#bac8dc",
+            "surface-dim": "#dddad0",
+            "on-surface": "#1c1c16",
+            "secondary-fixed-dim": "#afc9ea",
+            "primary": "#000000",
+            "error-container": "#ffdad6",
+            "inverse-surface": "#31312a",
+            "tertiary-fixed": "#ffe088",
+            "on-background": "#1c1c16",
+            "on-tertiary-fixed-variant": "#574500",
+            "primary-fixed": "#d6e4f9",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#44474c",
+            "outline-variant": "#c4c6cc",
+            "on-tertiary-fixed": "#241a00",
+            "tertiary-container": "#cca730",
+            "surface-container-low": "#f7f3e9",
+            "on-secondary-container": "#48617e",
+            "tertiary": "#735c00",
+            "surface": "#fdf9ef",
+            "primary-fixed-dim": "#bac8dc",
+            "tertiary-fixed-dim": "#e9c349",
+            "secondary": "#47607e",
+            "on-primary-fixed-variant": "#3a4859",
+            "surface-tint": "#525f71",
+            "inverse-on-surface": "#f4f0e6",
+            "on-secondary-fixed": "#001d36",
+            "surface-container-highest": "#e6e2d8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "container-max": "1280px",
+            "margin-desktop": "64px",
+            "margin-mobile": "16px",
+            "gutter": "24px",
+            "unit": "8px"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter", "sans-serif"],
+            "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
+            "label-caps": ["Inter", "sans-serif"],
+            "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "display": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-md": ["Plus Jakarta Sans", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css?v=4.0">
+  <style>
+    .portal-card {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .portal-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -6px rgba(15, 28, 44, 0.1);
+    }
+    .filter-btn.active {
+      background-color: #0f1c2c;
+      color: #ffffff;
+      border-color: #0f1c2c;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-tertiary selection:text-on-tertiary min-h-screen flex flex-col justify-between">
+
+  <!-- ================================================================= -->
+  <!-- 1. TOP NAVIGATION -->
+  <!-- ================================================================= -->
+  <nav class="sticky top-0 w-full z-40 bg-background/95 backdrop-blur-md border-b border-outline-variant/20 transition-all duration-300">
+    <div class="flex justify-between items-center h-20 px-6 md:px-16 max-w-container-max mx-auto">
+      <a class="flex items-center gap-3 group" href="index.html">
+        <img alt="Juris Path Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmo0n9t6mvONTXr99Gw0fr8zcov6K1EncHTgssADPU4aiJE7SQriYt6tkRaDYFIrPnRkm8qSy-GlhlaPwspLxoTLnt6_Ann0HskVZYC1zF3MO5Dzf7xOb0tIDa5rElHy5ZaZj3aHohyK1DMb5BdQbh2TCkbQ1uEmXY7e_CidOAU3IE5YH_dIFGETKksjzp8uDlJ5OtGxJxRgDz7fZfuQiZ4LccTlPhvQ6ZZ1894xtYqQ4evSWLGAS_">
+        <span class="font-headline-md text-headline-md font-bold text-tertiary dark:text-tertiary-fixed-dim">Juris Path</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="index.html#how-it-works">How It Works</a>
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="features.html">Features</a>
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-tertiary font-bold border-b-2 border-tertiary pb-1" href="gov-portals.html">Gov Portals</a>
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="evidence-vault.html">Evidence Vault</a>
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="advocate.html">Advocate</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <a class="bg-tertiary-container hover:bg-tertiary text-on-tertiary-container hover:text-on-tertiary px-6 py-2.5 rounded font-label-caps text-label-caps transition-colors duration-300 font-semibold shadow-sm text-xs" href="describe-problem.html">
+          Describe Problem
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================================================================= -->
+  <!-- 2. DIRECT REDRESSAL HERO & CASE-MATCHED GOV BANNER -->
+  <!-- ================================================================= -->
+  <header class="py-12 section-gold-ambient border-b border-outline-variant/15 relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-6 md:px-8 space-y-6">
+      
+      <div class="text-center sm:text-left space-y-2">
+        <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-900 px-3.5 py-1 rounded-full text-xs font-bold font-label-caps uppercase tracking-wider border border-emerald-300">
+          <span class="material-symbols-outlined text-[16px]">verified</span>
+          <span>Official Government of India Redressal Portals</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl text-primary-container font-extrabold tracking-tight">
+          File &amp; Resolve Disputes on Verified Government Sites
+        </h1>
+        <p class="font-body-lg text-secondary text-sm sm:text-base max-w-3xl leading-relaxed">
+          Direct access to statutory dispute tribunals, consumer commissions, cybercrime complaint portals, and labor conciliation forums maintained by Union and State ministries.
+        </p>
+      </div>
+
+      <!-- Advocate Bond Gatekeeper Banner -->
+      <div id="advocateBondGateBox" class="p-4 sm:p-5 rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-200 text-amber-900 flex items-center justify-center flex-shrink-0 font-bold">
+            <span class="material-symbols-outlined text-xl" id="bondGateIcon">history_edu</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <strong class="text-xs sm:text-sm font-bold text-amber-900" id="bondGateTitle">Statutory Advocate Bond Required</strong>
+              <span id="bondGatePill" class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-200 text-amber-900 uppercase">Verification Pending</span>
+            </div>
+            <p class="text-xs text-amber-900/80 leading-relaxed" id="bondGateDesc">
+              Before submitting formal notices or petitions on government portals, an advocate must review your case summary and sign the legal merit bond.
+            </p>
+          </div>
+        </div>
+        <a href="advocate.html" id="bondGateBtn" class="px-4 py-2 rounded-xl bg-primary-container hover:bg-primary-dark text-white font-label-caps text-xs font-bold uppercase transition-all flex items-center gap-1.5 flex-shrink-0 shadow">
+          <span>Sign / View Bond</span>
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+      </div>
+
+      <!-- Case-Matched Recommendation Card -->
+      <div id="matchedGovBox" class="p-6 rounded-3xl bg-gradient-to-r from-primary-container to-[#1a2f48] text-white border-2 border-tertiary-brass/50 shadow-xl space-y-4">
+        <div class="flex items-center justify-between gap-4 flex-wrap">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-bold font-label-caps text-[11px] uppercase">
+              ★ Matched to Your Active Case
+            </span>
+            <span class="text-xs text-surface-variant/80" id="matchedCaseRef">Case JP-829104 (Tenancy &amp; Security Deposit)</span>
+          </div>
+          <span class="text-xs font-mono text-emerald-400 font-bold flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Official Portal Live</span>
+          </span>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-1.5 flex-1">
+            <h2 class="font-headline-md text-xl sm:text-2xl font-bold text-white">
+              e-Daakhil Portal — Consumer Disputes Redressal Commission
+            </h2>
+            <p class="text-xs sm:text-sm text-surface-variant/90 leading-relaxed">
+              Official portal developed by National Informatics Centre (NIC) for filing online complaints for security deposit recovery, builder deficiency, and merchant disputes. ₹0 fee for claims under ₹5 Lakh.
+            </p>
+          </div>
+          
+          <div class="flex items-center gap-3 flex-shrink-0">
+            <button onclick="copyGovAutofill()" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-label-caps text-xs font-bold uppercase transition-all flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-base">content_copy</span>
+              <span>Copy Form Data</span>
+            </button>
+            <a href="https://edaakhil.nic.in" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-gradient-to-r from-tertiary-container to-tertiary-fixed text-on-tertiary-container hover:from-tertiary hover:to-tertiary-container hover:text-white font-label-caps text-xs font-extrabold uppercase tracking-wider shadow-lg transition-all flex items-center gap-1.5 transform hover:-translate-y-0.5">
+              <span>Launch e-Daakhil</span>
+              <span class="material-symbols-outlined text-base">open_in_new</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================================================================= -->
+  <!-- 3. PORTAL DIRECTORY & CATEGORY FILTERS -->
+  <!-- ================================================================= -->
+  <main class="w-full py-10 px-4 sm:px-6 md:px-8 max-w-5xl mx-auto flex-1 space-y-8">
+    
+    <!-- Category Filter Tabs -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+      <button onclick="filterPortals('all')" class="filter-btn active px-4 py-2 rounded-full border border-outline-variant/40 text-xs font-bold font-label-caps uppercase transition-all flex-shrink-0">
+        All Portals (7)
+      </button>
+      <button onclick="filterPortals('consumer')" class="filter-btn px-4 py-2 rounded-full border border-outline-variant/40 bg-surface text-secondary hover:bg-surface-container text-xs font-bold font-label-caps uppercase transition-all flex-shrink-0">
+        Consumer &amp; Tenancy
+      </button>
+      <button onclick="filterPortals('cyber')" class="filter-btn px-4 py-2 rounded-full border border-outline-variant/40 bg-surface text-secondary hover:bg-surface-container text-xs font-bold font-label-caps uppercase transition-all flex-shrink-0">
+        Cyber &amp; Financial Fraud
+      </button>
+      <button onclick="filterPortals('labour')" class="filter-btn px-4 py-2 rounded-full border border-outline-variant/40 bg-surface text-secondary hover:bg-surface-container text-xs font-bold font-label-caps uppercase transition-all flex-shrink-0">
+        Labour &amp; Wages
+      </button>
+      <button onclick="filterPortals('courts')" class="filter-btn px-4 py-2 rounded-full border border-outline-variant/40 bg-surface text-secondary hover:bg-surface-container text-xs font-bold font-label-caps uppercase transition-all flex-shrink-0">
+        Courts &amp; Legal Aid (NALSA)
+      </button>
+      <button onclick="filterPortals('grievance')" class="filter-btn px-4 py-2 rounded-full border border-outline-variant/40 bg-surface text-secondary hover:bg-surface-container text-xs font-bold font-label-caps uppercase transition-all flex-shrink-0">
+        Public Grievance (CPGRAMS)
+      </button>
+    </div>
+
+    <!-- Portal Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="portalsContainer">
+
+      <!-- 1. e-Daakhil -->
+      <div class="portal-card p-6 rounded-3xl bg-white border-2 border-outline-variant/40 space-y-4 flex flex-col justify-between" data-cat="consumer">
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-1.5 text-emerald-800 text-[11px] font-bold font-label-caps uppercase mb-1">
+                <span class="material-symbols-outlined text-sm text-emerald-600">verified</span>
+                <span>edaakhil.nic.in • Dept. of Consumer Affairs</span>
+              </div>
+              <h3 class="font-headline-md text-lg font-bold text-primary-container">
+                e-Daakhil (Consumer Commission)
+              </h3>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-surface-container text-secondary text-[10px] font-bold font-label-caps uppercase">
+              Consumer / Rent
+            </span>
+          </div>
+
+          <p class="text-xs text-secondary leading-relaxed">
+            Filing platform for District, State, and National Consumer Disputes Redressal Commissions. Covers security deposit recovery, defective products, deficient professional services, and builder fraud.
+          </p>
+
+          <div class="p-3 bg-surface-container-low rounded-xl text-[11px] text-secondary space-y-1 border border-outline-variant/20">
+            <div>• <strong>Court Fee:</strong> ₹0 for claims up to ₹5 Lakh</div>
+            <div>• <strong>Documents Needed:</strong> Proof of payment, 15-day notice, lease agreement</div>
+            <div>• <strong>Average Disposal:</strong> 60–90 Days</div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3 border-t border-outline-variant/20">
+          <span class="text-[11px] text-outline font-mono">NIC Managed</span>
+          <a href="https://edaakhil.nic.in" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-tertiary-container hover:bg-tertiary text-on-tertiary-container hover:text-white font-label-caps text-xs font-bold uppercase transition-all flex items-center gap-1">
+            <span>Open Portal</span>
+            <span class="material-symbols-outlined text-sm">open_in_new</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. National Cybercrime Reporting Portal -->
+      <div class="portal-card p-6 rounded-3xl bg-white border-2 border-outline-variant/40 space-y-4 flex flex-col justify-between" data-cat="cyber">
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-1.5 text-emerald-800 text-[11px] font-bold font-label-caps uppercase mb-1">
+                <span class="material-symbols-outlined text-sm text-emerald-600">verified</span>
+                <span>cybercrime.gov.in • Ministry of Home Affairs</span>
+              </div>
+              <h3 class="font-headline-md text-lg font-bold text-primary-container">
+                National Cyber Crime Portal &amp; 1930 Helpline
+              </h3>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-surface-container text-secondary text-[10px] font-bold font-label-caps uppercase">
+              Cyber &amp; Fraud
+            </span>
+          </div>
+
+          <p class="text-xs text-secondary leading-relaxed">
+            Centralized portal to lodge complaints for financial fraud (UPI scams, credit card fraud, unauthorized debit) and cybercrime against women/children. Direct freeze coordination with banks.
+          </p>
+
+          <div class="p-3 bg-surface-container-low rounded-xl text-[11px] text-secondary space-y-1 border border-outline-variant/20">
+            <div>• <strong>Emergency Helpline:</strong> Dial 1930 within 2 hours for transaction freeze</div>
+            <div>• <strong>Documents Needed:</strong> Bank statement, UTR number, scammer phone number / screenshots</div>
+            <div>• <strong>Fee:</strong> Free (₹0)</div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3 border-t border-outline-variant/20">
+          <span class="text-[11px] text-outline font-mono">MHA Verified</span>
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-tertiary-container hover:bg-tertiary text-on-tertiary-container hover:text-white font-label-caps text-xs font-bold uppercase transition-all flex items-center gap-1">
+            <span>Open Portal</span>
+            <span class="material-symbols-outlined text-sm">open_in_new</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. e-Courts & NALSA Legal Aid -->
+      <div class="portal-card p-6 rounded-3xl bg-white border-2 border-outline-variant/40 space-y-4 flex flex-col justify-between" data-cat="courts">
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-1.5 text-emerald-800 text-[11px] font-bold font-label-caps uppercase mb-1">
+                <span class="material-symbols-outlined text-sm text-emerald-600">verified</span>
+                <span>nalsa.gov.in / ecourts.gov.in • Supreme Court e-Committee</span>
+              </div>
+              <h3 class="font-headline-md text-lg font-bold text-primary-container">
+                NALSA Free Legal Aid &amp; e-Courts Services
+              </h3>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-surface-container text-secondary text-[10px] font-bold font-label-caps uppercase">
+              Courts &amp; Legal Aid
+            </span>
+          </div>
+
+          <p class="text-xs text-secondary leading-relaxed">
+            Apply online for a 100% free government legal aid advocate under Section 12 of the Legal Services Authorities Act (for women, SC/ST, and citizens with income under specified state thresholds).
+          </p>
+
+          <div class="p-3 bg-surface-container-low rounded-xl text-[11px] text-secondary space-y-1 border border-outline-variant/20">
+            <div>• <strong>Eligibility:</strong> Women, children, disabled persons, annual income &lt; ₹3L</div>
+            <div>• <strong>Services:</strong> Free court lawyer assigned within 7 days</div>
+            <div>• <strong>Fee:</strong> Free (₹0)</div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3 border-t border-outline-variant/20">
+          <span class="text-[11px] text-outline font-mono">NALSA Portal</span>
+          <a href="https://nalsa.gov.in" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-tertiary-container hover:bg-tertiary text-on-tertiary-container hover:text-white font-label-caps text-xs font-bold uppercase transition-all flex items-center gap-1">
+            <span>Open Portal</span>
+            <span class="material-symbols-outlined text-sm">open_in_new</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4. CPGRAMS (Centralized Public Grievance Portal) -->
+      <div class="portal-card p-6 rounded-3xl bg-white border-2 border-outline-variant/40 space-y-4 flex flex-col justify-between" data-cat="grievance">
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-1.5 text-emerald-800 text-[11px] font-bold font-label-caps uppercase mb-1">
+                <span class="material-symbols-outlined text-sm text-emerald-600">verified</span>
+                <span>pgportal.gov.in • DARPG, Govt of India</span>
+              </div>
+              <h3 class="font-headline-md text-lg font-bold text-primary-container">
+                CPGRAMS Public Grievance Redressal
+              </h3>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-surface-container text-secondary text-[10px] font-bold font-label-caps uppercase">
+              Govt &amp; Banking
+            </span>
+          </div>
+
+          <p class="text-xs text-secondary leading-relaxed">
+            Centralized grievance portal connecting 85+ Union Ministries, Nationalized Banks (RBI escalation), Insurance Ombudsman (IRDAI), EPFO, and Passport offices for fast administrative redressal.
+          </p>
+
+          <div class="p-3 bg-surface-container-low rounded-xl text-[11px] text-secondary space-y-1 border border-outline-variant/20">
+            <div>• <strong>Mandated Resolution:</strong> 30 Days statutory deadline for government officer reply</div>
+            <div>• <strong>Scope:</strong> Banking disputes, insurance claim rejection, PF settlement</div>
+            <div>• <strong>Fee:</strong> Free (₹0)</div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3 border-t border-outline-variant/20">
+          <span class="text-[11px] text-outline font-mono">DARPG Verified</span>
+          <a href="https://pgportal.gov.in" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-tertiary-container hover:bg-tertiary text-on-tertiary-container hover:text-white font-label-caps text-xs font-bold uppercase transition-all flex items-center gap-1">
+            <span>Open Portal</span>
+            <span class="material-symbols-outlined text-sm">open_in_new</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 5. Samadhan Portal (Labour & Wages) -->
+      <div class="portal-card p-6 rounded-3xl bg-white border-2 border-outline-variant/40 space-y-4 flex flex-col justify-between" data-cat="labour">
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-1.5 text-emerald-800 text-[11px] font-bold font-label-caps uppercase mb-1">
+                <span class="material-symbols-outlined text-sm text-emerald-600">verified</span>
+                <span>samadhan.labour.gov.in • Ministry of Labour</span>
+              </div>
+              <h3 class="font-headline-md text-lg font-bold text-primary-container">
+                SAMADHAN Portal (Labour &amp; Unpaid Wages)
+              </h3>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-surface-container text-secondary text-[10px] font-bold font-label-caps uppercase">
+              Labour &amp; Employment
+            </span>
+          </div>
+
+          <p class="text-xs text-secondary leading-relaxed">
+            Conciliation portal for employees facing unpaid salary, delayed gratuity, wrongful termination, or severance disputes. Directly triggers conciliation summons to employer.
+          </p>
+
+          <div class="p-3 bg-surface-container-low rounded-xl text-[11px] text-secondary space-y-1 border border-outline-variant/20">
+            <div>• <strong>Authority:</strong> Regional Labour Commissioner (Central / State)</div>
+            <div>• <strong>Documents Needed:</strong> Appointment letter, pay slips, resignation email</div>
+            <div>• <strong>Fee:</strong> Free (₹0)</div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3 border-t border-outline-variant/20">
+          <span class="text-[11px] text-outline font-mono">Labour Ministry</span>
+          <a href="https://samadhan.labour.gov.in" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-tertiary-container hover:bg-tertiary text-on-tertiary-container hover:text-white font-label-caps text-xs font-bold uppercase transition-all flex items-center gap-1">
+            <span>Open Portal</span>
+            <span class="material-symbols-outlined text-sm">open_in_new</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 6. RTI Online -->
+      <div class="portal-card p-6 rounded-3xl bg-white border-2 border-outline-variant/40 space-y-4 flex flex-col justify-between" data-cat="grievance">
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-1.5 text-emerald-800 text-[11px] font-bold font-label-caps uppercase mb-1">
+                <span class="material-symbols-outlined text-sm text-emerald-600">verified</span>
+                <span>rtionline.gov.in • DoPT, Govt of India</span>
+              </div>
+              <h3 class="font-headline-md text-lg font-bold text-primary-container">
+                RTI Online (Right to Information Portal)
+              </h3>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-surface-container text-secondary text-[10px] font-bold font-label-caps uppercase">
+              RTI &amp; Records
+            </span>
+          </div>
+
+          <p class="text-xs text-secondary leading-relaxed">
+            Submit statutory Right to Information (RTI) applications to unearth government file notations, municipal building permits, public land titles, and exam evaluation records.
+          </p>
+
+          <div class="p-3 bg-surface-container-low rounded-xl text-[11px] text-secondary space-y-1 border border-outline-variant/20">
+            <div>• <strong>Statutory Deadline:</strong> 30 Days for Public Information Officer reply</div>
+            <div>• <strong>Fee:</strong> ₹10 per application (Free for BPL cardholders)</div>
+            <div>• <strong>First Appeal:</strong> Free within 30 days if unanswered</div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3 border-t border-outline-variant/20">
+          <span class="text-[11px] text-outline font-mono">DoPT Portal</span>
+          <a href="https://rtionline.gov.in" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-tertiary-container hover:bg-tertiary text-on-tertiary-container hover:text-white font-label-caps text-xs font-bold uppercase transition-all flex items-center gap-1">
+            <span>Open Portal</span>
+            <span class="material-symbols-outlined text-sm">open_in_new</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary-container dark:bg-black w-full py-8 border-t border-white/10 text-xs text-surface-variant/70 text-center mt-12">
+    <div class="max-w-container-max mx-auto px-6">
+      © 2026 Juris Path. Confidential Legal Action &amp; Dispute Redressal Platform.
+    </div>
+  </footer>
+
+  <script>
+    function filterPortals(cat) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const cards = document.querySelectorAll('.portal-card');
+      cards.forEach(card => {
+        if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function copyGovAutofill() {
+      const storedCase = localStorage.getItem('juris_confirmed_case') || sessionStorage.getItem('juris_confirmed_case') || localStorage.getItem('juris_temp_case');
+      let c = { caseId: "JP-829104", disputeTitle: "Tenancy Deposit Recovery", amount: "₹20,000", claimant: "Tenant", respondent: "Landlord" };
+      if (storedCase) {
+        try { c = JSON.parse(storedCase); } catch(e) {}
+      }
+
+      const isSigned = localStorage.getItem('juris_advocate_signed') === 'true';
+      const bondSerial = localStorage.getItem('juris_bond_serial') || 'BOND-DEL-2026-8921';
+      const advName = localStorage.getItem('juris_advocate_name') || 'Adv. Rajeshwari Sen';
+      const advBar = localStorage.getItem('juris_advocate_bar') || 'D/2941/2014';
+
+      let advocateCitation = isSigned 
+        ? `\nADVOCATE ENDORSEMENT & BOND: Certified under ${bondSerial} by ${advName} (Bar Reg: ${advBar}). Legal merit vetted under Advocates Act, 1961.`
+        : `\nADVOCATE BOND STATUS: Pending Advocate Digital Signature (Required for Commission listing).`;
+
+      const formatted = `COMPLAINANT: ${c.claimant || 'Tenant'}\nOPPOSITE PARTY: ${c.respondent || 'Landlord'}\nDISPUTE: ${c.disputeTitle || 'Security Deposit Recovery'}\nTOTAL CLAIM AMOUNT: ${c.amount || '₹20,000'}\nGROUNDS: Unlawful retention of security deposit despite clean flat handover under Section 73 Indian Contract Act.\nDEMAND NOTICE SERVED: 15-Day Statutory Notice Dispatched.${advocateCitation}`;
+      
+      navigator.clipboard.writeText(formatted).then(() => {
+        alert('Case data & Advocate Bond citation formatted and copied! You can paste it directly into the portal complaint form description box.');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const storedCase = localStorage.getItem('juris_confirmed_case') || sessionStorage.getItem('juris_confirmed_case') || localStorage.getItem('juris_temp_case');
+      if (storedCase) {
+        try {
+          const c = JSON.parse(storedCase);
+          if (c.caseId) document.getElementById('matchedCaseRef').textContent = `Case ${c.caseId} (${c.disputeTitle || 'Tenancy & Security Deposit'})`;
+        } catch(e) {}
+      }
+
+      // Check Advocate Bond Status
+      if (localStorage.getItem('juris_advocate_signed') === 'true') {
+        const bondSerial = localStorage.getItem('juris_bond_serial') || 'BOND-DEL-2026-8921';
+        const advName = localStorage.getItem('juris_advocate_name') || 'Adv. Rajeshwari Sen';
+        
+        const gateBox = document.getElementById('advocateBondGateBox');
+        gateBox.className = 'p-4 sm:p-5 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-emerald-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm';
+        
+        document.getElementById('bondGateIcon').textContent = 'verified';
+        document.getElementById('bondGateTitle').textContent = `Advocate Bond Order Active: ${bondSerial}`;
+        document.getElementById('bondGatePill').className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 uppercase';
+        document.getElementById('bondGatePill').textContent = 'Bond Affixed ✓';
+        document.getElementById('bondGateDesc').textContent = `Case endorsed by ${advName}. Statutory 15-day notice and portal submission are authorized.`;
+        document.getElementById('bondGateBtn').textContent = 'View Bond Order';
+      }
+    });
+  </script>
+</body>
+</html>

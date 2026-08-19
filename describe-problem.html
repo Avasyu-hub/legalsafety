@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Describe Your Problem — Juris Path</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Google Fonts & Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Bengali:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#fdf9ef",
+            "surface-bright": "#fdf9ef",
+            "outline": "#74777d",
+            "error": "#ba1a1a",
+            "primary-container": "#0f1c2c",
+            "surface-variant": "#e6e2d8",
+            "secondary-fixed": "#d1e4ff",
+            "secondary-container": "#c2dcff",
+            "surface-container": "#f1eee4",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#0f1c2c",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#4f3e00",
+            "surface-container-high": "#ece8de",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#2f4865",
+            "on-error": "#ffffff",
+            "on-primary-container": "#778598",
+            "inverse-primary": "#bac8dc",
+            "surface-dim": "#dddad0",
+            "on-surface": "#1c1c16",
+            "secondary-fixed-dim": "#afc9ea",
+            "primary": "#000000",
+            "error-container": "#ffdad6",
+            "inverse-surface": "#31312a",
+            "tertiary-fixed": "#ffe088",
+            "on-background": "#1c1c16",
+            "on-tertiary-fixed-variant": "#574500",
+            "primary-fixed": "#d6e4f9",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#44474c",
+            "outline-variant": "#c4c6cc",
+            "on-tertiary-fixed": "#241a00",
+            "tertiary-container": "#cca730",
+            "surface-container-low": "#f7f3e9",
+            "on-secondary-container": "#48617e",
+            "tertiary": "#735c00",
+            "surface": "#fdf9ef",
+            "primary-fixed-dim": "#bac8dc",
+            "tertiary-fixed-dim": "#e9c349",
+            "secondary": "#47607e",
+            "on-primary-fixed-variant": "#3a4859",
+            "surface-tint": "#525f71",
+            "inverse-on-surface": "#f4f0e6",
+            "on-secondary-fixed": "#001d36",
+            "surface-container-highest": "#e6e2d8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "container-max": "1280px",
+            "margin-desktop": "64px",
+            "margin-mobile": "16px",
+            "gutter": "24px",
+            "unit": "8px"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter", "Noto Sans Devanagari", "Noto Sans Bengali", "sans-serif"],
+            "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
+            "label-caps": ["Inter", "sans-serif"],
+            "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "display": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-md": ["Plus Jakarta Sans", "sans-serif"],
+            "body-md": ["Inter", "Noto Sans Devanagari", "Noto Sans Bengali", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css?v=2.2">
+  <style>
+    .pulse-mic {
+      animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(204, 167, 48, 0.7); }
+      70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(204, 167, 48, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(204, 167, 48, 0); }
+    }
+    .wave-bar {
+      width: 4px;
+      height: 16px;
+      background-color: #cca730;
+      border-radius: 2px;
+      animation: wave-anim 1s ease-in-out infinite alternate;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.2s; height: 26px; }
+    .wave-bar:nth-child(3) { animation-delay: 0.4s; height: 18px; }
+    .wave-bar:nth-child(4) { animation-delay: 0.6s; height: 30px; }
+    .wave-bar:nth-child(5) { animation-delay: 0.8s; height: 14px; }
+    @keyframes wave-anim {
+      0% { transform: scaleY(0.4); }
+      100% { transform: scaleY(1.4); }
+    }
+    .chip-btn {
+      transition: all 0.2s ease;
+    }
+    .chip-btn:hover {
+      background-color: #f1eee4;
+      border-color: #cca730;
+      transform: translateY(-1px);
+    }
+    .chip-btn:active {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-tertiary selection:text-on-tertiary min-h-screen flex flex-col justify-between">
+
+  <!-- Top Navigation Bar -->
+  <nav class="sticky top-0 w-full z-50 bg-background/95 backdrop-blur-md border-b border-outline-variant/20 transition-all duration-300">
+    <div class="flex justify-between items-center h-20 px-6 md:px-16 max-w-container-max mx-auto">
+      <a class="flex items-center gap-3 group" href="index.html" onclick="handleLogoTripleTap(event)">
+        <img alt="Juris Path Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmo0n9t6mvONTXr99Gw0fr8zcov6K1EncHTgssADPU4aiJE7SQriYt6tkRaDYFIrPnRkm8qSy-GlhlaPwspLxoTLnt6_Ann0HskVZYC1zF3MO5Dzf7xOb0tIDa5rElHy5ZaZj3aHohyK1DMb5BdQbh2TCkbQ1uEmXY7e_CidOAU3IE5YH_dIFGETKksjzp8uDlJ5OtGxJxRgDz7fZfuQiZ4LccTlPhvQ6ZZ1894xtYqQ4evSWLGAS_">
+        <span class="font-headline-md text-headline-md font-bold text-tertiary dark:text-tertiary-fixed-dim">Juris Path</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="index.html#how-it-works">How It Works</a>
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="features.html">Features</a>
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="gov-portals.html">Gov Portals</a>
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="evidence-vault.html">Evidence Vault</a>
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="advocate.html">Advocate</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <div id="userProfileTag" class="hidden flex items-center gap-2 px-3 py-1.5 rounded-full bg-tertiary-container/15 border border-tertiary-brass/30 text-xs font-bold text-tertiary">
+          <span class="material-symbols-outlined text-[16px]">account_circle</span>
+          <span id="userNameDisplay">Logged In</span>
+          <button onclick="logoutUser()" class="ml-1 text-[11px] text-rose-600 hover:underline">Logout</button>
+        </div>
+        <a class="text-xs font-bold text-secondary hover:text-tertiary font-label-caps uppercase" href="index.html">← Back to Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Intake Experience -->
+  <main class="w-full py-12 md:py-16 px-4 md:px-8 max-w-4xl mx-auto flex-1">
+    
+    <!-- 1. INTAKE INPUT VIEW -->
+    <div id="intakeSection" class="space-y-8">
+      
+      <!-- Reassuring Header -->
+      <div class="text-center space-y-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold font-label-caps uppercase tracking-wider text-tertiary bg-tertiary-container/15 border border-tertiary-brass/30">
+          <span class="material-symbols-outlined text-[15px]">lock</span>
+          <span>Private &amp; Confidential Intake</span>
+        </span>
+        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl text-primary-container font-extrabold tracking-tight" id="mainHeading">
+          Tell us what happened — in your own words.
+        </h1>
+        <p class="font-body-lg text-secondary text-base sm:text-lg max-w-2xl mx-auto" id="subHeading">
+          No legal terms needed. Simply describe your situation, and our AI will extract your Legal DNA and show you the exact path forward.
+        </p>
+      </div>
+
+      <!-- Language Selector Pills (Visible & Accessible) -->
+      <div class="flex items-center justify-center gap-2 flex-wrap pt-2">
+        <span class="text-xs font-bold text-secondary font-label-caps uppercase mr-1">Language / भाषा:</span>
+        <button onclick="setLanguage('en')" id="lang-en" class="px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-primary-container text-white shadow-sm">English</button>
+        <button onclick="setLanguage('hi')" id="lang-hi" class="px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-surface-container border border-outline-variant/30 text-secondary hover:border-tertiary">हिंदी (Hindi)</button>
+        <button onclick="setLanguage('bn')" id="lang-bn" class="px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-surface-container border border-outline-variant/30 text-secondary hover:border-tertiary">বাংলা (Bengali)</button>
+        <button onclick="setLanguage('hinglish')" id="lang-hinglish" class="px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-surface-container border border-outline-variant/30 text-secondary hover:border-tertiary">Hinglish</button>
+      </div>
+
+      <!-- Primary Input Box with NyayaVoice Mic -->
+      <div class="bg-surface border-2 border-tertiary-brass/40 rounded-2xl p-4 sm:p-6 shadow-lg relative focus-within:border-tertiary transition-all bg-gradient-to-b from-white to-surface-container-low/40">
+        
+        <div class="relative">
+          <textarea 
+            id="problemText" 
+            rows="7" 
+            oninput="handleInput(this.value)"
+            class="w-full bg-transparent border-none p-2 sm:p-3 text-base sm:text-lg text-primary-container placeholder:text-outline/60 focus:ring-0 outline-none resize-none leading-relaxed" 
+            placeholder="My landlord isn't returning my ₹20,000 security deposit even though I moved out in March and left the apartment in clean condition. He is now avoiding my calls and making excuses..."></textarea>
+          
+          <!-- Waveform Recording Bar (Hidden by default) -->
+          <div id="recordingWave" class="hidden absolute inset-0 bg-white/95 backdrop-blur-sm rounded-xl flex flex-col items-center justify-center gap-3 z-20">
+            <div class="flex items-center gap-1.5 h-10">
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+            </div>
+            <p class="text-xs font-bold text-tertiary font-label-caps uppercase tracking-wider animate-pulse" id="voiceStatusText">
+              Listening... Speak in English, Hindi, or Bengali
+            </p>
+            <button onclick="stopVoiceRecording()" class="mt-2 text-xs text-rose-600 hover:text-rose-800 font-bold underline">
+              Tap here to finish speaking
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Actions Row: Mic Button, Word Count, and Confidence Cue -->
+        <div class="pt-4 border-t border-outline-variant/20 flex flex-wrap items-center justify-between gap-3">
+          
+          <!-- Microphone Button -->
+          <button 
+            type="button" 
+            onclick="toggleVoiceRecording()" 
+            id="micBtn"
+            class="inline-flex items-center gap-2.5 bg-tertiary-container/20 hover:bg-tertiary-container/40 text-tertiary px-4 py-2 rounded-xl text-xs font-bold transition-all border border-tertiary-brass/40 shadow-sm group cursor-pointer">
+            <span class="material-symbols-outlined text-[20px] text-tertiary group-hover:scale-110 transition-transform">mic</span>
+            <span id="micLabel">Speak Your Story</span>
+          </button>
+
+          <!-- Input counter & hint -->
+          <div class="flex items-center gap-3 text-xs text-secondary">
+            <span id="charCount" class="font-medium">0 words</span>
+            <span class="hidden sm:inline text-outline-variant">•</span>
+            <span class="hidden sm:inline text-xs text-secondary font-medium">Just speak or type normally</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Quick Start Situation Chips -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-tertiary text-sm">lightbulb</span>
+          <span class="text-xs font-bold text-secondary font-label-caps uppercase tracking-wider" id="quickStartLabel">
+            Or choose a common situation to get started:
+          </span>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5" id="chipsContainer">
+          <!-- Quick Chips populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Submit CTA Button -->
+      <div class="text-center pt-2">
+        <button 
+          id="analyzeBtn" 
+          onclick="startAnalysis()" 
+          disabled
+          class="w-full sm:w-auto min-w-[280px] bg-gradient-to-r from-tertiary-container to-tertiary-fixed text-on-tertiary-container px-10 py-4.5 rounded-xl font-label-caps text-sm font-extrabold tracking-wider transition-all duration-300 shadow-lg disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transform hover:-translate-y-0.5 hover:shadow-xl">
+          Analyze My Problem →
+        </button>
+        <p class="text-xs text-secondary mt-3">
+          🔒 Your story is analyzed securely. Nothing is filed without your explicit confirmation.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 2. REAL-TIME PIPELINE PROCESSING ANIMATION (Hidden initially) -->
+    <div id="processingSection" class="hidden py-16 text-center space-y-8 max-w-lg mx-auto">
+      <div class="w-20 h-20 rounded-2xl bg-tertiary-container/20 border-2 border-tertiary-brass/50 mx-auto flex items-center justify-center shadow-lg relative">
+        <span class="material-symbols-outlined text-4xl text-tertiary animate-spin" style="animation-duration: 3s;">psychology</span>
+        <div class="absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white animate-ping"></div>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-headline-md text-2xl text-primary-container font-extrabold" id="stepTitle">Reading your story...</h2>
+        <p class="text-sm text-secondary" id="stepSub">Understanding key facts, dates, and parties involved</p>
+      </div>
+
+      <!-- Step Pipeline Tracker -->
+      <div class="bg-surface border border-tertiary-brass/30 rounded-xl p-6 text-left space-y-3.5 shadow-sm">
+        <div class="flex items-center gap-3 text-xs font-semibold text-primary-container" id="pipe1">
+          <span class="material-symbols-outlined text-base text-emerald-600">check_circle</span>
+          <span>1. Reading unstructured description</span>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold text-secondary" id="pipe2">
+          <span class="material-symbols-outlined text-base text-outline">radio_button_unchecked</span>
+          <span>2. Identifying dispute category &amp; jurisdiction</span>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold text-secondary" id="pipe3">
+          <span class="material-symbols-outlined text-base text-outline">radio_button_unchecked</span>
+          <span>3. Extracting timeline, monetary claims &amp; parties</span>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold text-secondary" id="pipe4">
+          <span class="material-symbols-outlined text-base text-outline">radio_button_unchecked</span>
+          <span>4. Checking critical unknowns &amp; missing exhibits</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. EXTRACTED LEGAL DNA RESULTS PROFILE (Hidden initially) -->
+    <div id="resultsSection" class="hidden space-y-8">
+      
+      <!-- Top Success Alert -->
+      <div class="bg-emerald-50 border border-emerald-300 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-2xl">verified</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-emerald-950 text-base">Legal DNA Generated Successfully</h3>
+            <p class="text-xs text-emerald-800">Your plain-language story has been converted into a structured legal claim profile.</p>
+          </div>
+        </div>
+        <button onclick="resetIntake()" class="text-xs font-bold text-emerald-800 hover:underline font-label-caps uppercase">
+          ← Edit Description
+        </button>
+      </div>
+
+      <!-- Legal DNA Dossier Card -->
+      <div class="bg-surface border-2 border-tertiary-brass/50 rounded-2xl p-6 sm:p-8 shadow-md space-y-8 bg-gradient-to-b from-white to-surface-container-low/30">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-outline-variant/20">
+          <div>
+            <span class="text-xs font-bold text-tertiary font-label-caps uppercase tracking-wider">STRUCTURED CASE PROFILE</span>
+            <h2 class="font-headline-lg text-2xl sm:text-3xl text-primary-container font-extrabold mt-1" id="resDisputeTitle">
+              Tenancy Dispute &amp; Security Deposit Recovery
+            </h2>
+          </div>
+          <span class="self-start sm:self-auto bg-tertiary-container/20 text-tertiary font-bold text-xs px-3.5 py-1.5 rounded-full font-label-caps uppercase border border-tertiary-brass/40" id="resStatusBadge">
+            Pre-Litigation Stage
+          </span>
+        </div>
+
+        <!-- 4-Column Grid: Parties, Amount, and Legal Category -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/20">
+            <span class="text-[11px] font-bold text-secondary font-label-caps uppercase block mb-1">Claimant (You)</span>
+            <span class="font-bold text-primary-container text-sm" id="resClaimant">Tenant (Individual)</span>
+          </div>
+          <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/20">
+            <span class="text-[11px] font-bold text-secondary font-label-caps uppercase block mb-1">Respondent</span>
+            <span class="font-bold text-primary-container text-sm" id="resRespondent">Landlord / Property Owner</span>
+          </div>
+          <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/20">
+            <span class="text-[11px] font-bold text-secondary font-label-caps uppercase block mb-1">Estimated Claim</span>
+            <span class="font-extrabold text-tertiary text-base" id="resAmount">₹20,000</span>
+          </div>
+          <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/20">
+            <span class="text-[11px] font-bold text-secondary font-label-caps uppercase block mb-1">Jurisdiction Forum</span>
+            <span class="font-bold text-primary-container text-sm" id="resForum">Rent Authority / Consumer Forum</span>
+          </div>
+        </div>
+
+        <!-- Extracted Key Events Timeline -->
+        <div class="space-y-3">
+          <h4 class="font-bold text-primary-container text-sm font-label-caps uppercase tracking-wider flex items-center gap-2">
+            <span class="material-symbols-outlined text-base text-tertiary">timeline</span>
+            <span>Extracted Events Timeline</span>
+          </h4>
+          <div class="space-y-2.5 text-xs text-secondary" id="resTimeline">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Critical Unknowns / Missing Info Box (Gentle Prompt) -->
+        <div class="p-6 rounded-xl bg-amber-50/80 border-2 border-amber-300/80 space-y-4">
+          <div class="flex items-center gap-2 text-amber-950 font-bold text-sm">
+            <span class="material-symbols-outlined text-amber-700">help</span>
+            <span>Critical Details Needed to Strengthen Your Case:</span>
+          </div>
+          <p class="text-xs text-amber-900 leading-relaxed" id="resUnknownsText">
+            Our analysis detected that a few key details are missing from your story. Answering these will allow us to accurately calculate statutory limitation periods:
+          </p>
+          <div class="space-y-2" id="unknownsQuestions">
+            <div class="p-3 bg-white/80 rounded-lg border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <span class="font-medium text-primary-container">1. Do you have a copy of the written rent agreement or lease?</span>
+              <div class="flex gap-2">
+                <button class="px-3 py-1 bg-tertiary-container text-on-tertiary-container rounded font-bold text-xs hover:bg-tertiary hover:text-white">Yes, I have it</button>
+                <button class="px-3 py-1 bg-surface border border-outline-variant/40 rounded font-bold text-xs text-secondary">No / Oral agreement</button>
+              </div>
+            </div>
+            <div class="p-3 bg-white/80 rounded-lg border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <span class="font-medium text-primary-container">2. Did you send a written message (WhatsApp/Email) asking for the refund?</span>
+              <div class="flex gap-2">
+                <button class="px-3 py-1 bg-tertiary-container text-on-tertiary-container rounded font-bold text-xs hover:bg-tertiary hover:text-white">Yes, sent proof</button>
+                <button class="px-3 py-1 bg-surface border border-outline-variant/40 rounded font-bold text-xs text-secondary">Only phone calls</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Action Options -->
+        <div class="pt-4 border-t border-outline-variant/20 flex flex-wrap gap-4 justify-between items-center">
+          <a href="evidence-vault.html" class="inline-flex items-center gap-2 bg-surface border border-tertiary-brass/60 hover:bg-tertiary-brass/10 text-primary-container px-6 py-3.5 rounded-xl font-label-caps text-xs font-bold transition-all">
+            <span class="material-symbols-outlined text-[18px] text-tertiary">inventory_2</span>
+            <span>Upload Exhibits to Evidence Vault</span>
+          </a>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="features.html" class="inline-flex items-center gap-2 bg-surface-container hover:bg-surface-variant text-secondary px-6 py-3.5 rounded-xl font-label-caps text-xs font-bold transition-all">
+              <span>View Rights &amp; Law Precedents</span>
+            </a>
+            <a href="index.html#how-it-works" class="inline-flex items-center gap-2 bg-gradient-to-r from-tertiary-container to-tertiary-fixed text-on-tertiary-container hover:from-tertiary hover:to-tertiary-container hover:text-white px-7 py-3.5 rounded-xl font-label-caps text-xs font-bold transition-all shadow-md">
+              <span class="material-symbols-outlined text-[18px]">support_agent</span>
+              <span>Connect with Verified Advocate →</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary-container dark:bg-black w-full py-10 border-t border-white/10 mt-16 text-xs text-surface-variant/70">
+    <div class="max-w-container-max mx-auto px-6 md:px-16 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-headline-md font-bold text-tertiary-fixed">Juris Path</span>
+        <span>• Everyday Legal Protection Platform</span>
+      </div>
+      <p>© 2026 Juris Path. Your privacy and communications are protected under strict client confidentiality.</p>
+    </div>
+  </footer>
+
+  <!-- Intake Controller Script -->
+  <script>
+    const languages = {
+      en: {
+        heading: "Tell us what happened — in your own words.",
+        subheading: "No legal terms needed. We'll figure out the rest.",
+        placeholder: "My landlord isn't returning my ₹20,000 security deposit even though I moved out in March and left the apartment in clean condition. He is now avoiding my calls and making excuses...",
+        micLabel: "Speak Your Story",
+        quickLabel: "Or choose a common situation to get started:",
+        chips: [
+          { label: "🏠 Landlord / Security Deposit", text: "My landlord is refusing to return my security deposit of ₹ after I moved out on..." },
+          { label: "💰 Money someone owes me", text: "I lent ₹ to a friend/contractor with a promise to repay by, but they are now avoiding me..." },
+          { label: "💼 Workplace / Unpaid Salary", text: "My company has not paid my salary of ₹ for months and is threatening to withhold my relieving letter..." },
+          { label: "🛡️ Online Scam / Fraud", text: "I received a suspicious call/message demanding ₹ claiming to be from the police/court and lost..." },
+          { label: "📦 Defective Product / Service", text: "I bought a product for ₹ that stopped working within days, and the company is refusing warranty repair..." },
+          { label: "⚖️ Something Else", text: "I am facing an issue regarding..." }
+        ]
+      },
+      hi: {
+        heading: "बताएं कि क्या हुआ — अपनी भाषा में।",
+        subheading: "किसी कानूनी शब्द की आवश्यकता नहीं है। बाकी सब हम समझ लेंगे।",
+        placeholder: "मकान मालिक मेरा ₹20,000 का सिक्योरिटी डिपॉजिट वापस नहीं कर रहा है, जबकि मैंने मार्च में फ्लैट खाली कर दिया था। अब वह मेरे फोन नहीं उठा रहा है...",
+        micLabel: "बोलकर बताएं",
+        quickLabel: "या शुरू करने के लिए कोई सामान्य समस्या चुनें:",
+        chips: [
+          { label: "🏠 मकान मालिक / किराया विवाद", text: "मकान मालिक ने मेरा ₹ का सिक्योरिटी डिपॉजिट वापस करने से मना कर दिया है..." },
+          { label: "💰 पैसे वापस नहीं मिल रहे", text: "मैंने किसी को ₹ दिए थे जो उन्होंने तय तारीख तक वापस नहीं किए और अब टालमटोल कर रहे हैं..." },
+          { label: "💼 बकाया वेतन / सैलरी विवाद", text: "कंपनी ने पिछले महीनों की ₹ सैलरी नहीं दी है और रिलीविंग लेटर रोकने की धमकी दे रही है..." },
+          { label: "🛡️ ऑनलाइन फ्रॉड / स्कैम", text: "मुझे पुलिस/कोर्ट के नाम पर फर्जी नोटिस मिला और मुझसे ₹ की मांग की जा रही है..." },
+          { label: "📦 खराब सामान या सर्विस", text: "मैंने ₹ का सामान खरीदा था जो तुरंत खराब हो गया और कंपनी वारंटी देने से मना कर रही है..." }
+        ]
+      },
+      bn: {
+        heading: "কী হয়েছে আমাদের জানান — আপনার নিজের ভাষায়।",
+        subheading: "কোনো আইনি শব্দের দরকার নেই। বাকিটা আমরা বুঝবো।",
+        placeholder: "বাড়িওয়ালা আমার ২০,০০০ টাকার সিকিউরিটি ডিপোজিট ফেরত দিচ্ছে না, অথচ আমি মার্চ মাসেই ফ্ল্যাট খালি করে দিয়েছি। এখন উনি ফোন তুলছেন না...",
+        micLabel: "মুখে বলে জানান",
+        quickLabel: "বা নিচে দেওয়া যেকোনো একটি বিকল্প বেছে নিন:",
+        chips: [
+          { label: "🏠 বাড়িওয়ালা / ডিপোজিট সমস্যা", text: "বাড়িওয়ালা আমার সিকিউরিটি ডিপোজিটের ₹ ফেরত দিতে অস্বীকার করছেন..." },
+          { label: "💰 বকেয়া টাকা আদায়", text: "আমি কাউকে ₹ ধার দিয়েছিলাম, কিন্তু উনি এখন টাকা ফেরত দিতে টালবাহানা করছেন..." },
+          { label: "💼 বকেয়া বেতন / অফিসের সমস্যা", text: "অফিস আমার মাসের ₹ বেতন দেয়নি এবং সার্টিফিকেট আটকে রাখার হুমকি দিচ্ছে..." },
+          { label: "🛡️ অনলাইন জালিয়াতি / স্ক্যাম", text: "পুলিশ বা কোর্টের ভুয়ো নোটিস দেখিয়ে আমার কাছ থেকে ₹ দাবি করা হচ্ছে..." }
+        ]
+      },
+      hinglish: {
+        heading: "Bataiye kya hua — apni simple bhasha mein.",
+        subheading: "Koi legal terms ki zaroorat nahi. Baaki sab hum sambhal lenge.",
+        placeholder: "Landlord mera 20,000 deposit wapas nahi de raha jabki maine flat March me khali kar diya tha. Ab wo calls cut kar raha hai...",
+        micLabel: "Bol kar batayein",
+        quickLabel: "Ya start karne ke liye inme se select karein:",
+        chips: [
+          { label: "🏠 Landlord / Deposit issue", text: "Mera landlord deposit ke ₹ wapas nahi kar raha flat khali karne ke baad bhi..." },
+          { label: "💰 Paise wapas nahi mil rahe", text: "Maine kisi ko ₹ diye the jo ab wapas nahi kar raha aur ignore kar raha hai..." },
+          { label: "💼 Salary / Job issue", text: "Company ne meri salary ke ₹ rok rakhe hain aur letter nahi de rahe..." },
+          { label: "🛡️ Fake Notice / Online Scam", text: "Mujhe police ya court ka fake notice bhej kar ₹ demand kar rahe hain..." }
+        ]
+      }
+    };
+
+    let currentLang = 'en';
+    let recognition = null;
+    let isRecording = false;
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      ['en', 'hi', 'bn', 'hinglish'].forEach(l => {
+        const btn = document.getElementById(`lang-${l}`);
+        if (l === lang) {
+          btn.className = "px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-primary-container text-white shadow-sm";
+        } else {
+          btn.className = "px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-surface-container border border-outline-variant/30 text-secondary hover:border-tertiary";
+        }
+      });
+
+      const d = languages[lang] || languages.en;
+      document.getElementById('mainHeading').textContent = d.heading;
+      document.getElementById('subHeading').textContent = d.subheading;
+      document.getElementById('problemText').placeholder = d.placeholder;
+      document.getElementById('micLabel').textContent = d.micLabel;
+      document.getElementById('quickStartLabel').textContent = d.quickLabel;
+
+      renderChips(d.chips);
+    }
+
+    function renderChips(chips) {
+      const container = document.getElementById('chipsContainer');
+      container.innerHTML = '';
+      chips.forEach(chip => {
+        const btn = document.createElement('button');
+        btn.className = "chip-btn bg-surface border border-outline-variant/30 text-secondary px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 text-left";
+        btn.innerHTML = chip.label;
+        btn.onclick = () => {
+          const area = document.getElementById('problemText');
+          area.value = chip.text;
+          area.focus();
+          handleInput(area.value);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function handleInput(val) {
+      const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      document.getElementById('charCount').textContent = `${words} words`;
+      const btn = document.getElementById('analyzeBtn');
+      if (words >= 3) {
+        btn.disabled = false;
+      } else {
+        btn.disabled = true;
+      }
+    }
+
+    // NyayaVoice Speech-to-Text integration
+    function toggleVoiceRecording() {
+      if (isRecording) {
+        stopVoiceRecording();
+      } else {
+        startVoiceRecording();
+      }
+    }
+
+    function startVoiceRecording() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("Voice recognition is not supported in this browser. Please type your situation in the box.");
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.lang = currentLang === 'hi' ? 'hi-IN' : currentLang === 'bn' ? 'bn-IN' : 'en-IN';
+
+      recognition.onstart = () => {
+        isRecording = true;
+        document.getElementById('recordingWave').classList.remove('hidden');
+        document.getElementById('micBtn').classList.add('pulse-mic');
+      };
+
+      recognition.onresult = (event) => {
+        let transcript = '';
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          transcript += event.results[i][0].transcript;
+        }
+        const area = document.getElementById('problemText');
+        area.value = transcript;
+        handleInput(area.value);
+      };
+
+      recognition.onerror = (e) => {
+        console.error("Speech error", e);
+        stopVoiceRecording();
+      };
+
+      recognition.onend = () => {
+        stopVoiceRecording();
+      };
+
+      recognition.start();
+    }
+
+    function stopVoiceRecording() {
+      isRecording = false;
+      document.getElementById('recordingWave').classList.add('hidden');
+      document.getElementById('micBtn').classList.remove('pulse-mic');
+      if (recognition) {
+        try { recognition.stop(); } catch(e) {}
+      }
+    }
+
+    // Processing & Legal DNA Generation Simulation
+    function startAnalysis() {
+      document.getElementById('intakeSection').classList.add('hidden');
+      document.getElementById('processingSection').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const text = document.getElementById('problemText').value;
+
+      // Intelligent detection based on input
+      const lower = text.toLowerCase();
+      let disputeTitle = "Tenancy Dispute & Security Deposit Recovery";
+      let claimant = "Tenant (Individual)";
+      let respondent = "Landlord / Property Owner";
+      let amount = "₹20,000";
+      let forum = "Rent Authority / Consumer Forum";
+      let status = "Deposit withheld for 2+ months after vacating";
+
+      const numbers = text.match(/₹?\s?([0-9,]+)/);
+      if (numbers && numbers[1]) {
+        amount = '₹' + numbers[1];
+      }
+
+      if (lower.includes('abuse') || lower.includes('domestic') || lower.includes('violence') || lower.includes('beaten') || lower.includes('threat') || lower.includes('hit') || lower.includes('harass') || lower.includes('मारपीट') || lower.includes('अत्याचार') || lower.includes('নির্যাতন')) {
+        // Automatic AI Survivor Switch
+        sessionStorage.setItem('is_survivor_mode', 'true');
+        setTimeout(() => {
+          window.location.replace('survivor-vault.html?mode=survivor');
+        }, 1200);
+        return;
+      }
+
+      if (lower.includes('salary') || lower.includes('company') || lower.includes('work') || lower.includes('नौकरी') || lower.includes('বেতন')) {
+        disputeTitle = "Unpaid Wage & Employment Redressal";
+        claimant = "Employee / Consultant";
+        respondent = "Employer / Private Ltd.";
+        forum = "Labor Commissioner / Civil Court";
+        status = "Pending salary payout with withheld documentation";
+      } else if (lower.includes('scam') || lower.includes('fraud') || lower.includes('police') || lower.includes('notice') || lower.includes('धोखा') || lower.includes('জালিয়াতি')) {
+        disputeTitle = "Unauthorized Extortion / Cyber Fraud Defense";
+        claimant = "Target Citizen";
+        respondent = "Unknown Impersonator / Entity";
+        forum = "Cyber Crime Cell / Police";
+        status = "Emergency 72-hour zero liability reporting window";
+      } else if (lower.includes('product') || lower.includes('warranty') || lower.includes('seller') || lower.includes('defect') || lower.includes('खराब')) {
+        disputeTitle = "Consumer Protection & Defective Product Claim";
+        claimant = "Consumer / Buyer";
+        respondent = "Seller / Manufacturer";
+        forum = "District Consumer Redressal Commission";
+        status = "Refusal of warranty replacement within guarantee period";
+      }
+
+      const caseId = "JP-" + Math.floor(100000 + Math.random() * 900000);
+
+      setTimeout(() => {
+        document.getElementById('stepTitle').textContent = "Identifying legal issue & jurisdiction...";
+        document.getElementById('pipe2').className = "flex items-center gap-3 text-xs font-semibold text-primary-container";
+        document.getElementById('pipe2').innerHTML = `<span class="material-symbols-outlined text-base text-emerald-600">check_circle</span><span>2. Identified Dispute Category &amp; Forum</span>`;
+      }, 1000);
+
+      setTimeout(() => {
+        document.getElementById('stepTitle').textContent = "Extracting monetary claim and parties...";
+        document.getElementById('pipe3').className = "flex items-center gap-3 text-xs font-semibold text-primary-container";
+        document.getElementById('pipe3').innerHTML = `<span class="material-symbols-outlined text-base text-emerald-600">check_circle</span><span>3. Parties, Dates &amp; Monetary Values Mapped</span>`;
+      }, 2000);
+
+      setTimeout(() => {
+        document.getElementById('stepTitle').textContent = "Checking missing exhibits & next steps...";
+        document.getElementById('pipe4').className = "flex items-center gap-3 text-xs font-semibold text-primary-container";
+        document.getElementById('pipe4').innerHTML = `<span class="material-symbols-outlined text-base text-emerald-600">check_circle</span><span>4. Legal DNA Profile Built</span>`;
+      }, 3000);
+
+      setTimeout(() => {
+        // Save extracted facts to session storage & local storage
+        const extractedCase = {
+          caseId: caseId,
+          disputeTitle: disputeTitle,
+          disputeType: disputeTitle,
+          claimant: claimant,
+          respondent: respondent,
+          amount: amount,
+          forum: forum,
+          status: status,
+          rawStory: text,
+          createdAt: new Date().toISOString()
+        };
+        sessionStorage.setItem('juris_temp_case', JSON.stringify(extractedCase));
+        localStorage.setItem('juris_temp_case', JSON.stringify(extractedCase));
+
+        // Route straight to Legal DNA confirmation checkpoint (No login check)
+        window.location.href = "legal-dna.html";
+      }, 3600);
+    }
+
+    function showResults(userText) {
+      document.getElementById('processingSection').classList.add('hidden');
+      document.getElementById('resultsSection').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetIntake() {
+      document.getElementById('resultsSection').classList.add('hidden');
+      document.getElementById('intakeSection').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Check login state - show profile tag if logged in, but NEVER block anonymous intake
+    function checkUserAuth() {
+      const stored = localStorage.getItem('juris_user');
+      if (stored) {
+        try {
+          const u = JSON.parse(stored);
+          const tag = document.getElementById('userProfileTag');
+          if (tag) {
+            tag.classList.remove('hidden');
+            document.getElementById('userNameDisplay').textContent = u.name || "Client";
+          }
+        } catch(e) {}
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem('juris_user');
+      const tag = document.getElementById('userProfileTag');
+      if (tag) tag.classList.add('hidden');
+    }
+
+    // Disguised Triple-Tap Trigger on Logo
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    function handleLogoTripleTap(e) {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 800);
+      if (logoTapCount >= 3) {
+        e.preventDefault();
+        sessionStorage.setItem('is_survivor_mode', 'true');
+        window.location.replace('survivor-vault.html?mode=survivor');
+      }
+    }
+
+    // Initialize English by default and check profile tag
+    document.addEventListener('DOMContentLoaded', () => {
+      checkUserAuth();
+      setLanguage('en');
+    });
+  </script>
+
+  <!-- Disguised Floating Support Trigger -->
+  <button onclick="window.location.href='survivor-vault.html'" class="fixed bottom-5 right-5 z-40 bg-surface-container-high hover:bg-surface-container text-secondary text-xs font-bold px-3.5 py-2.5 rounded-full border border-outline-variant/40 shadow-sm flex items-center gap-1.5 opacity-70 hover:opacity-100 transition-all">
+    <span class="material-symbols-outlined text-base">support_agent</span>
+    <span>Support Chat</span>
+  </button>
+</body>
+</html>

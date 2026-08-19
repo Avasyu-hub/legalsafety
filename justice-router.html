@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Justice Router — Recommended Legal Pathway &amp; Govt E-Filing | Juris Path</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Google Fonts & Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#fdf9ef",
+            "surface-bright": "#fdf9ef",
+            "outline": "#74777d",
+            "error": "#ba1a1a",
+            "primary-container": "#0f1c2c",
+            "surface-variant": "#e6e2d8",
+            "secondary-fixed": "#d1e4ff",
+            "secondary-container": "#c2dcff",
+            "surface-container": "#f1eee4",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#0f1c2c",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#4f3e00",
+            "surface-container-high": "#ece8de",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#2f4865",
+            "on-error": "#ffffff",
+            "on-primary-container": "#778598",
+            "inverse-primary": "#bac8dc",
+            "surface-dim": "#dddad0",
+            "on-surface": "#1c1c16",
+            "secondary-fixed-dim": "#afc9ea",
+            "primary": "#000000",
+            "error-container": "#ffdad6",
+            "inverse-surface": "#31312a",
+            "tertiary-fixed": "#ffe088",
+            "on-background": "#1c1c16",
+            "on-tertiary-fixed-variant": "#574500",
+            "primary-fixed": "#d6e4f9",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#44474c",
+            "outline-variant": "#c4c6cc",
+            "on-tertiary-fixed": "#241a00",
+            "tertiary-container": "#cca730",
+            "surface-container-low": "#f7f3e9",
+            "on-secondary-container": "#48617e",
+            "tertiary": "#735c00",
+            "surface": "#fdf9ef",
+            "primary-fixed-dim": "#bac8dc",
+            "tertiary-fixed-dim": "#e9c349",
+            "secondary": "#47607e",
+            "on-primary-fixed-variant": "#3a4859",
+            "surface-tint": "#525f71",
+            "inverse-on-surface": "#f4f0e6",
+            "on-secondary-fixed": "#001d36",
+            "surface-container-highest": "#e6e2d8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "container-max": "1280px",
+            "margin-desktop": "64px",
+            "margin-mobile": "16px",
+            "gutter": "24px",
+            "unit": "8px"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter", "sans-serif"],
+            "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
+            "label-caps": ["Inter", "sans-serif"],
+            "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "display": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-md": ["Plus Jakarta Sans", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css?v=4.2">
+  <style>
+    .route-card {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+    .route-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(15, 28, 44, 0.08);
+    }
+    .route-card.selected-route {
+      border-color: #735c00;
+      background-color: #fefdf9;
+      box-shadow: 0 0 0 3px rgba(204, 167, 48, 0.3), 0 12px 28px -6px rgba(15, 28, 44, 0.12);
+    }
+    
+    /* Tag Badges */
+    .tag-low {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .tag-med {
+      background-color: #fefce8;
+      color: #854d0e;
+      border: 1px solid #fef08a;
+    }
+    .tag-high {
+      background-color: #fff1f2;
+      color: #9f1239;
+      border: 1px solid #fecdd3;
+    }
+
+    /* Step Item Animation */
+    .step-item {
+      transition: all 0.2s ease;
+    }
+    .step-item:hover {
+      background-color: #fbf8ee;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-tertiary selection:text-on-tertiary min-h-screen flex flex-col justify-between">
+
+  <!-- ================================================================= -->
+  <!-- 1. BRIEF LOADING SCREEN (Authority & Forum Routing) -->
+  <!-- ================================================================= -->
+  <div id="routerLoader" class="fixed inset-0 z-50 bg-background flex flex-col items-center justify-center p-6 text-center transition-opacity duration-500">
+    <div class="max-w-md w-full space-y-6">
+      <div class="w-16 h-16 mx-auto rounded-full bg-tertiary-container/20 text-tertiary flex items-center justify-center animate-pulse">
+        <span class="material-symbols-outlined text-3xl">alt_route</span>
+      </div>
+      <div class="space-y-2">
+        <h2 class="font-headline-md text-2xl font-bold text-primary-container">Mapping to the Right Government Authority</h2>
+        <p class="text-xs text-secondary leading-relaxed">Connecting verified portals (e-Daakhil, NALSA, e-Courts) to your case facts…</p>
+      </div>
+      <div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+        <div id="loaderFill" class="bg-gradient-to-r from-tertiary-container to-tertiary h-full w-0 transition-all duration-300"></div>
+      </div>
+      <span id="loaderStatus" class="text-[11px] font-semibold text-tertiary font-label-caps uppercase tracking-wider">Evaluating Redressal Forums (0%)</span>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- 2. TOP NAVIGATION -->
+  <!-- ================================================================= -->
+  <nav class="sticky top-0 w-full z-40 bg-background/95 backdrop-blur-md border-b border-outline-variant/20 transition-all duration-300">
+    <div class="flex justify-between items-center h-20 px-6 md:px-16 max-w-container-max mx-auto">
+      <a class="flex items-center gap-3 group" href="index.html">
+        <img alt="Juris Path Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmo0n9t6mvONTXr99Gw0fr8zcov6K1EncHTgssADPU4aiJE7SQriYt6tkRaDYFIrPnRkm8qSy-GlhlaPwspLxoTLnt6_Ann0HskVZYC1zF3MO5Dzf7xOb0tIDa5rElHy5ZaZj3aHohyK1DMb5BdQbh2TCkbQ1uEmXY7e_CidOAU3IE5YH_dIFGETKksjzp8uDlJ5OtGxJxRgDz7fZfuQiZ4LccTlPhvQ6ZZ1894xtYqQ4evSWLGAS_">
+        <span class="font-headline-md text-headline-md font-bold text-tertiary dark:text-tertiary-fixed-dim">Juris Path</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="index.html#how-it-works">How It Works</a>
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="features.html">Features</a>
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="gov-portals.html">Gov Portals</a>
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="evidence-vault.html">Evidence Vault</a>
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="advocate.html">Advocate</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <a class="text-xs font-bold text-secondary hover:text-tertiary font-label-caps uppercase flex items-center gap-1" href="know-your-rights.html">
+          <span class="material-symbols-outlined text-sm">arrow_back</span>
+          <span>Back to Rights</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================================================================= -->
+  <!-- 3. SLIM CASE RECAP CONTEXT STRIP -->
+  <!-- ================================================================= -->
+  <div class="bg-surface-container-low border-b border-outline-variant/30 py-3 px-6 md:px-16 text-xs text-secondary">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-y-2 gap-x-4">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="font-bold text-primary-container uppercase font-label-caps tracking-wider" id="stripCaseId">CASE JP-829104</span>
+        <span class="text-outline">•</span>
+        <span class="font-semibold text-primary-container" id="stripDisputeTitle">Tenancy Deposit Recovery</span>
+        <span class="text-outline">•</span>
+        <span class="text-emerald-800 font-bold bg-emerald-100 px-2 py-0.5 rounded text-[11px] font-label-caps uppercase">✓ Govt E-Filing Eligible</span>
+      </div>
+      <div class="flex items-center gap-3 flex-wrap">
+        <span>Claimant: <strong class="text-primary-container" id="stripClaimant">Tenant</strong></span>
+        <span class="text-outline">•</span>
+        <span>Claim: <strong class="text-tertiary font-bold" id="stripAmount">₹20,000</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- 4. MAIN DIRECTIVE CONTENT -->
+  <!-- ================================================================= -->
+  <main class="w-full py-10 px-4 sm:px-6 md:px-8 max-w-5xl mx-auto flex-1 space-y-10">
+    
+    <!-- Page Header & Directive Headline -->
+    <div class="space-y-3">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold font-label-caps uppercase tracking-wider text-tertiary bg-tertiary-container/15 border border-tertiary-brass/30">
+        <span class="material-symbols-outlined text-[16px]">navigation</span>
+        <span>Authority &amp; Forum Directive</span>
+      </div>
+      
+      <!-- Headline: The Answer Upfront -->
+      <div class="bg-gradient-to-r from-primary-container to-[#1a2f48] text-white p-6 sm:p-8 rounded-3xl shadow-xl space-y-3 relative overflow-hidden border border-white/10">
+        <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-tertiary-container/20 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="inline-flex items-center gap-1.5 bg-tertiary-fixed text-on-tertiary-fixed font-label-caps text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+          <span class="material-symbols-outlined text-sm">recommend</span>
+          <span>Recommended Best Route</span>
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight" id="heroPathHeadline">
+          Your Best Path: 15-Day Demand Notice → District Consumer Commission (e-Daakhil)
+        </h1>
+        <p class="text-xs sm:text-sm text-surface-variant/90 leading-relaxed max-w-2xl" id="heroPathReason">
+          For recovery of deposits under ₹5 Lakh, Consumer Commissions have zero court fee, fast online filing via e-Daakhil, and a 74% settlement rate once formal demand notice is delivered.
+        </p>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- 5. DIRECT GOVERNMENT PORTAL FILER CARD (The Requested Function) -->
+    <!-- ================================================================= -->
+    <div class="p-6 sm:p-7 rounded-3xl bg-emerald-50/70 border-2 border-emerald-300 shadow-md space-y-5">
+      <div class="flex items-start sm:items-center justify-between gap-4 flex-col sm:flex-row">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+            <span class="material-symbols-outlined text-2xl">account_balance</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-900 bg-emerald-200/80 px-2 py-0.5 rounded font-label-caps uppercase">
+                <span class="material-symbols-outlined text-[13px]">verified</span>
+                <span id="govPortalBadge">edaakhil.nic.in • Dept. of Consumer Affairs</span>
+              </span>
+              <span class="text-[11px] text-emerald-800 font-semibold font-mono">₹0 Govt Fee</span>
+            </div>
+            <h2 class="font-headline-md text-lg sm:text-xl font-bold text-emerald-950 mt-0.5" id="govPortalTitle">
+              Direct E-Filing on e-Daakhil Consumer Portal
+            </h2>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <button onclick="copyGovAutofill()" class="px-3.5 py-2.5 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-950 text-xs font-bold font-label-caps uppercase transition-all flex items-center gap-1.5 shadow-sm">
+            <span class="material-symbols-outlined text-base text-emerald-700">content_copy</span>
+            <span>Copy Auto-Fill Form</span>
+          </button>
+          <a id="govPortalLaunchBtn" href="https://edaakhil.nic.in" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold font-label-caps uppercase transition-all flex items-center gap-1.5 shadow hover:shadow-md transform hover:-translate-y-0.5">
+            <span>Launch Official Portal</span>
+            <span class="material-symbols-outlined text-base">open_in_new</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Pre-formatted Form Data Snippet Box -->
+      <div class="p-4 rounded-2xl bg-white border border-emerald-200 text-xs space-y-2 text-secondary">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-emerald-950 text-[11px] font-label-caps uppercase tracking-wider">
+            JurisPath Pre-Filled Case Parameters (Ready for Govt Portal)
+          </span>
+          <span class="text-[11px] text-emerald-700 font-semibold">1-Click Auto-Copy Ready</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 pt-1 text-primary-container">
+          <div class="p-2.5 bg-emerald-50/50 rounded-xl border border-emerald-100">
+            <span class="text-[10px] text-outline uppercase block font-bold">Complainant</span>
+            <strong id="govComplainant">Tenant (Individual)</strong>
+          </div>
+          <div class="p-2.5 bg-emerald-50/50 rounded-xl border border-emerald-100">
+            <span class="text-[10px] text-outline uppercase block font-bold">Opposite Party</span>
+            <strong id="govRespondent">Landlord / Owner</strong>
+          </div>
+          <div class="p-2.5 bg-emerald-50/50 rounded-xl border border-emerald-100">
+            <span class="text-[10px] text-outline uppercase block font-bold">Claim Valuation</span>
+            <strong class="text-emerald-700" id="govAmount">₹20,000 (Exempt from Fee)</strong>
+          </div>
+          <div class="p-2.5 bg-emerald-50/50 rounded-xl border border-emerald-100">
+            <span class="text-[10px] text-outline uppercase block font-bold">Statutory Notice</span>
+            <strong class="text-emerald-700">15-Day RPAD Served</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Link to all 7 Government Portals Directory -->
+      <div class="flex items-center justify-between text-xs text-emerald-900 pt-1 flex-wrap gap-2">
+        <span class="flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm text-emerald-700">shield</span>
+          <span>Official Government of India Digital Redressal Integration</span>
+        </span>
+        <a href="gov-portals.html" class="font-bold underline hover:text-emerald-950 flex items-center gap-1">
+          <span>Browse All 7 Verified Govt Portals (Cybercrime, Labour, NALSA, CPGRAMS, RTI, RERA) →</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- 6. ROUTE COMPARISON (Interactive Side-by-Side Options) -->
+    <!-- ================================================================= -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div>
+          <h2 class="font-headline-md text-xl font-bold text-primary-container">Compare Viable Routes</h2>
+          <p class="text-xs text-secondary">Tap any route to switch the government portal and step-by-step checklist.</p>
+        </div>
+        <span class="text-[11px] font-semibold text-tertiary font-label-caps uppercase">3 Possible Paths Identified</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="routesGrid">
+
+        <!-- Route 1 (Recommended) -->
+        <div id="routeCard-consumer" class="route-card selected-route p-5 rounded-2xl border-2 bg-white space-y-4" onclick="selectRoute('consumer')">
+          <div class="flex items-start justify-between gap-2">
+            <div class="space-y-1">
+              <span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed uppercase font-label-caps">
+                ★ Best Fit
+              </span>
+              <h3 class="font-headline-md text-sm sm:text-base font-bold text-primary-container">
+                15-Day Notice + e-Daakhil
+              </h3>
+            </div>
+            <span class="w-5 h-5 rounded-full border-2 border-tertiary flex items-center justify-center flex-shrink-0 mt-1 radio-check bg-tertiary text-white">
+              <span class="material-symbols-outlined text-[14px]">check</span>
+            </span>
+          </div>
+
+          <p class="text-xs text-secondary leading-relaxed">
+            Statutory postal notice followed by online e-Daakhil petition for deficiency of service.
+          </p>
+
+          <!-- Informal Scoring Tags -->
+          <div class="grid grid-cols-2 gap-1.5 pt-2 text-[10px] font-label-caps font-bold uppercase">
+            <div class="tag-low p-1.5 rounded-lg text-center">Cost: Low (₹0–₹100)</div>
+            <div class="tag-med p-1.5 rounded-lg text-center">Time: 15–60 Days</div>
+            <div class="tag-low p-1.5 rounded-lg text-center">Risk: Low</div>
+            <div class="tag-low p-1.5 rounded-lg text-center">Effort: Low (Online)</div>
+          </div>
+        </div>
+
+        <!-- Route 2 (Alternative: Lok Adalat) -->
+        <div id="routeCard-lokadalat" class="route-card p-5 rounded-2xl border-2 border-outline-variant/40 bg-surface-container-low/60 space-y-4" onclick="selectRoute('lokadalat')">
+          <div class="flex items-start justify-between gap-2">
+            <div class="space-y-1">
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-surface-container-high text-secondary uppercase font-label-caps">
+                Fast Compromise
+              </span>
+              <h3 class="font-headline-md text-sm sm:text-base font-bold text-primary-container">
+                NALSA Lok Adalat (Pre-Litigation)
+              </h3>
+            </div>
+            <span class="w-5 h-5 rounded-full border-2 border-outline-variant flex items-center justify-center flex-shrink-0 mt-1 radio-check">
+            </span>
+          </div>
+
+          <p class="text-xs text-secondary leading-relaxed">
+            Free amicable conciliation organized by the District Legal Services Authority (DLSA / NALSA).
+          </p>
+
+          <!-- Informal Scoring Tags -->
+          <div class="grid grid-cols-2 gap-1.5 pt-2 text-[10px] font-label-caps font-bold uppercase">
+            <div class="tag-low p-1.5 rounded-lg text-center">Cost: Free (₹0)</div>
+            <div class="tag-low p-1.5 rounded-lg text-center">Time: 1 Day Hearing</div>
+            <div class="tag-med p-1.5 rounded-lg text-center">Risk: Needs Consent</div>
+            <div class="tag-low p-1.5 rounded-lg text-center">Effort: Medium</div>
+          </div>
+        </div>
+
+        <!-- Route 3 (Formal Rent Tribunal) -->
+        <div id="routeCard-tribunal" class="route-card p-5 rounded-2xl border-2 border-outline-variant/40 bg-surface-container-low/60 space-y-4" onclick="selectRoute('tribunal')">
+          <div class="flex items-start justify-between gap-2">
+            <div class="space-y-1">
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-surface-container-high text-secondary uppercase font-label-caps">
+                Formal Court
+              </span>
+              <h3 class="font-headline-md text-sm sm:text-base font-bold text-primary-container">
+                e-Courts / Civil Recovery Suit
+              </h3>
+            </div>
+            <span class="w-5 h-5 rounded-full border-2 border-outline-variant flex items-center justify-center flex-shrink-0 mt-1 radio-check">
+            </span>
+          </div>
+
+          <p class="text-xs text-secondary leading-relaxed">
+            Formal summary suit under Order 37 CPC or State Rent Control Act.
+          </p>
+
+          <!-- Informal Scoring Tags -->
+          <div class="grid grid-cols-2 gap-1.5 pt-2 text-[10px] font-label-caps font-bold uppercase">
+            <div class="tag-med p-1.5 rounded-lg text-center">Cost: Medium (Court Fee)</div>
+            <div class="tag-high p-1.5 rounded-lg text-center">Time: 6–18 Months</div>
+            <div class="tag-med p-1.5 rounded-lg text-center">Risk: Medium</div>
+            <div class="tag-high p-1.5 rounded-lg text-center">Effort: High (Lawyer)</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- 7. PROCEDURE OUTPUT: THE EXACT ACTION CHECKLIST -->
+    <!-- ================================================================= -->
+    <div class="bg-surface rounded-3xl border-2 border-tertiary-brass/40 p-6 sm:p-8 space-y-6 shadow-sm">
+      <div class="flex items-center justify-between gap-3 flex-wrap border-b border-outline-variant/20 pb-4">
+        <div>
+          <span class="text-[11px] font-bold text-tertiary font-label-caps uppercase tracking-wider">ACTIONABLE CHECKLIST</span>
+          <h3 class="font-headline-md text-xl font-bold text-primary-container" id="procedureHeading">
+            Exact Steps: 15-Day Notice + e-Daakhil Consumer Forum
+          </h3>
+        </div>
+        <span class="text-xs text-secondary bg-surface-container px-3 py-1 rounded-full font-medium" id="procedureTargetOffice">
+          Destination: e-Daakhil Portal / Local District Forum
+        </span>
+      </div>
+
+      <!-- Dynamic Procedure Checklist -->
+      <div class="space-y-3.5" id="stepsContainer">
+        <!-- Rendered via JS based on selected route -->
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- 8. PRIMARY CTA & HONEST JURISDICTION NOTE -->
+    <!-- ================================================================= -->
+    <div class="pt-4 border-t border-outline-variant/30 space-y-4 text-center">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        
+        <!-- Primary Directive CTA -->
+        <a href="evidence-vault.html" onclick="saveSelectedRoute()" class="w-full sm:w-auto min-w-[320px] bg-gradient-to-r from-tertiary-container to-tertiary-fixed text-on-tertiary-container hover:from-tertiary hover:to-tertiary-container hover:text-white px-10 py-4.5 rounded-xl font-label-caps text-sm font-extrabold uppercase tracking-wider transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+          <span>Start Gathering Evidence for This Route</span>
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </a>
+
+      </div>
+      
+      <!-- Honest Local Variation Note -->
+      <p class="text-xs text-outline max-w-xl mx-auto leading-relaxed">
+        <strong>Important Note:</strong> Exact filing counters and room numbers vary by municipal jurisdiction. We recommend confirming counter timings with your local District Consumer Commission office before in-person visits.
+      </p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary-container dark:bg-black w-full py-8 border-t border-white/10 text-xs text-surface-variant/70 text-center mt-12">
+    <div class="max-w-container-max mx-auto px-6">
+      © 2026 Juris Path. Confidential Legal Action &amp; Dispute Redressal Platform.
+    </div>
+  </footer>
+
+  <!-- Script Controller -->
+  <script>
+    // Route Definitions, Government Portal Direct Links & Action Checklists
+    const routesData = {
+      consumer: {
+        title: "Your Best Path: 15-Day Demand Notice → District Consumer Commission (e-Daakhil)",
+        reason: "For recovery of deposits under ₹5 Lakh, Consumer Commissions have zero court fee, fast online filing via e-Daakhil, and a 74% settlement rate once formal demand notice is delivered.",
+        heading: "Exact Steps: 15-Day Notice + e-Daakhil Consumer Forum",
+        targetOffice: "Destination: e-Daakhil Portal / Local District Forum",
+        govBadge: "edaakhil.nic.in • Dept. of Consumer Affairs",
+        govTitle: "Direct E-Filing on e-Daakhil Consumer Portal",
+        govUrl: "https://edaakhil.nic.in",
+        govBtnText: "Launch e-Daakhil",
+        steps: [
+          {
+            num: "1",
+            title: "Generate & Dispatch 15-Day Statutory Demand Notice",
+            desc: "Use the JurisPath Evidence Vault to generate your formal demand letter. Print 2 copies. Send 1 copy via Registered Post with Acknowledgment Due (RPAD) or Speed Post, and email a PDF copy to the landlord.",
+            bring: "Bring/Prepare: Flat handover proof, deposit receipt, landlord's postal address & email."
+          },
+          {
+            num: "2",
+            title: "Preserve Postal Tracking Slip & Delivery Run Sheet",
+            desc: "Keep the postal receipt and download the 'Item Delivered' consignment tracking confirmation from India Post. This serves as irrefutable legal proof that 15 days notice was served.",
+            bring: "Bring/Prepare: India Post tracking slip, delivery timestamp screenshot."
+          },
+          {
+            num: "3",
+            title: "Wait 15 Statutory Days for Refund or Written Reply",
+            desc: "In 7 out of 10 cases, landlords refund or open settlement negotiations upon receiving an official notice to avoid court listing.",
+            bring: "Bring/Prepare: WhatsApp/Call logs during the 15-day window."
+          },
+          {
+            num: "4",
+            title: "File Online Complaint on e-Daakhil (If No Refund)",
+            desc: "Log in to edaakhil.nic.in, choose your District Consumer Disputes Redressal Commission, upload your rent agreement, demand notice, and postal receipt. Pay ₹0 court fee (cases under ₹5L are exempt).",
+            bring: "Bring/Prepare: Soft copies of lease, notice, bank statement showing deposit payment, Aadhaar card."
+          }
+        ]
+      },
+      lokadalat: {
+        title: "Alternative Path: National Lok Adalat Pre-Litigation Conciliation (NALSA)",
+        reason: "If you prefer an amicable one-day compromise without trial, you can approach your District Legal Services Authority (DLSA). Both parties sit with a retired judge/mediator to agree on a mutually acceptable refund figure.",
+        heading: "Exact Steps: DLSA Pre-Litigation Lok Adalat Filing",
+        targetOffice: "Destination: District Court Complex / DLSA Office",
+        govBadge: "nalsa.gov.in • National Legal Services Authority",
+        govTitle: "NALSA Pre-Litigation Conciliation Application",
+        govUrl: "https://nalsa.gov.in",
+        govBtnText: "Launch NALSA Portal",
+        steps: [
+          {
+            num: "1",
+            title: "Visit District Legal Services Authority (DLSA) Counter",
+            desc: "Go to your local District Court Complex and locate the DLSA / Legal Aid Counter (usually near the main registrar hall).",
+            bring: "Bring/Prepare: Aadhaar card, tenancy agreement, landlord contact details."
+          },
+          {
+            num: "2",
+            title: "Fill Free Pre-Litigation Conciliation Application",
+            desc: "Ask for the Lok Adalat Pre-Litigation Application form. State the withheld amount (₹20,000) and request a conciliation notice to be issued to the landlord.",
+            bring: "Bring/Prepare: 2 photocopies of problem summary & payment receipt."
+          },
+          {
+            num: "3",
+            title: "DLSA Issues Notice for Next National Lok Adalat Bench",
+            desc: "DLSA will dispatch a notice inviting the landlord to attend the mediation bench on the scheduled Lok Adalat Saturday.",
+            bring: "Bring/Prepare: None (DLSA dispatches notice directly)."
+          },
+          {
+            num: "4",
+            title: "Attend One-Day Mediation Hearing & Sign Decree",
+            desc: "If both agree, a binding award decree is signed immediately with no further appeals permitted.",
+            bring: "Bring/Prepare: Bank details / Cheque book for receiving refund on the spot."
+          }
+        ]
+      },
+      tribunal: {
+        title: "Formal Court Path: e-Courts Civil Summary Suit / Rent Authority",
+        reason: "Required if your rental agreement strictly stipulates exclusive civil court jurisdiction or mandatory Rent Tribunal adjudication under state tenancy rules.",
+        heading: "Exact Steps: Rent Authority / Civil Summary Suit",
+        targetOffice: "Destination: Sub-Divisional Magistrate / Civil Judge Senior Division",
+        govBadge: "ecourts.gov.in • e-Courts Services",
+        govTitle: "e-Courts Case Filing & Cause List Portal",
+        govUrl: "https://ecourts.gov.in",
+        govBtnText: "Launch e-Courts",
+        steps: [
+          {
+            num: "1",
+            title: "Serve Mandatory Advocate Legal Notice",
+            desc: "Draft a formal legal notice through an advocate giving 15–30 days for payment.",
+            bring: "Bring/Prepare: Original lease agreement, rent receipts."
+          },
+          {
+            num: "2",
+            title: "Compute Court Fees (approx 4%–6% of Claim)",
+            desc: "Calculate state ad-valorem court fees for recovery of money (e.g. approx ₹800–₹1,200 for a ₹20,000 claim).",
+            bring: "Bring/Prepare: Judicial stamp paper / e-court fee receipt."
+          },
+          {
+            num: "3",
+            title: "File Summary Suit (Order 37 CPC) or Rent Petition",
+            desc: "Submit the plaint at the court filing counter. Summons are issued to the respondent landlord.",
+            bring: "Bring/Prepare: 3 copies of petition, affidavit, vakalatnama."
+          }
+        ]
+      }
+    };
+
+    let selectedRouteKey = 'consumer';
+
+    function renderSteps(routeKey) {
+      const data = routesData[routeKey];
+      if (!data) return;
+
+      document.getElementById('procedureHeading').textContent = data.heading;
+      document.getElementById('procedureTargetOffice').textContent = data.targetOffice;
+      document.getElementById('heroPathHeadline').textContent = data.title;
+      document.getElementById('heroPathReason').textContent = data.reason;
+
+      // Update Government Filer Card
+      document.getElementById('govPortalBadge').textContent = data.govBadge;
+      document.getElementById('govPortalTitle').textContent = data.govTitle;
+      const launchBtn = document.getElementById('govPortalLaunchBtn');
+      launchBtn.href = data.govUrl;
+      launchBtn.innerHTML = `<span>${data.govBtnText}</span><span class="material-symbols-outlined text-base">open_in_new</span>`;
+
+      const container = document.getElementById('stepsContainer');
+      container.innerHTML = '';
+
+      data.steps.forEach(s => {
+        const div = document.createElement('div');
+        div.className = "step-item p-4 sm:p-5 rounded-2xl border border-outline-variant/30 bg-surface-container-low/40 flex items-start gap-4";
+        div.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-primary-container text-white font-extrabold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
+            ${s.num}
+          </div>
+          <div class="space-y-1.5 flex-1 text-xs sm:text-sm">
+            <h4 class="font-headline-md font-bold text-primary-container">${s.title}</h4>
+            <p class="text-secondary leading-relaxed">${s.desc}</p>
+            <div class="pt-1.5 flex items-center gap-1.5 text-[11px] font-medium text-tertiary">
+              <span class="material-symbols-outlined text-[14px]">checklist</span>
+              <span>${s.bring}</span>
+            </div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function selectRoute(key) {
+      selectedRouteKey = key;
+      
+      // Update card visual styles
+      ['consumer', 'lokadalat', 'tribunal'].forEach(k => {
+        const card = document.getElementById('routeCard-' + k);
+        const radio = card.querySelector('.radio-check');
+        if (k === key) {
+          card.classList.add('selected-route', 'bg-white');
+          card.classList.remove('bg-surface-container-low/60');
+          radio.classList.add('bg-tertiary', 'text-white', 'border-tertiary');
+          radio.innerHTML = '<span class="material-symbols-outlined text-[14px]">check</span>';
+        } else {
+          card.classList.remove('selected-route', 'bg-white');
+          card.classList.add('bg-surface-container-low/60');
+          radio.classList.remove('bg-tertiary', 'text-white', 'border-tertiary');
+          radio.innerHTML = '';
+        }
+      });
+
+      renderSteps(key);
+    }
+
+    function saveSelectedRoute() {
+      localStorage.setItem('juris_selected_route', selectedRouteKey);
+      sessionStorage.setItem('juris_selected_route', selectedRouteKey);
+    }
+
+    function copyGovAutofill() {
+      const storedCase = localStorage.getItem('juris_confirmed_case') || sessionStorage.getItem('juris_confirmed_case') || localStorage.getItem('juris_temp_case');
+      let c = { caseId: "JP-829104", disputeTitle: "Tenancy Deposit Recovery", amount: "₹20,000", claimant: "Tenant", respondent: "Landlord" };
+      if (storedCase) {
+        try { c = JSON.parse(storedCase); } catch(e) {}
+      }
+
+      const formatted = `COMPLAINANT / PETITIONER: ${c.claimant || 'Tenant'}\nOPPOSITE PARTY: ${c.respondent || 'Landlord'}\nDISPUTE SUBJECT: ${c.disputeTitle || 'Security Deposit Recovery'}\nTOTAL CLAIM AMOUNT: ${c.amount || '₹20,000'}\nFACTUAL SUMMARY: Tenant vacated premises in clean condition with key handover. Security deposit of ${c.amount || '₹20,000'} withheld unlawfully without lawful deduction receipts.\nLEGAL PROVISION: Section 73 Indian Contract Act, 1872 & Consumer Protection Act 2019.\nNOTICE COMPLIANCE: 15-Day Statutory Demand Notice Served via RPAD Post.`;
+      
+      navigator.clipboard.writeText(formatted).then(() => {
+        alert('Case data formatted and copied to clipboard! You can paste it directly into the government complaint form.');
+      });
+    }
+
+    // Initialize Page
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Retrieve confirmed case from storage
+      const storedCase = localStorage.getItem('juris_confirmed_case') || sessionStorage.getItem('juris_confirmed_case') || localStorage.getItem('juris_temp_case');
+      if (storedCase) {
+        try {
+          const c = JSON.parse(storedCase);
+          if (c.caseId) document.getElementById('stripCaseId').textContent = "CASE " + c.caseId;
+          if (c.disputeTitle) document.getElementById('stripDisputeTitle').textContent = c.disputeTitle;
+          if (c.claimant) {
+            document.getElementById('stripClaimant').textContent = c.claimant;
+            document.getElementById('govComplainant').textContent = c.claimant;
+          }
+          if (c.respondent) document.getElementById('govRespondent').textContent = c.respondent;
+          if (c.amount) {
+            document.getElementById('stripAmount').textContent = c.amount;
+            document.getElementById('govAmount').textContent = c.amount + " (Exempt from Fee)";
+          }
+        } catch(e) {}
+      }
+
+      // 2. Render default recommended route steps
+      renderSteps('consumer');
+
+      // 3. Brief Loading Animation (1.5s)
+      const loader = document.getElementById('routerLoader');
+      const loaderFill = document.getElementById('loaderFill');
+      const loaderStatus = document.getElementById('loaderStatus');
+      
+      let p = 0;
+      const interval = setInterval(() => {
+        p += 25;
+        loaderFill.style.width = p + '%';
+        if (p === 50) loaderStatus.textContent = "Connecting to e-Daakhil, NALSA & State Redressal Authorities…";
+        if (p === 75) loaderStatus.textContent = "Calculating Cost, Timeline & Resolution Probability…";
+        if (p >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            loader.style.opacity = '0';
+            setTimeout(() => {
+              loader.classList.add('hidden');
+            }, 500);
+          }, 300);
+        }
+      }, 200);
+    });
+  </script>
+</body>
+</html>
