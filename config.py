@@ -9,6 +9,9 @@ class Settings(BaseSettings):
     nemotron_model: str = "nemotron-3-ultra"
     nemotron_timeout: float = 60.0
 
+    openrouter_api_key: str = ""
+    sarvam_api_key: str = ""
+
     host: str = "0.0.0.0"
     port: int = 8000
 
