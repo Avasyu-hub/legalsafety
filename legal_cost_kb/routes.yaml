@@ -1,0 +1,87 @@
+routes:
+  - route_id: "lok_adalat"
+    route_name: "Lok Adalat / Small Claims"
+    description: "Near-free dispute resolution through Lok Adalat or Small Causes Court. No lawyer required. Nominal court fees only. Best for straightforward money recovery, cheque bounce, simple disputes."
+    applicable_dispute_types:
+      - "money_recovery"
+      - "cheque_bounce"
+      - "rent_dispute"
+      - "salary_dues"
+      - "simple_contract"
+    base_cost_inr:
+      min: 100
+      max: 500
+    base_time_months:
+      min: 1
+      max: 3
+    success_likelihood: "high"
+    official_fee_check_url: "https://nalsa.gov.in/lok-adalat"
+    cost_notes: "Only nominal court fees (typically ₹100-500). No advocate fees unless you hire one voluntarily."
+
+  - route_id: "consumer_forum"
+    route_name: "Consumer Forum (District Commission)"
+    description: "Consumer disputes forum. No lawyer strictly required. Ad valorem court fees based on claim value. Good for defective goods, deficiency in service, unfair trade practices."
+    applicable_dispute_types:
+      - "consumer_complaint"
+      - "defective_product"
+      - "service_deficiency"
+      - "unfair_trade_practice"
+      - "product_liability"
+    base_cost_inr:
+      min: 200
+      max: 5000
+    base_time_months:
+      min: 6
+      max: 18
+    success_likelihood: "medium"
+    official_fee_check_url: "https://consumeraffairs.nic.in/acts-and-rules/consumer-protection-act-2019"
+    cost_notes: "Court fees: ₹100-500 for claims up to ₹5 lakh; ad valorem (percentage) for higher claims. No mandatory lawyer fees."
+
+  - route_id: "civil_court"
+    route_name: "Civil Court (District / Subordinate)"
+    description: "Formal civil litigation. Ad valorem court fees (varies by state) + mandatory advocate fees (₹10,000-20,000 per hearing). Multiple hearings over 1-3+ years. For complex money recovery, property, contract disputes."
+    applicable_dispute_types:
+      - "money_recovery"
+      - "property_dispute"
+      - "contract_breach"
+      - "partition"
+      - "injunction"
+      - "specific_performance"
+      - "declaration"
+    base_cost_inr:
+      min: 50000
+      max: 300000
+    base_time_months:
+      min: 12
+      max: 36
+    success_likelihood: "medium"
+    official_fee_check_url: null
+    cost_notes: "Court fees ad valorem (typically 1-5% of claim value, varies by state). Advocate fees ₹10,000-20,000 per hearing. 10-30+ hearings typical. Total highly variable."
+
+  - route_id: "high_court_writ"
+    route_name: "High Court Writ Petition"
+    description: "Constitutional writ jurisdiction (Article 226). Fixed court fees (₹750-2,000). Only for specific relief against state action: fundamental rights violation, arbitrary government action, statutory duty breach. Not for private money disputes."
+    applicable_dispute_types:
+      - "writ_mandamus"
+      - "writ_certiorari"
+      - "writ_prohibition"
+      - "fundamental_rights"
+      - "administrative_action"
+      - "statutory_duty"
+    base_cost_inr:
+      min: 50000
+      max: 150000
+    base_time_months:
+      min: 6
+      max: 18
+    success_likelihood: "low"
+    official_fee_check_url: null
+    cost_notes: "Fixed court fees only (₹750-2,000 depending on state). Advocate fees ₹15,000-30,000 per hearing. Limited to specific public law remedies."
+
+complexity_multipliers:
+  simple: 0.7
+  moderate: 1.0
+  complex: 1.5
+
+small_claim_threshold_inr: 5000
+large_claim_threshold_inr: 500000
