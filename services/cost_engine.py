@@ -157,8 +157,8 @@ class CostBenefitEngine:
             return f"{min_val}-{max_val} months"
 
     def _calculate_net_benefit(self, claim_value: float, cost_min: int, cost_max: int) -> str:
-        net_min = claim_value - cost_max
-        net_max = claim_value - cost_min
+        net_min = int(claim_value - cost_max)
+        net_max = int(claim_value - cost_min)
         if net_max < 0:
             return f"Negative (likely loss of ₹{abs(net_min):,} - ₹{abs(net_max):,})"
         elif net_min < 0:
@@ -169,15 +169,17 @@ class CostBenefitEngine:
     def _should_suppress_civil_court(self, claim_value: float) -> bool:
         return claim_value < self.small_claim_threshold
 
+    def _get_suppression_note(self, route: RouteConfig, claim_value: float) -> str:
+        if route.route_id == "civil_court" and self._should_suppress_civil_court(claim_value):
+            return f" [NOT RECOMMENDED for claims under ₹{self.small_claim_threshold:,}: court fees and advocate costs typically exceed recovery amount. Consider Lok Adalat instead.]"
+        return ""
+
     def analyze(self, request: ROIAnalyzeRequest, document_fees: Optional[dict] = None) -> list[RouteAnalysis]:
         state_override = self._get_state_override(request.state)
         results = []
 
         for route in self.routes.values():
             if not self._is_route_applicable(route, request.disputeType):
-                continue
-
-            if route.route_id == "civil_court" and self._should_suppress_civil_court(request.claimValue):
                 continue
 
             cost_source = CostSource.ESTIMATED
@@ -191,6 +193,8 @@ class CostBenefitEngine:
                 cost_source = CostSource.DOCUMENT
 
             net_benefit = self._calculate_net_benefit(request.claimValue, cost_min, cost_max)
+            suppression_note = self._get_suppression_note(route, request.claimValue)
+            description = route.description + suppression_note
 
             results.append(RouteAnalysis(
                 routeName=route.route_name,
@@ -199,7 +203,7 @@ class CostBenefitEngine:
                 estimatedTimeMonths=self._format_range(time_min, time_max, "months"),
                 successLikelihood=SuccessLikelihood(route.success_likelihood),
                 netBenefit=net_benefit,
-                description=route.description,
+                description=description,
                 officialFeeCheckUrl=route.official_fee_check_url
             ))
 

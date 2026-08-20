@@ -1,13 +1,17 @@
 routes:
   - route_id: "lok_adalat"
     route_name: "Lok Adalat / Small Claims"
-    description: "Near-free dispute resolution through Lok Adalat or Small Causes Court. No lawyer required. Nominal court fees only. Best for straightforward money recovery, cheque bounce, simple disputes."
+    description: "Near-free dispute resolution through Lok Adalat or Small Causes Court. No lawyer required. Nominal court fees only. Best for straightforward money recovery, cheque bounce, simple disputes, and consumer complaints."
     applicable_dispute_types:
       - "money_recovery"
       - "cheque_bounce"
       - "rent_dispute"
       - "salary_dues"
       - "simple_contract"
+      - "consumer_complaint"
+      - "defective_product"
+      - "service_deficiency"
+      - "unfair_trade_practice"
     base_cost_inr:
       min: 100
       max: 500
@@ -39,7 +43,7 @@ routes:
 
   - route_id: "civil_court"
     route_name: "Civil Court (District / Subordinate)"
-    description: "Formal civil litigation. Ad valorem court fees (varies by state) + mandatory advocate fees (₹10,000-20,000 per hearing). Multiple hearings over 1-3+ years. For complex money recovery, property, contract disputes."
+    description: "Formal civil litigation. Ad valorem court fees (varies by state) + mandatory advocate fees (₹10,000-20,000 per hearing). Multiple hearings over 1-3+ years. For complex money recovery, property, contract disputes, and consumer complaints."
     applicable_dispute_types:
       - "money_recovery"
       - "property_dispute"
@@ -48,6 +52,10 @@ routes:
       - "injunction"
       - "specific_performance"
       - "declaration"
+      - "consumer_complaint"
+      - "defective_product"
+      - "service_deficiency"
+      - "unfair_trade_practice"
     base_cost_inr:
       min: 50000
       max: 300000

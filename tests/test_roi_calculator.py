@@ -214,8 +214,8 @@ class TestROIAnalyzeWithDocumentEndpoint:
 
 
 class TestCostEngine:
-    def test_civil_court_suppressed_for_small_claims(self, cost_engine):
-        """Civil court should be suppressed for claims < 5000"""
+    def test_civil_court_included_with_warning_for_small_claims(self, cost_engine):
+        """Civil court should be included for claims < 5000 but with warning note"""
         from models.schemas import ROIAnalyzeRequest
         request = ROIAnalyzeRequest(
             claimValue=3000,
@@ -228,7 +228,10 @@ class TestCostEngine:
         )
         routes = cost_engine.analyze(request)
         route_names = [r.routeName for r in routes]
-        assert "Civil Court (District / Subordinate)" not in route_names
+        assert "Civil Court (District / Subordinate)" in route_names
+        civil_court = next(r for r in routes if r.routeName == "Civil Court (District / Subordinate)")
+        assert "NOT RECOMMENDED" in civil_court.description
+        assert civil_court.netBenefit.startswith("Negative")
 
     def test_civil_court_included_for_larger_claims(self, cost_engine):
         """Civil court should be included for claims >= 5000"""
