@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Evidence Vault — Smart Claim-Scoped Document Verification | Juris Path</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Google Fonts & Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#fdf9ef",
+            "surface-bright": "#fdf9ef",
+            "outline": "#74777d",
+            "error": "#ba1a1a",
+            "primary-container": "#0f1c2c",
+            "surface-variant": "#e6e2d8",
+            "secondary-fixed": "#d1e4ff",
+            "secondary-container": "#c2dcff",
+            "surface-container": "#f1eee4",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#0f1c2c",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#4f3e00",
+            "surface-container-high": "#ece8de",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#2f4865",
+            "on-error": "#ffffff",
+            "on-primary-container": "#778598",
+            "inverse-primary": "#bac8dc",
+            "surface-dim": "#dddad0",
+            "on-surface": "#1c1c16",
+            "secondary-fixed-dim": "#afc9ea",
+            "primary": "#000000",
+            "error-container": "#ffdad6",
+            "inverse-surface": "#31312a",
+            "tertiary-fixed": "#ffe088",
+            "on-background": "#1c1c16",
+            "on-tertiary-fixed-variant": "#574500",
+            "primary-fixed": "#d6e4f9",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#44474c",
+            "outline-variant": "#c4c6cc",
+            "on-tertiary-fixed": "#241a00",
+            "tertiary-container": "#cca730",
+            "surface-container-low": "#f7f3e9",
+            "on-secondary-container": "#48617e",
+            "tertiary": "#735c00",
+            "surface": "#fdf9ef",
+            "primary-fixed-dim": "#bac8dc",
+            "tertiary-fixed-dim": "#e9c349",
+            "secondary": "#47607e",
+            "on-primary-fixed-variant": "#3a4859",
+            "surface-tint": "#525f71",
+            "inverse-on-surface": "#f4f0e6",
+            "on-secondary-fixed": "#001d36",
+            "surface-container-highest": "#e6e2d8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "container-max": "1280px",
+            "margin-desktop": "64px",
+            "margin-mobile": "16px",
+            "gutter": "24px",
+            "unit": "8px"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter", "sans-serif"],
+            "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
+            "label-caps": ["Inter", "sans-serif"],
+            "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "display": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-md": ["Plus Jakarta Sans", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css?v=3.5">
+  <style>
+    .claim-card {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .claim-card:hover {
+      box-shadow: 0 10px 25px -5px rgba(15, 28, 44, 0.08);
+      transform: translateY(-1px);
+    }
+    .dropzone-active {
+      border-color: #cca730 !important;
+      background-color: #fefce8 !important;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-tertiary selection:text-on-tertiary min-h-screen flex flex-col justify-between">
+
+  <!-- ================================================================= -->
+  <!-- 1. TOP NAVIGATION -->
+  <!-- ================================================================= -->
+  <nav class="sticky top-0 w-full z-40 bg-background/95 backdrop-blur-md border-b border-outline-variant/20 transition-all duration-300">
+    <div class="flex justify-between items-center h-20 px-6 md:px-16 max-w-container-max mx-auto">
+      <a class="flex items-center gap-3 group" href="index.html">
+        <img alt="Juris Path Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmo0n9t6mvONTXr99Gw0fr8zcov6K1EncHTgssADPU4aiJE7SQriYt6tkRaDYFIrPnRkm8qSy-GlhlaPwspLxoTLnt6_Ann0HskVZYC1zF3MO5Dzf7xOb0tIDa5rElHy5ZaZj3aHohyK1DMb5BdQbh2TCkbQ1uEmXY7e_CidOAU3IE5YH_dIFGETKksjzp8uDlJ5OtGxJxRgDz7fZfuQiZ4LccTlPhvQ6ZZ1894xtYqQ4evSWLGAS_">
+        <span class="font-headline-md text-headline-md font-bold text-tertiary dark:text-tertiary-fixed-dim">Juris Path</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="index.html#how-it-works">How It Works</a>
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="features.html">Features</a>
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="gov-portals.html">Gov Portals</a>
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-tertiary font-bold border-b-2 border-tertiary pb-1" href="evidence-vault.html">Evidence Vault</a>
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="advocate.html">Advocate</a>
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="court-simulator.html">Nyaya Court</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <a class="text-xs font-bold text-secondary hover:text-tertiary font-label-caps uppercase flex items-center gap-1" href="justice-router.html">
+          <span class="material-symbols-outlined text-sm">arrow_back</span>
+          <span>Back to Router</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================================================================= -->
+  <!-- 2. ROUTE-AWARE CASE CONTEXT STRIP -->
+  <!-- ================================================================= -->
+  <div class="bg-surface-container-low border-b border-outline-variant/30 py-3.5 px-6 md:px-16 text-xs text-secondary">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-y-2 gap-x-4">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="font-bold text-primary-container uppercase font-label-caps tracking-wider" id="stripCaseId">CASE JP-829104</span>
+        <span class="text-outline">•</span>
+        <span class="font-semibold text-primary-container" id="stripDisputeTitle">Tenancy Deposit Recovery</span>
+        <span class="text-outline">•</span>
+        <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-caps uppercase" id="stripRouteName">
+          <span class="material-symbols-outlined text-[13px]">gavel</span>
+          <span>Consumer Forum Pathway</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-3 flex-wrap">
+        <span>Claimed: <strong class="text-tertiary font-bold" id="stripAmount">₹20,000</strong></span>
+        <span class="text-outline">•</span>
+        <span>Claimant: <strong class="text-primary-container" id="stripClaimant">Tenant</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- 3. MAIN EVIDENCE VAULT WORKSPACE -->
+  <!-- ================================================================= -->
+  <main class="w-full py-10 px-4 sm:px-6 md:px-8 max-w-5xl mx-auto flex-1 space-y-8">
+    
+    <!-- Page Header & Route Scoping Summary -->
+    <div class="space-y-3">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold font-label-caps uppercase tracking-wider text-tertiary bg-tertiary-container/15 border border-tertiary-brass/30">
+        <span class="material-symbols-outlined text-[16px]">folder_managed</span>
+        <span>Claim-Specific Evidence Audit</span>
+      </div>
+      
+      <h1 class="font-display text-3xl sm:text-4xl text-primary-container font-extrabold tracking-tight" id="vaultHeading">
+        Evidence Vault for Your Security Deposit Claim
+      </h1>
+      
+      <p class="font-body-lg text-secondary text-sm sm:text-base leading-relaxed max-w-3xl" id="vaultSubtitle">
+        We have scoped the exact evidentiary proof required for your chosen <strong>Consumer Commission (e-Daakhil)</strong> pathway. Upload each document to its corresponding claim below for real-time OCR extraction and consistency verification.
+      </p>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- 4. LIVE EVIDENCE SUFFICIENCY SCORE METER -->
+    <!-- ================================================================= -->
+    <div class="bg-surface rounded-3xl border-2 border-tertiary-brass/40 p-6 sm:p-7 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <h3 class="font-headline-md text-lg font-bold text-primary-container">Evidence Sufficiency Score</h3>
+            <span id="scoreBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold font-label-caps uppercase bg-amber-100 text-amber-900 border border-amber-300">
+              Moderate Standing (45%)
+            </span>
+          </div>
+          <p class="text-xs text-secondary leading-relaxed" id="scoreDescription">
+            Upload the remaining key documents to make your 15-day statutory demand notice and e-Daakhil petition court-ready.
+          </p>
+        </div>
+
+        <!-- Big Score Number -->
+        <div class="flex items-baseline gap-1 flex-shrink-0 self-start sm:self-auto">
+          <span id="scoreNumber" class="font-display text-4xl font-extrabold text-tertiary">45</span>
+          <span class="text-xs font-bold text-secondary font-label-caps">/ 100 PTS</span>
+        </div>
+      </div>
+
+      <!-- Meter Progress Bar -->
+      <div class="w-full bg-surface-container-high h-3 rounded-full overflow-hidden border border-outline-variant/30">
+        <div id="scoreMeterFill" class="bg-gradient-to-r from-amber-400 to-emerald-600 h-full w-[45%] transition-all duration-500"></div>
+      </div>
+
+      <!-- Missing Evidence Predictor Box -->
+      <div id="missingPredictorBox" class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 flex items-start gap-3 text-xs text-amber-950">
+        <span class="material-symbols-outlined text-amber-700 text-lg flex-shrink-0 mt-0.5">lightbulb</span>
+        <div class="space-y-1">
+          <strong class="font-bold block">Missing Evidence Predictor:</strong>
+          <p id="missingPredictorText" class="text-secondary leading-relaxed">
+            Uploading a <strong>Bank Transfer / UPI receipt</strong> confirming the ₹20,000 transaction to the landlord will increase your sufficiency score by <strong>+30 Points</strong> and eliminate deduction disputes.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- 5. PER-CLAIM UPLOAD CARDS (Specific to Confirmed Legal DNA) -->
+    <!-- ================================================================= -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <h2 class="font-headline-md text-xl font-bold text-primary-container">Specific Claims Needing Proof</h2>
+        <span class="text-xs text-secondary">3 Claims Scoped for Consumer Commission</span>
+      </div>
+
+      <!-- Claim Card 1: Deposit Payment Proof -->
+      <div class="claim-card p-6 rounded-3xl bg-white border-2 border-outline-variant/40 space-y-4" id="claimCard-deposit">
+        <div class="flex items-start justify-between gap-4 flex-wrap">
+          <div class="space-y-1 flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-6 h-6 rounded-full bg-primary-container text-white text-xs font-bold flex items-center justify-center flex-shrink-0">1</span>
+              <h3 class="font-headline-md text-base sm:text-lg font-bold text-primary-container">
+                Proof of ₹20,000 Security Deposit Paid
+              </h3>
+              <span class="status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold font-label-caps uppercase bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1" id="statusBadge-deposit">
+                <span class="material-symbols-outlined text-[13px]">pending</span>
+                <span>Needs Proof</span>
+              </span>
+            </div>
+            <p class="text-xs text-secondary leading-relaxed">
+              Attaches to Claim: "Security deposit of ₹20,000 was paid to Landlord at tenancy inception."
+            </p>
+          </div>
+        </div>
+
+        <!-- Upload Drop Area / File Input -->
+        <div class="p-6 rounded-2xl border-2 border-dashed border-outline-variant/50 bg-surface-container-low/40 hover:bg-surface-container text-center space-y-2 cursor-pointer transition-all" onclick="document.getElementById('fileInput-deposit').click()">
+          <input type="file" id="fileInput-deposit" class="hidden" accept=".pdf,.png,.jpg,.jpeg" onchange="handleFileUpload(event, 'deposit')">
+          <div class="w-10 h-10 mx-auto rounded-full bg-tertiary-container/20 text-tertiary flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">upload_file</span>
+          </div>
+          <p class="text-xs font-bold text-primary-container">Click or drag &amp; drop bank statement / UPI screenshot / deposit receipt</p>
+          <span class="text-[11px] text-outline block">Supports PDF, PNG, JPG (Auto-scanned by OCR)</span>
+        </div>
+
+        <!-- Quick Demo OCR Fill Buttons (For user testing convenience) -->
+        <div class="flex items-center gap-2 pt-1 flex-wrap text-xs text-outline">
+          <span>Test OCR Scenarios:</span>
+          <button onclick="simulateUpload('deposit', 'matching')" class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary-container text-[11px] font-semibold border border-outline-variant/30">
+            ✓ Upload Matching ₹20k Receipt
+          </button>
+          <button onclick="simulateUpload('deposit', 'mismatch')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-900 text-[11px] font-semibold border border-rose-200">
+            ⚠️ Test Mismatch (₹15,000 Receipt)
+          </button>
+        </div>
+
+        <!-- Uploaded Document Dossier (Hidden until file present) -->
+        <div id="fileDossier-deposit" class="hidden p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-tertiary text-lg">description</span>
+              <strong class="text-primary-container" id="fileName-deposit">bank_statement_april.pdf</strong>
+              <span class="text-[11px] text-outline" id="fileSize-deposit">(1.2 MB)</span>
+            </div>
+            <button onclick="removeFile('deposit')" class="text-rose-600 hover:underline text-xs font-semibold">Remove</button>
+          </div>
+
+          <!-- OCR Extracted Facts Display -->
+          <div class="p-3 bg-white rounded-xl border border-outline-variant/30 text-xs space-y-1">
+            <span class="font-bold text-[10px] text-outline uppercase font-label-caps block">OCR Extracted Data:</span>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 text-primary-container" id="ocrData-deposit">
+              <span>Date: <strong>12 Feb 2024</strong></span>
+              <span>•</span>
+              <span>Amount: <strong>₹20,000</strong></span>
+              <span>•</span>
+              <span>Beneficiary: <strong>Landlord Account</strong></span>
+            </div>
+          </div>
+
+          <!-- Contradiction Detector Inline Alert -->
+          <div id="contradictionAlert-deposit" class="hidden p-3.5 rounded-xl bg-amber-50 border-2 border-amber-300 text-xs text-amber-950 space-y-2">
+            <div class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-amber-700 text-base flex-shrink-0 mt-0.5">warning</span>
+              <div>
+                <strong>Contradiction Detected:</strong>
+                <p class="leading-relaxed">
+                  This document shows <strong>₹15,000</strong>, but your intake claim stated <strong>₹20,000</strong>.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 pt-1 pl-6">
+              <button onclick="resolveContradiction('deposit', 'updateClaim')" class="px-3 py-1.5 rounded-lg bg-amber-200 hover:bg-amber-300 font-bold text-amber-950 text-[11px]">
+                Update Claim to ₹15,000 ✓
+              </button>
+              <button onclick="resolveContradiction('deposit', 'keepClaim')" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-900 font-semibold text-[11px]">
+                Keep Claim at ₹20,000 (I paid remaining ₹5k in cash)
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Claim Card 2: Vacating Date / Key Handover Proof -->
+      <div class="claim-card p-6 rounded-3xl bg-white border-2 border-outline-variant/40 space-y-4" id="claimCard-vacate">
+        <div class="flex items-start justify-between gap-4 flex-wrap">
+          <div class="space-y-1 flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-6 h-6 rounded-full bg-primary-container text-white text-xs font-bold flex items-center justify-center flex-shrink-0">2</span>
+              <h3 class="font-headline-md text-base sm:text-lg font-bold text-primary-container">
+                Proof of Vacating in Clean Condition (March 2025)
+              </h3>
+              <span class="status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold font-label-caps uppercase bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1" id="statusBadge-vacate">
+                <span class="material-symbols-outlined text-[13px]">pending</span>
+                <span>Needs Proof</span>
+              </span>
+            </div>
+            <p class="text-xs text-secondary leading-relaxed">
+              Attaches to Claim: "Tenant vacated flat in clean condition and handed over keys in March 2025."
+            </p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl border-2 border-dashed border-outline-variant/50 bg-surface-container-low/40 hover:bg-surface-container text-center space-y-2 cursor-pointer transition-all" onclick="document.getElementById('fileInput-vacate').click()">
+          <input type="file" id="fileInput-vacate" class="hidden" accept=".pdf,.png,.jpg,.jpeg" onchange="handleFileUpload(event, 'vacate')">
+          <div class="w-10 h-10 mx-auto rounded-full bg-tertiary-container/20 text-tertiary flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">key</span>
+          </div>
+          <p class="text-xs font-bold text-primary-container">Upload key handover WhatsApp message / move-out photos / inspection signoff</p>
+          <span class="text-[11px] text-outline block">Establishes the date when refund obligation commenced</span>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1 flex-wrap text-xs text-outline">
+          <span>Test Demo:</span>
+          <button onclick="simulateUpload('vacate', 'matching')" class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary-container text-[11px] font-semibold border border-outline-variant/30">
+            ✓ Upload Key Handover Chat (March 2025)
+          </button>
+        </div>
+
+        <div id="fileDossier-vacate" class="hidden p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-tertiary text-lg">image</span>
+              <strong class="text-primary-container" id="fileName-vacate">keys_handover_whatsapp.png</strong>
+            </div>
+            <button onclick="removeFile('vacate')" class="text-rose-600 hover:underline text-xs font-semibold">Remove</button>
+          </div>
+          <div class="p-3 bg-white rounded-xl border border-outline-variant/30 text-xs text-primary-container space-y-1">
+            <span class="font-bold text-[10px] text-outline uppercase font-label-caps block">Verified Handover Data:</span>
+            <span>Date: <strong>15 March 2025</strong> • Landlord acknowledgment: <em>"Keys received, will refund deposit soon."</em></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Claim Card 3: Written Lease Agreement / Notice Address -->
+      <div class="claim-card p-6 rounded-3xl bg-white border-2 border-outline-variant/40 space-y-4" id="claimCard-lease">
+        <div class="flex items-start justify-between gap-4 flex-wrap">
+          <div class="space-y-1 flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-6 h-6 rounded-full bg-primary-container text-white text-xs font-bold flex items-center justify-center flex-shrink-0">3</span>
+              <h3 class="font-headline-md text-base sm:text-lg font-bold text-primary-container">
+                Rental Agreement / Landlord's Postal Notice Address
+              </h3>
+              <span class="status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold font-label-caps uppercase bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1" id="statusBadge-lease">
+                <span class="material-symbols-outlined text-[13px]">pending</span>
+                <span>Needs Proof</span>
+              </span>
+            </div>
+            <p class="text-xs text-secondary leading-relaxed">
+              Required for Consumer Commission notice: Provides landlord's registered postal address for Speed Post dispatch.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl border-2 border-dashed border-outline-variant/50 bg-surface-container-low/40 hover:bg-surface-container text-center space-y-2 cursor-pointer transition-all" onclick="document.getElementById('fileInput-lease').click()">
+          <input type="file" id="fileInput-lease" class="hidden" accept=".pdf,.png,.jpg,.jpeg" onchange="handleFileUpload(event, 'lease')">
+          <div class="w-10 h-10 mx-auto rounded-full bg-tertiary-container/20 text-tertiary flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">article</span>
+          </div>
+          <p class="text-xs font-bold text-primary-container">Upload rental agreement copy / electricity bill / landlord address proof</p>
+          <span class="text-[11px] text-outline block">Enables generating court-ready 15-day notice header</span>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1 flex-wrap text-xs text-outline">
+          <span>Test Demo:</span>
+          <button onclick="simulateUpload('lease', 'matching')" class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary-container text-[11px] font-semibold border border-outline-variant/30">
+            ✓ Upload Signed Lease Agreement
+          </button>
+        </div>
+
+        <div id="fileDossier-lease" class="hidden p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-tertiary text-lg">verified_user</span>
+              <strong class="text-primary-container" id="fileName-lease">rent_agreement_signed.pdf</strong>
+            </div>
+            <button onclick="removeFile('lease')" class="text-rose-600 hover:underline text-xs font-semibold">Remove</button>
+          </div>
+          <div class="p-3 bg-white rounded-xl border border-outline-variant/30 text-xs text-primary-container space-y-1">
+            <span class="font-bold text-[10px] text-outline uppercase font-label-caps block">Extracted Address:</span>
+            <span>Landlord Address: <strong>Flat 402, Green Meadows, Bengaluru 560034</strong></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- 6. PRIMARY CTA (Proceed to Case Dashboard) -->
+    <!-- ================================================================= -->
+    <div class="pt-6 border-t border-outline-variant/30 space-y-4 text-center">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        
+        <a href="dashboard.html" class="w-full sm:w-auto min-w-[320px] bg-gradient-to-r from-tertiary-container to-tertiary-fixed text-on-tertiary-container hover:from-tertiary hover:to-tertiary-container hover:text-white px-10 py-4.5 rounded-xl font-label-caps text-sm font-extrabold uppercase tracking-wider transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+          <span>Continue to Case Dashboard &amp; Notice Generator</span>
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </a>
+
+      </div>
+      
+      <p class="text-xs text-outline max-w-xl mx-auto leading-relaxed">
+        Your uploaded evidence is encrypted locally and used to generate your ready-to-dispatch 15-Day Statutory Demand Notice.
+      </p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary-container dark:bg-black w-full py-8 border-t border-white/10 text-xs text-surface-variant/70 text-center mt-12">
+    <div class="max-w-container-max mx-auto px-6">
+      © 2026 Juris Path. Confidential Legal Action &amp; Dispute Redressal Platform.
+    </div>
+  </footer>
+
+  <!-- Script Controller: State, OCR, Contradiction Engine, Live Score -->
+  <script>
+    let vaultState = {
+      score: 45,
+      files: {
+        deposit: null,
+        vacate: null,
+        lease: null
+      }
+    };
+
+    function recalculateScore() {
+      let base = 30; // base score for confirmed intake facts
+      if (vaultState.files.deposit) base += 30;
+      if (vaultState.files.vacate) base += 20;
+      if (vaultState.files.lease) base += 20;
+
+      vaultState.score = Math.min(100, base);
+
+      // Update DOM Score Elements
+      document.getElementById('scoreNumber').textContent = vaultState.score;
+      document.getElementById('scoreMeterFill').style.width = vaultState.score + '%';
+
+      const badge = document.getElementById('scoreBadge');
+      const desc = document.getElementById('scoreDescription');
+      const predictor = document.getElementById('missingPredictorBox');
+      const predictorText = document.getElementById('missingPredictorText');
+
+      if (vaultState.score >= 90) {
+        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold font-label-caps uppercase bg-emerald-100 text-emerald-900 border border-emerald-300";
+        badge.textContent = "Court-Ready (95%+)";
+        desc.textContent = "All primary claims are backed by solid documentary evidence. You are ready to generate and dispatch your statutory notice.";
+        if (predictor) predictor.classList.add('hidden');
+      } else if (vaultState.score >= 70) {
+        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold font-label-caps uppercase bg-emerald-50 text-emerald-800 border border-emerald-200";
+        badge.textContent = "Strong Standing (" + vaultState.score + "%)";
+        desc.textContent = "Strong evidentiary basis. Upload remaining lease/address document to reach full readiness.";
+        if (predictor) {
+          predictor.classList.remove('hidden');
+          predictorText.innerHTML = "Upload the <strong>Rental Agreement</strong> to verify the landlord's official address for Speed Post dispatch (+20 Points).";
+        }
+      } else {
+        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold font-label-caps uppercase bg-amber-100 text-amber-900 border border-amber-300";
+        badge.textContent = "Moderate Standing (" + vaultState.score + "%)";
+        desc.textContent = "Upload key documents to eliminate deduction disputes.";
+        if (predictor) {
+          predictor.classList.remove('hidden');
+          predictorText.innerHTML = "Uploading a <strong>Bank Transfer / UPI receipt</strong> confirming the ₹20,000 transaction to the landlord will increase your score by <strong>+30 Points</strong>.";
+        }
+      }
+
+      // Save updated state
+      localStorage.setItem('juris_evidence_score', vaultState.score);
+    }
+
+    function simulateUpload(claimType, scenario) {
+      const dossier = document.getElementById('fileDossier-' + claimType);
+      const badge = document.getElementById('statusBadge-' + claimType);
+      const contradiction = document.getElementById('contradictionAlert-' + claimType);
+
+      dossier.classList.remove('hidden');
+      vaultState.files[claimType] = { name: claimType + '_proof.pdf', scenario: scenario };
+
+      if (scenario === 'mismatch') {
+        badge.className = "status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold font-label-caps uppercase bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-1";
+        badge.innerHTML = '<span class="material-symbols-outlined text-[13px]">warning</span><span>Mismatch Flagged</span>';
+        if (contradiction) contradiction.classList.remove('hidden');
+        document.getElementById('ocrData-deposit').innerHTML = '<span>Date: <strong>12 Feb 2024</strong></span> • <span>Amount: <strong class="text-rose-600">₹15,000</strong> (Mismatch)</span> • <span>Beneficiary: <strong>Landlord Account</strong></span>';
+      } else {
+        badge.className = "status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold font-label-caps uppercase bg-emerald-100 text-emerald-900 border border-emerald-300 flex items-center gap-1";
+        badge.innerHTML = '<span class="material-symbols-outlined text-[13px]">verified</span><span>Verified ✓</span>';
+        if (contradiction) contradiction.classList.add('hidden');
+        if (claimType === 'deposit') {
+          document.getElementById('ocrData-deposit').innerHTML = '<span>Date: <strong>12 Feb 2024</strong></span> • <span>Amount: <strong>₹20,000</strong></span> • <span>Beneficiary: <strong>Landlord Account</strong></span>';
+        }
+      }
+
+      recalculateScore();
+    }
+
+    function handleFileUpload(e, claimType) {
+      if (e.target.files && e.target.files[0]) {
+        simulateUpload(claimType, 'matching');
+      }
+    }
+
+    function removeFile(claimType) {
+      document.getElementById('fileDossier-' + claimType).classList.add('hidden');
+      const badge = document.getElementById('statusBadge-' + claimType);
+      badge.className = "status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold font-label-caps uppercase bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1";
+      badge.innerHTML = '<span class="material-symbols-outlined text-[13px]">pending</span><span>Needs Proof</span>';
+      
+      const contradiction = document.getElementById('contradictionAlert-' + claimType);
+      if (contradiction) contradiction.classList.add('hidden');
+
+      vaultState.files[claimType] = null;
+      recalculateScore();
+    }
+
+    function resolveContradiction(claimType, action) {
+      const contradiction = document.getElementById('contradictionAlert-' + claimType);
+      if (action === 'updateClaim') {
+        document.getElementById('stripAmount').textContent = "₹15,000";
+        alert('Claim updated to ₹15,000. Your case records and demand notice now reflect ₹15,000.');
+      } else {
+        alert('Kept original claim at ₹20,000. We have noted the additional ₹5,000 cash component on record.');
+      }
+      contradiction.classList.add('hidden');
+      const badge = document.getElementById('statusBadge-' + claimType);
+      badge.className = "status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold font-label-caps uppercase bg-emerald-100 text-emerald-900 border border-emerald-300 flex items-center gap-1";
+      badge.innerHTML = '<span class="material-symbols-outlined text-[13px]">verified</span><span>Verified ✓</span>';
+      recalculateScore();
+    }
+
+    // Initialize Page on Load
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Fetch confirmed case from storage
+      const storedCase = localStorage.getItem('juris_confirmed_case') || sessionStorage.getItem('juris_confirmed_case') || localStorage.getItem('juris_temp_case');
+      if (storedCase) {
+        try {
+          const c = JSON.parse(storedCase);
+          if (c.caseId) document.getElementById('stripCaseId').textContent = "CASE " + c.caseId;
+          if (c.disputeTitle) document.getElementById('stripDisputeTitle').textContent = c.disputeTitle;
+          if (c.claimant) document.getElementById('stripClaimant').textContent = c.claimant;
+          if (c.amount) document.getElementById('stripAmount').textContent = c.amount;
+        } catch(e) {}
+      }
+
+      // 2. Fetch selected route from Justice Router
+      const route = localStorage.getItem('juris_selected_route') || 'consumer';
+      const routeNames = {
+        consumer: "Consumer Forum (e-Daakhil) Pathway",
+        lokadalat: "Lok Adalat DLSA Conciliation Pathway",
+        tribunal: "Rent Tribunal / Civil Court Pathway"
+      };
+
+      const routeNameEl = document.getElementById('stripRouteName');
+      if (routeNameEl && routeNames[route]) {
+        routeNameEl.innerHTML = `<span class="material-symbols-outlined text-[13px]">gavel</span><span>${routeNames[route]}</span>`;
+      }
+
+      recalculateScore();
+    });
+  </script>
+</body>
+</html>

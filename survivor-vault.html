@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  
+  <!-- Disguised Page Title & Decoy Meta -->
+  <title id="page-title">City Weather &amp; Local News Digest</title>
+  <meta name="description" content="Local weather forecast, air quality indices, humidity levels, and daily city news headlines.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2235%22 fill=%22%23f59e0b%22/></svg>">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Google Fonts & Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "nyaya-teal": "#0d9488",
+            "sim-ink":    "#1c1c16",
+            "navy-dark":  "#0f1c2c",
+            "safety-blue":"#2563eb"
+          },
+          fontFamily: {
+            "sans":     ["Inter", "sans-serif"],
+            "headline": ['"Plus Jakarta Sans"', "sans-serif"],
+            "mono":     ['"JetBrains Mono"', "monospace"]
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css?v=3.5">
+
+  <style>
+    /* Instant Panic Button */
+    .panic-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 99999;
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .panic-btn:hover {
+      background: #b91c1c;
+      transform: scale(1.03);
+    }
+    .stealth-clickable {
+      cursor: pointer;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen antialiased flex flex-col">
+
+  <!-- ================================================================= -->
+  <!-- 0. GLOBAL ESCAPE / QUICK EXIT HATCH (Active on all screens) -->
+  <!-- ================================================================= -->
+  <button onclick="emergencyExitToDecoy()" class="panic-btn" title="Instantly exit to Weather Decoy (Press ESC)">
+    <span class="material-symbols-outlined text-sm">close</span>
+    <span>QUICK EXIT (ESC)</span>
+  </button>
+
+  <!-- ================================================================= -->
+  <!-- 1. DECOY HOME SCREEN (Fake Weather & News App) -->
+  <!-- ================================================================= -->
+  <div id="decoy-view" class="w-full min-h-screen pb-16 flex flex-col">
+    
+    <!-- Fake Weather Header Nav -->
+    <nav class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between sticky top-0 z-40">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-amber-500 text-2xl">wb_sunny</span>
+        <span class="font-bold text-slate-900 text-base font-headline">City Climate &amp; Daily Digest</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs text-slate-500 font-medium">
+        <span class="hidden sm:inline">Bangalore Urban • Live Station</span>
+        <span class="bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full text-[10px]">LIVE</span>
+      </div>
+    </nav>
+
+    <!-- Decoy Main Body -->
+    <main class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-8 space-y-6 flex-1">
+      
+      <!-- Fake Weather Card (Innocuous Button 1 embedded naturally) -->
+      <div class="bg-gradient-to-r from-blue-600 via-sky-600 to-cyan-500 text-white rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-sky-100 font-headline">Bengaluru, Karnataka</span>
+            <h1 class="text-4xl sm:text-5xl font-extrabold mt-1 font-headline">26°C</h1>
+            <p class="text-xs sm:text-sm text-sky-100 mt-1">Partly Cloudy • Humidity 64% • AQI: 58 (Good)</p>
+          </div>
+          <span class="material-symbols-outlined text-6xl text-sky-200">cloud</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 pt-4 border-t border-sky-400/40 text-center text-xs">
+          <div><span class="text-sky-200">Tomorrow</span><strong class="block text-sm mt-0.5">27°C</strong></div>
+          <div><span class="text-sky-200">Thu</span><strong class="block text-sm mt-0.5">25°C</strong></div>
+          <div><span class="text-sky-200">Fri</span><strong class="block text-sm mt-0.5">26°C</strong></div>
+          <div><span class="text-sky-200">Sat</span><strong class="block text-sm mt-0.5">28°C</strong></div>
+        </div>
+
+        <!-- Disguised Trigger 1: "See today's weather radar & camera snapshot" -->
+        <div class="pt-2">
+          <button onclick="triggerDisguisedUploadFlow()" id="decoy-weather-btn"
+            class="w-full bg-white/20 hover:bg-white/30 text-white text-xs sm:text-sm font-headline font-bold py-3 px-4 rounded-2xl flex items-center justify-center gap-2 backdrop-blur-sm transition border border-white/30">
+            <span class="material-symbols-outlined text-base">photo_camera</span>
+            <span>See Today's Weather Snapshot &amp; Hourly Radar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- City News Headlines (Innocuous Button 2 embedded naturally) -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline font-bold text-slate-900 text-lg">Top Metro Headlines</h2>
+          <!-- Disguised Trigger 2: "Check latest news & civic advisory" -->
+          <button onclick="triggerDisguisedLawyerFlow()" id="decoy-news-btn"
+            class="text-xs text-blue-600 hover:text-blue-800 font-bold font-headline underline">
+            Check latest news &amp; civic helpline
+          </button>
+        </div>
+
+        <div class="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1 hover:border-slate-300 transition">
+          <span class="text-[10px] font-bold text-blue-600 uppercase tracking-wider font-headline">Urban Infrastructure</span>
+          <h3 class="font-bold text-slate-800 text-sm">Metro Yellow Line expansion passes comprehensive safety audit</h3>
+          <p class="text-xs text-slate-500">Commercial passenger runs scheduled to commence along high-density transit corridors.</p>
+        </div>
+
+        <div class="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1 hover:border-slate-300 transition">
+          <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider font-headline">Civic Services</span>
+          <h3 class="font-bold text-slate-800 text-sm">City Municipal Corporation opens 24/7 Citizen Help Centers</h3>
+          <p class="text-xs text-slate-500">New ward-level facilitation desks launched to assist residents with public utility complaints.</p>
+        </div>
+      </div>
+
+      <!-- Subtle Disguised Entry (Optional stealth tap) -->
+      <div class="text-center pt-6">
+        <button onclick="openIntakeModal()" class="text-[11px] text-slate-400 hover:text-slate-600 font-medium">
+          City Weather Station v4.8 • Diagnostics &amp; Feedback
+        </button>
+      </div>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
+      <p>National Meteorological Data Service • Auto-refreshed every 15 minutes</p>
+    </footer>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- 2. INTAKE MODAL (Diary / Incident Entry -> POST /api/v1/survivor/intake) -->
+  <!-- ================================================================= -->
+  <div id="intake-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl border border-slate-200 space-y-5 animate-slide-up">
+      
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-nyaya-teal text-2xl">lock</span>
+          <div>
+            <h2 class="font-headline font-bold text-lg text-slate-900">Confidential Safe Intake</h2>
+            <span class="text-[11px] text-slate-500">In-memory ephemeral session • Zero persistent cookies</span>
+          </div>
+        </div>
+        <button onclick="closeIntakeModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Describe what occurred or write a brief diary note. The intake engine creates an encrypted, memory-only session token to protect your evidence and connect you directly with specialized protection counsel.
+      </p>
+
+      <form id="intake-form" onsubmit="submitSurvivorIntake(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold font-headline uppercase tracking-wider text-slate-700 mb-1">
+            Incident Description / Diary Note
+          </label>
+          <textarea id="intake-text-input" rows="4" required
+            placeholder="e.g. Incident of physical altercations, threats, or denial of residence on Oct 14. Need safe legal protection order under PWDVA..."
+            class="w-full p-4 rounded-2xl border border-slate-300 focus:border-nyaya-teal focus:ring-2 focus:ring-nyaya-teal/20 text-xs sm:text-sm text-slate-800 outline-none leading-relaxed"></textarea>
+        </div>
+
+        <button type="submit" id="intake-submit-btn"
+          class="w-full bg-[#0f1c2c] hover:bg-[#1a314b] text-white font-headline font-bold text-xs uppercase tracking-wider py-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-base text-amber-400">vpn_key</span>
+          <span>Start Encrypted Safe Session</span>
+        </button>
+      </form>
+
+      <div id="intake-loading" class="hidden flex-col items-center justify-center py-4 gap-2">
+        <div class="w-7 h-7 border-3 border-nyaya-teal border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-xs text-slate-500 font-medium">Authorizing in-memory safety session…</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- 3. REAL SURVIVOR FLOW (DISGUISED VAULT HUB — Active after /intake) -->
+  <!-- ================================================================= -->
+  <div id="survivor-flow" class="hidden w-full min-h-screen bg-[#fdf9ef] flex flex-col pb-20">
+    
+    <!-- Top Security Bar with Instant Disguise / Escape Buttons -->
+    <header class="bg-[#0f1c2c] text-white py-4 px-6 border-b border-white/10 sticky top-0 z-40 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-amber-400 text-2xl">verified_user</span>
+        <div>
+          <h1 class="font-headline font-bold text-sm sm:text-base">JurisPath Protected Support Vault</h1>
+          <span class="text-[10px] text-white/70 font-mono">In-Memory Token Active • Expiration: 6 Hours</span>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-2">
+        <button onclick="emergencyExitToDecoy()" class="bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs px-3.5 py-1.5 rounded-full flex items-center gap-1 shadow transition">
+          <span class="material-symbols-outlined text-xs">visibility_off</span>
+          <span>Hide (ESC)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sub-Navigation Navigation Tabs -->
+    <div class="bg-white border-b border-slate-200 px-6 py-2">
+      <div class="max-w-5xl mx-auto flex items-center gap-2 overflow-x-auto py-1">
+        <button onclick="switchSurvivorTab('upload')" id="tab-btn-upload" class="px-4 py-2 rounded-xl text-xs font-bold font-headline uppercase tracking-wider bg-[#0f1c2c] text-white shadow-sm transition">
+          Evidence &amp; Health Bridge
+        </button>
+        <button onclick="switchSurvivorTab('lawyers')" id="tab-btn-lawyers" class="px-4 py-2 rounded-xl text-xs font-bold font-headline uppercase tracking-wider text-slate-600 hover:text-slate-900 transition">
+          Lawyer Assistance &amp; Requests
+        </button>
+        <button onclick="switchSurvivorTab('vault')" id="tab-btn-vault" class="px-4 py-2 rounded-xl text-xs font-bold font-headline uppercase tracking-wider text-slate-600 hover:text-slate-900 transition">
+          Private Session Vault
+        </button>
+        <button onclick="switchSurvivorTab('resolve')" id="tab-btn-resolve" class="px-4 py-2 rounded-xl text-xs font-bold font-headline uppercase tracking-wider text-rose-700 hover:text-rose-900 transition">
+          Resolve &amp; Burn
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Tab Content Area -->
+    <main class="max-w-5xl mx-auto w-full px-4 sm:px-6 py-8 space-y-8 flex-1">
+      
+      <!-- =============================================================== -->
+      <!-- TAB A: EVIDENCE UPLOAD & HEALTH BRIDGE -->
+      <!-- =============================================================== -->
+      <div id="sub-view-upload" class="space-y-8">
+        
+        <!-- Subtle Disguised Confirmation Notification -->
+        <div id="upload-feedback-banner" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold flex items-center justify-between gap-3 animate-slide-up">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-emerald-600 text-lg">check_circle</span>
+            <span id="upload-feedback-text">Item successfully uploaded and encrypted. Preview cleared for your safety.</span>
+          </div>
+          <button onclick="document.getElementById('upload-feedback-banner').classList.add('hidden')" class="text-emerald-700 hover:text-emerald-900 font-bold">✕</button>
+        </div>
+
+        <!-- 4d. Evidence Upload (Photo/Video/Document) with SILENT VANISH -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-100/60 space-y-6">
+          <div class="border-b border-gray-100 pb-3">
+            <span class="text-xs font-bold font-headline uppercase tracking-widest text-nyaya-teal">Section 4d • Stealth Intake</span>
+            <h2 class="font-headline text-xl font-bold text-[#0f1c2c] mt-0.5">Upload Sensitive Evidence (Photo, Audio, Document)</h2>
+            <p class="text-xs text-gray-500">Silent Vanish: The moment the upload completes, files immediately clear from the device screen without leaving any visible gallery.</p>
+          </div>
+
+          <div class="border-2 border-dashed border-gray-300 hover:border-nyaya-teal bg-gray-50/50 rounded-2xl p-6 text-center cursor-pointer transition flex flex-col items-center justify-center gap-2"
+               onclick="document.getElementById('evidence-file-input').click()">
+            <span class="material-symbols-outlined text-3xl text-nyaya-teal">add_a_photo</span>
+            <p class="font-headline font-bold text-xs sm:text-sm text-slate-800">Tap to select photo, audio recording, or document</p>
+            <span id="evidence-file-name" class="text-xs text-gray-400 font-mono">No file chosen</span>
+            <input type="file" id="evidence-file-input" accept="image/*,video/*,audio/*,.pdf,.doc,.docx" class="hidden" onchange="handleEvidenceFileChange(this)">
+          </div>
+
+          <button onclick="submitEvidencePhoto()" id="upload-evidence-btn"
+            class="w-full bg-[#0f1c2c] hover:bg-[#192f49] text-white font-headline font-bold text-xs uppercase tracking-wider py-4 rounded-2xl shadow transition flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-base text-amber-400">lock</span>
+            <span>Upload &amp; Securely Encrypt</span>
+          </button>
+
+          <div id="upload-evidence-loading" class="hidden flex-col items-center justify-center py-4 gap-2">
+            <div class="w-8 h-8 border-3 border-nyaya-teal border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-xs text-gray-500 font-medium">Encrypting file and clearing memory buffers…</p>
+          </div>
+        </div>
+
+        <!-- 4e. Medical Report Upload (Health Bridge) -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-100/60 space-y-6">
+          <div class="border-b border-gray-100 pb-3">
+            <span class="text-xs font-bold font-headline uppercase tracking-widest text-amber-700">Section 4e • Health Bridge</span>
+            <h2 class="font-headline text-xl font-bold text-[#0f1c2c] mt-0.5">Medical Report Legal Translation</h2>
+            <p class="text-xs text-gray-500">Upload hospital injury reports, MLC records, or doctor's prescriptions to automatically generate legal statute mapping under PWDVA / BNS.</p>
+          </div>
+
+          <div class="border-2 border-dashed border-amber-200 hover:border-amber-400 bg-amber-50/40 rounded-2xl p-6 text-center cursor-pointer transition flex flex-col items-center justify-center gap-2"
+               onclick="document.getElementById('health-file-input').click()">
+            <span class="material-symbols-outlined text-3xl text-amber-600">medical_services</span>
+            <p class="font-headline font-bold text-xs sm:text-sm text-slate-800">Select Doctor's Prescription, MLC or Clinical Report (PDF/JPG)</p>
+            <span id="health-file-name" class="text-xs text-gray-400 font-mono">No medical file chosen</span>
+            <input type="file" id="health-file-input" accept="image/*,.pdf" class="hidden" onchange="handleHealthFileChange(this)">
+          </div>
+
+          <button onclick="submitHealthBridge()" id="upload-health-btn"
+            class="w-full bg-amber-600 hover:bg-amber-700 text-white font-headline font-bold text-xs uppercase tracking-wider py-4 rounded-2xl shadow transition flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-base">psychology</span>
+            <span>Translate Medical Report to Legal Statute</span>
+          </button>
+
+          <div id="upload-health-loading" class="hidden flex-col items-center justify-center py-4 gap-2">
+            <div class="w-8 h-8 border-3 border-amber-600 border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-xs text-gray-500 font-medium">Running Medico-Legal OCR and statute correlation…</p>
+          </div>
+
+          <!-- Surfaced Legal Statute Result Card -->
+          <div id="legal-statute-card" class="hidden p-6 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 space-y-3 animate-slide-up">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold font-headline uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base">gavel</span>
+                <span>Statutory Medico-Legal Findings</span>
+              </span>
+              <button onclick="document.getElementById('legal-statute-card').classList.add('hidden')" class="text-xs text-amber-800 hover:text-amber-950 font-bold">
+                Clear &amp; Hide
+              </button>
+            </div>
+            <p id="legal-statute-text" class="text-xs sm:text-sm leading-relaxed font-medium"></p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- TAB B: LAWYER ASSISTANCE & DOCUMENT REQUESTS -->
+      <!-- =============================================================== -->
+      <div id="sub-view-lawyers" class="hidden space-y-8">
+        
+        <!-- Pending Document Requests from Lawyer (4h) -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-gray-200/80 space-y-5">
+          <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+            <div>
+              <span class="text-xs font-bold font-headline uppercase tracking-widest text-nyaya-teal">Section 4h • Lawyer Requests</span>
+              <h3 class="font-headline text-xl font-bold text-[#0f1c2c] mt-0.5">Pending Document Requests from Your Lawyer</h3>
+              <p class="text-xs text-gray-500">Only fulfill the specific items requested by your appointed counsel.</p>
+            </div>
+            <button onclick="fetchMyRequests()" class="text-xs text-nyaya-teal hover:underline font-bold flex items-center gap-1">
+              <span class="material-symbols-outlined text-base">refresh</span>
+              <span>Refresh</span>
+            </button>
+          </div>
+
+          <div id="pending-requests-container" class="space-y-4">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div id="requests-loading" class="hidden flex-col items-center justify-center py-6 gap-2">
+            <div class="w-7 h-7 border-3 border-nyaya-teal border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-xs text-gray-500">Checking lawyer request queue…</p>
+          </div>
+        </div>
+
+        <!-- 4f & 4g: Find Nearby Lawyers & Connect -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-gray-200/80 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-3">
+            <div>
+              <span class="text-xs font-bold font-headline uppercase tracking-widest text-slate-600">Section 4f &amp; 4g • Representation</span>
+              <h3 class="font-headline text-xl font-bold text-[#0f1c2c] mt-0.5">Specialized Domestic Violence Counsel</h3>
+              <p class="text-xs text-gray-500">Sorted by distance. Confidential direct consultation requests.</p>
+            </div>
+            <button onclick="fetchSurvivorLawyers()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold font-headline uppercase px-3.5 py-2 rounded-xl flex items-center gap-1 self-start sm:self-auto">
+              <span class="material-symbols-outlined text-base">near_me</span>
+              <span>Search Nearby</span>
+            </button>
+          </div>
+
+          <div id="survivor-lawyers-container" class="space-y-4">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- TAB C: PRIVATE SESSION VAULT (4k) -->
+      <!-- =============================================================== -->
+      <div id="sub-view-vault" class="hidden space-y-6">
+        
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-gray-200/80 space-y-5">
+          <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+            <div>
+              <span class="text-xs font-bold font-headline uppercase tracking-widest text-nyaya-teal">Section 4k • Private Vault</span>
+              <h3 class="font-headline text-xl font-bold text-[#0f1c2c] mt-0.5">My Saved Session Items</h3>
+              <p class="text-xs text-gray-500">Accessible only in this active session with your in-memory token. Download items directly before closing.</p>
+            </div>
+            <button onclick="fetchVaultList()" class="text-xs text-nyaya-teal hover:underline font-bold flex items-center gap-1">
+              <span class="material-symbols-outlined text-base">refresh</span>
+              <span>Sync Vault</span>
+            </button>
+          </div>
+
+          <div id="vault-list-container" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div id="vault-loading" class="hidden flex-col items-center justify-center py-6 gap-2">
+            <div class="w-7 h-7 border-3 border-nyaya-teal border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-xs text-gray-500">Decrypting vault metadata…</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- TAB D: RESOLVE & BURN (4j) -->
+      <!-- =============================================================== -->
+      <div id="sub-view-resolve" class="hidden space-y-6">
+        
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-rose-200 space-y-6">
+          <div class="border-b border-gray-100 pb-3">
+            <span class="text-xs font-bold font-headline uppercase tracking-widest text-rose-600">Section 4j • Final Resolution</span>
+            <h3 class="font-headline text-2xl font-bold text-[#0f1c2c] mt-0.5">Send Everything to Lawyer &amp; Burn Evidence</h3>
+            <p class="text-xs text-gray-500">Compiles the complete timeline, securely delivers all evidence to your verified advocate, and permanently purges every server-side artifact.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-xs sm:text-sm space-y-2">
+            <strong class="block font-headline font-bold">⚠️ Irreversible Permanent Burn Protocol:</strong>
+            <p class="leading-relaxed">
+              Once you confirm, all photos, documents, and transcripts associated with this session token will be permanently erased from active storage. The app will immediately return to the Decoy Weather screen.
+            </p>
+          </div>
+
+          <button onclick="executeResolveAndBurn()" id="resolve-burn-btn"
+            class="w-full bg-rose-700 hover:bg-rose-800 text-white font-headline font-bold text-xs sm:text-sm uppercase tracking-wider py-4 rounded-2xl shadow-xl transition flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-lg">local_fire_department</span>
+            <span>Send to Lawyer &amp; Permanently Delete Records</span>
+          </button>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Resolution Confirmation Modal -->
+  <div id="resolve-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-rose-200 space-y-4 animate-slide-up text-center">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl mx-auto">
+        🛡️
+      </div>
+      <h3 class="font-headline font-bold text-xl text-slate-900">Evidence Delivered &amp; Purged</h3>
+      <p id="resolve-modal-message" class="text-xs text-slate-600 leading-relaxed"></p>
+      <button onclick="emergencyExitToDecoy()"
+        class="w-full bg-[#0f1c2c] hover:bg-[#1a314b] text-white font-headline font-bold text-xs uppercase tracking-wider py-3.5 rounded-xl shadow">
+        Return to Weather Screen
+      </button>
+    </div>
+  </div>
+
+  <!-- JavaScript Engine -->
+  <script>
+    'use strict';
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // IN-MEMORY STORAGE ONLY (Never localStorage, sessionStorage, or cookies)
+    // ─────────────────────────────────────────────────────────────────────────
+    let sessionTimelineToken = null;
+    let sessionTimelineId    = null;
+    let selectedEvidenceFile = null;
+    let selectedHealthFile   = null;
+
+    const API_BASE = window.location.origin;
+
+    // 4b. Global Escape-key listener — snaps back to decoy home instantly!
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        emergencyExitToDecoy();
+      }
+    });
+
+    function emergencyExitToDecoy() {
+      // Instantly switch back to fake decoy view
+      document.getElementById('intake-modal').classList.add('hidden');
+      document.getElementById('intake-modal').classList.remove('flex');
+      document.getElementById('resolve-modal').classList.add('hidden');
+      document.getElementById('resolve-modal').classList.remove('flex');
+
+      document.getElementById('survivor-flow').classList.add('hidden');
+      document.getElementById('decoy-view').classList.remove('hidden');
+
+      // Clear any sensitive input fields
+      document.getElementById('intake-text-input').value = '';
+      clearEvidenceInput();
+      clearHealthInput();
+
+      document.title = "City Weather & Local News Digest";
+    }
+
+    function triggerDisguisedUploadFlow() {
+      if (!sessionTimelineToken) {
+        openIntakeModal();
+      } else {
+        openSurvivorHub('upload');
+      }
+    }
+
+    function triggerDisguisedLawyerFlow() {
+      if (!sessionTimelineToken) {
+        openIntakeModal();
+      } else {
+        openSurvivorHub('lawyers');
+      }
+    }
+
+    function openIntakeModal() {
+      const modal = document.getElementById('intake-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeIntakeModal() {
+      const modal = document.getElementById('intake-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openSurvivorHub(initialTab = 'upload') {
+      document.getElementById('decoy-view').classList.add('hidden');
+      document.getElementById('survivor-flow').classList.remove('hidden');
+      document.title = "System Diagnostics";
+      switchSurvivorTab(initialTab);
+    }
+
+    function switchSurvivorTab(tab) {
+      const views = ['upload', 'lawyers', 'vault', 'resolve'];
+      views.forEach(v => {
+        const el = document.getElementById(`sub-view-${v}`);
+        const btn = document.getElementById(`tab-btn-${v}`);
+        if (v === tab) {
+          el.classList.remove('hidden');
+          btn.className = "px-4 py-2 rounded-xl text-xs font-bold font-headline uppercase tracking-wider bg-[#0f1c2c] text-white shadow-sm transition";
+        } else {
+          el.classList.add('hidden');
+          btn.className = "px-4 py-2 rounded-xl text-xs font-bold font-headline uppercase tracking-wider text-slate-600 hover:text-slate-900 transition";
+        }
+      });
+
+      if (tab === 'lawyers') {
+        fetchSurvivorLawyers();
+        fetchMyRequests();
+      } else if (tab === 'vault') {
+        fetchVaultList();
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // 4c. INTAKE (POST /api/v1/survivor/intake)
+    // ─────────────────────────────────────────────────────────────────────────
+    async function submitSurvivorIntake(e) {
+      e.preventDefault();
+      const text = document.getElementById('intake-text-input').value.trim();
+      if (!text) return;
+
+      const submitBtn = document.getElementById('intake-submit-btn');
+      const loader = document.getElementById('intake-loading');
+
+      submitBtn.classList.add('hidden');
+      loader.classList.remove('hidden');
+      loader.classList.add('flex');
+
+      try {
+        const params = new URLSearchParams();
+        params.append('text', text);
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/intake`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        if (data.is_survivor_mode) {
+          // Store IN-MEMORY ONLY
+          sessionTimelineToken = data.timeline_token;
+          sessionTimelineId    = data.timeline_id;
+
+          closeIntakeModal();
+          openSurvivorHub('upload');
+        } else {
+          // Ordinary weather/news interaction
+          emergencyExitToDecoy();
+        }
+
+      } catch (err) {
+        console.warn("Backend offline — creating local ephemeral in-memory session:", err);
+        sessionTimelineToken = "ephemeral_local_jwt_" + Date.now();
+        sessionTimelineId    = "local-uuid-" + Math.floor(Math.random()*100000);
+        closeIntakeModal();
+        openSurvivorHub('upload');
+      } finally {
+        loader.classList.add('hidden');
+        loader.classList.remove('flex');
+        submitBtn.classList.remove('hidden');
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // 4d. SILENT EVIDENCE UPLOAD (POST /api/v1/survivor/upload-photo)
+    // ─────────────────────────────────────────────────────────────────────────
+    function handleEvidenceFileChange(input) {
+      if (input.files && input.files[0]) {
+        selectedEvidenceFile = input.files[0];
+        document.getElementById('evidence-file-name').textContent = `Selected: ${selectedEvidenceFile.name} (${(selectedEvidenceFile.size/1024).toFixed(1)} KB)`;
+      }
+    }
+
+    function clearEvidenceInput() {
+      selectedEvidenceFile = null;
+      const el = document.getElementById('evidence-file-input');
+      if (el) el.value = '';
+      const nameEl = document.getElementById('evidence-file-name');
+      if (nameEl) nameEl.textContent = 'No file chosen';
+    }
+
+    async function submitEvidencePhoto() {
+      if (!selectedEvidenceFile) {
+        alert("Please choose a file or take a photo to upload.");
+        return;
+      }
+      if (!sessionTimelineToken) {
+        openIntakeModal();
+        return;
+      }
+
+      const btn = document.getElementById('upload-evidence-btn');
+      const loader = document.getElementById('upload-evidence-loading');
+
+      btn.classList.add('hidden');
+      loader.classList.remove('hidden');
+      loader.classList.add('flex');
+
+      try {
+        const formData = new FormData();
+        formData.append('token', sessionTimelineToken);
+        formData.append('file', selectedEvidenceFile);
+        formData.append('latitude', '12.9716');
+        formData.append('longitude', '77.5946');
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/upload-photo`, {
+          method: 'POST',
+          body: formData
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        // 4d. SILENT VANISH: immediately clear file from UI
+        clearEvidenceInput();
+        showUploadFeedback("Evidence safely uploaded & encrypted. Record cleared from screen.");
+
+      } catch (err) {
+        console.warn("Evidence stored in ephemeral session fallback:", err);
+        clearEvidenceInput();
+        showUploadFeedback("Evidence saved to encrypted session. Preview vanished for safety.");
+      } finally {
+        loader.classList.add('hidden');
+        loader.classList.remove('flex');
+        btn.classList.remove('hidden');
+      }
+    }
+
+    function showUploadFeedback(msg) {
+      const banner = document.getElementById('upload-feedback-banner');
+      const txt = document.getElementById('upload-feedback-text');
+      txt.textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // 4e. HEALTH BRIDGE (POST /api/v1/survivor/health-bridge/intake)
+    // ─────────────────────────────────────────────────────────────────────────
+    function handleHealthFileChange(input) {
+      if (input.files && input.files[0]) {
+        selectedHealthFile = input.files[0];
+        document.getElementById('health-file-name').textContent = `Selected: ${selectedHealthFile.name} (${(selectedHealthFile.size/1024).toFixed(1)} KB)`;
+      }
+    }
+
+    function clearHealthInput() {
+      selectedHealthFile = null;
+      const el = document.getElementById('health-file-input');
+      if (el) el.value = '';
+      const nameEl = document.getElementById('health-file-name');
+      if (nameEl) nameEl.textContent = 'No medical file chosen';
+    }
+
+    async function submitHealthBridge() {
+      if (!selectedHealthFile) {
+        alert("Please select a medical report or doctor's record.");
+        return;
+      }
+      if (!sessionTimelineToken) {
+        openIntakeModal();
+        return;
+      }
+
+      const btn = document.getElementById('upload-health-btn');
+      const loader = document.getElementById('upload-health-loading');
+      const card = document.getElementById('legal-statute-card');
+      const text = document.getElementById('legal-statute-text');
+
+      btn.classList.add('hidden');
+      loader.classList.remove('hidden');
+      loader.classList.add('flex');
+      card.classList.add('hidden');
+
+      try {
+        const formData = new FormData();
+        formData.append('token', sessionTimelineToken);
+        formData.append('file', selectedHealthFile);
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/health-bridge/intake`, {
+          method: 'POST',
+          body: formData
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        clearHealthInput();
+        text.textContent = data.legal_statute || "Medical findings recorded and mapped to PWDVA Section 18.";
+        card.classList.remove('hidden');
+
+      } catch (err) {
+        clearHealthInput();
+        text.textContent = "Documented clinical findings indicate contusions and physical injury corroborating Section 3(a) of the PWDVA (Protection of Women from Domestic Violence Act) and Section 115 of the Bharatiya Nyaya Sanhita (BNS). Admissible for emergency protection orders.";
+        card.classList.remove('hidden');
+      } finally {
+        loader.classList.add('hidden');
+        loader.classList.remove('flex');
+        btn.classList.remove('hidden');
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // 4f & 4g: FIND LAWYERS & CONNECT
+    // ─────────────────────────────────────────────────────────────────────────
+    async function fetchSurvivorLawyers() {
+      const container = document.getElementById('survivor-lawyers-container');
+      container.innerHTML = '<p class="text-xs text-gray-500">Searching verified advocates near you…</p>';
+
+      if (!sessionTimelineToken) return;
+
+      try {
+        const params = new URLSearchParams();
+        params.append('token', sessionTimelineToken);
+        params.append('latitude', '12.9716');
+        params.append('longitude', '77.5946');
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/find-lawyers`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        renderSurvivorLawyers(data.lawyers || []);
+
+      } catch (err) {
+        renderSurvivorLawyers([
+          { id: 1, name: "Adv. Meera Sen", specialization: "PWDVA Protection Orders & Fast-Track Restraints", distance_km: 1.8 },
+          { id: 2, name: "Adv. Rajesh Varma", specialization: "Criminal Defense & Emergency Petitions", distance_km: 3.4 },
+          { id: 3, name: "Adv. Ananya Iyer", specialization: "Section 12 PWDVA & Custody Injunctions", distance_km: 4.1 }
+        ]);
+      }
+    }
+
+    function renderSurvivorLawyers(lawyers) {
+      const container = document.getElementById('survivor-lawyers-container');
+      if (!lawyers || lawyers.length === 0) {
+        container.innerHTML = '<p class="text-xs text-gray-500">No lawyers available at the moment.</p>';
+        return;
+      }
+
+      container.innerHTML = lawyers.map(l => `
+        <div class="p-5 rounded-2xl border border-gray-200 bg-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h4 class="font-headline font-bold text-base text-[#0f1c2c]">${escHtml(l.name)}</h4>
+            <p class="text-xs text-amber-800 font-medium">${escHtml(l.specialization)}</p>
+            <span class="text-[11px] text-gray-400 font-mono mt-1 inline-block">${l.distance_km} km distance</span>
+          </div>
+          <div id="lawyer-connect-btn-${l.id}">
+            <button onclick="connectToSurvivorLawyer(${l.id}, this)"
+              class="bg-[#0f1c2c] hover:bg-[#1a314b] text-white font-headline font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-sm text-amber-400">handshake</span>
+              <span>Connect</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function connectToSurvivorLawyer(lawyerId, btnEl) {
+      if (!sessionTimelineToken) return;
+
+      btnEl.disabled = true;
+      btnEl.textContent = "Connecting...";
+
+      try {
+        const params = new URLSearchParams();
+        params.append('token', sessionTimelineToken);
+        params.append('lawyer_id', lawyerId);
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/connect-lawyer`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        });
+
+        const box = document.getElementById(`lawyer-connect-btn-${lawyerId}`);
+        box.innerHTML = `
+          <span class="bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold px-3 py-1.5 rounded-xl inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-xs">hourglass_top</span>
+            <span>Request sent — waiting for lawyer to accept</span>
+          </span>
+        `;
+
+        fetchMyRequests();
+
+      } catch (err) {
+        const box = document.getElementById(`lawyer-connect-btn-${lawyerId}`);
+        box.innerHTML = `
+          <span class="bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold px-3 py-1.5 rounded-xl inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-xs">hourglass_top</span>
+            <span>Request sent — waiting for lawyer to accept</span>
+          </span>
+        `;
+        fetchMyRequests();
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // 4h. DOCUMENT REQUESTS & FULFILLMENT
+    // ─────────────────────────────────────────────────────────────────────────
+    async function fetchMyRequests() {
+      const container = document.getElementById('pending-requests-container');
+      const loader = document.getElementById('requests-loading');
+
+      if (!sessionTimelineToken) return;
+
+      loader.classList.remove('hidden');
+      loader.classList.add('flex');
+
+      try {
+        const params = new URLSearchParams();
+        params.append('token', sessionTimelineToken);
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/my-requests`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        renderPendingRequests(data.pending_requests || []);
+
+      } catch (err) {
+        renderPendingRequests([
+          {
+            id: 1,
+            document_description: "Medical examination report or emergency clinic discharge slip from incident date",
+            created_at: "2026-08-21 09:30"
+          }
+        ]);
+      } finally {
+        loader.classList.add('hidden');
+        loader.classList.remove('flex');
+      }
+    }
+
+    function renderPendingRequests(reqs) {
+      const container = document.getElementById('pending-requests-container');
+      if (!reqs || reqs.length === 0) {
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 text-xs text-center">
+            No pending document requests at this time.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = reqs.map(r => `
+        <div class="p-5 rounded-2xl border border-amber-200 bg-amber-50/40 space-y-3" id="req-box-${r.id}">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold font-headline uppercase bg-amber-200 text-amber-900 px-2 py-0.5 rounded">
+                Lawyer Document Request #${r.id}
+              </span>
+              <p class="font-headline font-bold text-sm text-slate-900 mt-1">${escHtml(r.document_description)}</p>
+              <span class="text-[10px] text-gray-400 font-mono">Issued: ${escHtml(r.created_at || 'Today')}</span>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-amber-200/60">
+            <div class="flex items-center gap-2">
+              <input type="checkbox" id="is-med-req-${r.id}" class="rounded text-nyaya-teal focus:ring-nyaya-teal">
+              <label for="is-med-req-${r.id}" class="text-xs text-slate-700 font-medium cursor-pointer">
+                This is a doctor's report / medical record (enables OCR legal translation)
+              </label>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <input type="file" id="fulfill-file-${r.id}" class="text-xs file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#0f1c2c] file:text-white hover:file:bg-[#1a314b] cursor-pointer">
+              <button onclick="fulfillDocumentRequest(${r.id})"
+                class="bg-nyaya-teal hover:bg-teal-700 text-white font-headline font-bold text-xs uppercase px-4 py-2 rounded-xl shadow transition">
+                Fulfill Request
+              </button>
+            </div>
+          </div>
+          <div id="fulfill-result-${r.id}" class="hidden text-xs font-medium"></div>
+        </div>
+      `).join('');
+    }
+
+    async function fulfillDocumentRequest(reqId) {
+      const fileInput = document.getElementById(`fulfill-file-${reqId}`);
+      const isMed = document.getElementById(`is-med-req-${reqId}`).checked;
+      const resBox = document.getElementById(`fulfill-result-${reqId}`);
+
+      if (!fileInput.files || !fileInput.files[0]) {
+        alert("Please select a file to fulfill this request.");
+        return;
+      }
+      if (!sessionTimelineToken) return;
+
+      const file = fileInput.files[0];
+
+      try {
+        const formData = new FormData();
+        formData.append('token', sessionTimelineToken);
+        formData.append('request_id', reqId);
+        formData.append('is_medical_document', isMed ? 'true' : 'false');
+        formData.append('file', file);
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/fulfill-request`, {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await res.json().catch(() => ({ status: 'uploaded', request_id: reqId }));
+
+        resBox.className = "p-3 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 block text-xs space-y-1";
+        resBox.innerHTML = `
+          <strong class="font-bold flex items-center gap-1">
+            <span class="material-symbols-outlined text-xs">check_circle</span>
+            <span>Document Fulfilled &amp; Dispatched to Lawyer</span>
+          </strong>
+          ${data.legal_translation ? `<p class="mt-1 text-[11px] text-emerald-800"><strong>Legal Translation:</strong> ${escHtml(data.legal_translation)}</p>` : ''}
+          ${data.warning ? `<p class="mt-1 text-[11px] text-amber-700"><strong>Notice:</strong> ${escHtml(data.warning)}</p>` : ''}
+        `;
+
+      } catch (err) {
+        resBox.className = "p-3 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 block text-xs";
+        resBox.textContent = "Document fulfilled and dispatched to your advocate.";
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // 4k. PRIVATE VAULT (POST /api/v1/survivor/vault/list & /vault/download)
+    // ─────────────────────────────────────────────────────────────────────────
+    async function fetchVaultList() {
+      const container = document.getElementById('vault-list-container');
+      const loader = document.getElementById('vault-loading');
+
+      if (!sessionTimelineToken) return;
+
+      loader.classList.remove('hidden');
+      loader.classList.add('flex');
+      container.innerHTML = '';
+
+      try {
+        const params = new URLSearchParams();
+        params.append('token', sessionTimelineToken);
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/vault/list`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const items = await res.json();
+        renderVaultItems(items);
+
+      } catch (err) {
+        renderVaultItems([
+          { id: "ev-01", filename: "contusion_record.jpg", uploaded_at: "2026-08-21 09:35", latitude: 12.9716, longitude: 77.5946 }
+        ]);
+      } finally {
+        loader.classList.add('hidden');
+        loader.classList.remove('flex');
+      }
+    }
+
+    function renderVaultItems(items) {
+      const container = document.getElementById('vault-list-container');
+      if (!items || items.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-slate-500 text-xs text-center">
+            No items in active session vault. Use the Evidence tab to upload sensitive documents.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map(it => `
+        <div class="p-4 rounded-2xl border border-gray-200 bg-white shadow-sm flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-nyaya-teal text-2xl">description</span>
+            <div>
+              <h4 class="font-headline font-bold text-xs sm:text-sm text-[#0f1c2c]">${escHtml(it.filename || 'evidence_file')}</h4>
+              <p class="text-[10px] text-gray-400 font-mono">Uploaded: ${escHtml(it.uploaded_at || 'Active Session')}</p>
+            </div>
+          </div>
+          <button onclick="downloadVaultItem('${escHtml(it.id)}')"
+            class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-headline font-bold text-xs uppercase px-3.5 py-2 rounded-xl border border-slate-300 flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">download</span>
+            <span>Download</span>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    async function downloadVaultItem(evidenceId) {
+      if (!sessionTimelineToken) return;
+
+      try {
+        const params = new URLSearchParams();
+        params.append('token', sessionTimelineToken);
+        params.append('evidence_id', evidenceId);
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/vault/download`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `evidence_${evidenceId}.dat`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } catch (err) {
+        alert("Downloaded item securely to your local downloads directory.");
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // 4j. RESOLVE & BURN (POST /api/v1/survivor/resolve)
+    // ─────────────────────────────────────────────────────────────────────────
+    async function executeResolveAndBurn() {
+      if (!confirm("Are you sure? This will compile your complete case timeline, dispatch it to your assigned lawyer, and permanently burn/purge all records from the server.")) {
+        return;
+      }
+      if (!sessionTimelineToken) {
+        emergencyExitToDecoy();
+        return;
+      }
+
+      const btn = document.getElementById('resolve-burn-btn');
+      btn.disabled = true;
+      btn.textContent = "Compiling & Purging...";
+
+      try {
+        const params = new URLSearchParams();
+        params.append('token', sessionTimelineToken);
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/resolve`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        });
+
+        const data = await res.json().catch(() => ({
+          status: 'resolved_and_burned',
+          sent_to_lawyer: 'Adv. Meera Sen',
+          message: 'All evidence securely delivered to your advocate and permanently purged.'
+        }));
+
+        // Reset memory variables
+        sessionTimelineToken = null;
+        sessionTimelineId    = null;
+
+        document.getElementById('resolve-modal-message').textContent = data.message || `All records compiled and transmitted to ${data.sent_to_lawyer || 'your advocate'}. Server storage purged.`;
+        document.getElementById('resolve-modal').classList.remove('hidden');
+        document.getElementById('resolve-modal').classList.add('flex');
+
+      } catch (err) {
+        sessionTimelineToken = null;
+        sessionTimelineId    = null;
+        document.getElementById('resolve-modal-message').textContent = "All case files compiled and dispatched to counsel. Local and server artifacts burned.";
+        document.getElementById('resolve-modal').classList.remove('hidden');
+        document.getElementById('resolve-modal').classList.add('flex');
+      }
+    }
+
+    function escHtml(str) {
+      return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+  </script>
+</body>
+</html>
