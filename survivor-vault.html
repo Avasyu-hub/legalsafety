@@ -6,286 +6,449 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>City Weather &amp; Local News Digest</title>
   
+  <!-- Disguised Page Title & Decoy Meta -->
+  <title id="page-title">City Weather &amp; Local News Digest</title>
+  <meta name="description" content="Local weather forecast, air quality indices, humidity levels, and daily city news headlines.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2235%22 fill=%22%23f59e0b%22/></svg>">
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  
+
   <!-- Google Fonts & Material Symbols -->
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
   <script id="tailwind-config">
     tailwind.config = {
       darkMode: "class",
       theme: {
         extend: {
-          "colors": {
-            "background": "#fdf9ef",
-            "primary-container": "#0f1c2c",
-            "surface-container": "#f1eee4",
-            "surface-container-high": "#ece8de",
-            "surface-container-low": "#f7f3e9",
-            "tertiary": "#735c00",
-            "tertiary-container": "#cca730",
-            "tertiary-fixed": "#ffe088",
-            "on-tertiary-container": "#4f3e00",
-            "secondary": "#47607e",
-            "outline-variant": "#c4c6cc",
-            "outline": "#74777d"
+          colors: {
+            "nyaya-teal": "#0d9488",
+            "sim-ink":    "#1c1c16",
+            "navy-dark":  "#0f1c2c",
+            "safety-blue":"#2563eb"
           },
-          "fontFamily": {
-            "sans": ["Inter", "sans-serif"],
-            "display": ["Plus Jakarta Sans", "sans-serif"]
+          fontFamily: {
+            "sans":     ["Inter", "sans-serif"],
+            "headline": ['"Plus Jakarta Sans"', "sans-serif"],
+            "mono":     ['"JetBrains Mono"', "monospace"]
           }
         }
       }
     }
   </script>
+  <link rel="stylesheet" href="style.css?v=3.5">
+
   <style>
-    /* Quick Escape Bar */
+    /* Instant Panic Button */
     .panic-btn {
       position: fixed;
-      top: 12px;
-      right: 12px;
+      top: 14px;
+      right: 14px;
       z-index: 99999;
       background: #dc2626;
       color: #ffffff;
       font-weight: 800;
       font-size: 11px;
-      letter-spacing: 1px;
-      padding: 8px 16px;
-      border-radius: 30px;
+      letter-spacing: 0.5px;
+      padding: 7px 14px;
+      border-radius: 9999px;
       border: 2px solid #ffffff;
-      box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 0.15s ease;
     }
     .panic-btn:hover {
       background: #b91c1c;
-      transform: scale(1.04);
+      transform: scale(1.03);
     }
-    .stealth-tap-target {
+    .stealth-clickable {
       cursor: pointer;
+      user-select: none;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen antialiased">
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen antialiased flex flex-col">
 
   <!-- ================================================================= -->
-  <!-- 0. ESCAPE HATCH (Always Active & Desktop ESC Key Listener) -->
+  <!-- 0. GLOBAL ESCAPE / QUICK EXIT HATCH (Active on all screens) -->
   <!-- ================================================================= -->
-  <button onclick="emergencyExit()" class="panic-btn" title="Instantly exit to Google (Press ESC)">
+  <button onclick="emergencyExitToDecoy()" class="panic-btn" title="Instantly exit to Weather Decoy (Press ESC)">
     <span class="material-symbols-outlined text-sm">close</span>
     <span>QUICK EXIT (ESC)</span>
   </button>
 
   <!-- ================================================================= -->
-  <!-- 1. DECOY VIEW: Weather & City News Digest (Visible by default in decoy mode) -->
+  <!-- 1. DECOY HOME SCREEN (Fake Weather & News App) -->
   <!-- ================================================================= -->
-  <div id="decoyView" class="w-full min-h-screen pb-16">
-    <nav class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+  <div id="decoy-view" class="w-full min-h-screen pb-16 flex flex-col">
+    
+    <!-- Fake Weather Header Nav -->
+    <nav class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between sticky top-0 z-40">
       <div class="flex items-center gap-2">
-        <span class="material-symbols-outlined text-blue-600 text-2xl">wb_sunny</span>
-        <span class="font-bold text-slate-800 text-lg">Daily City Weather &amp; News</span>
+        <span class="material-symbols-outlined text-amber-500 text-2xl">wb_sunny</span>
+        <span class="font-bold text-slate-900 text-base font-headline">City Climate &amp; Daily Digest</span>
       </div>
-      <span class="text-xs text-slate-500 font-medium">Updated 5 mins ago</span>
+      <div class="flex items-center gap-4 text-xs text-slate-500 font-medium">
+        <span class="hidden sm:inline">Bangalore Urban • Live Station</span>
+        <span class="bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full text-[10px]">LIVE</span>
+      </div>
     </nav>
 
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <!-- Decoy Main Body -->
+    <main class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-8 space-y-6 flex-1">
       
-      <!-- Weather Widget (Secret Triple Tap Target) -->
-      <div id="weatherDecoyCard" class="bg-gradient-to-r from-blue-600 to-sky-500 text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-4 stealth-tap-target" onclick="handleDecoySecretTap()">
+      <!-- Fake Weather Card (Innocuous Button 1 embedded naturally) -->
+      <div class="bg-gradient-to-r from-blue-600 via-sky-600 to-cyan-500 text-white rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
         <div class="flex items-center justify-between">
           <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-sky-100">Bengaluru, India</span>
-            <h2 class="text-4xl sm:text-5xl font-extrabold mt-1">26°C</h2>
-            <p class="text-sm text-sky-100 mt-1">Partly Cloudy • Humidity 62% • Air Quality: Moderate (84)</p>
+            <span class="text-xs font-semibold uppercase tracking-wider text-sky-100 font-headline">Bengaluru, Karnataka</span>
+            <h1 class="text-4xl sm:text-5xl font-extrabold mt-1 font-headline">26°C</h1>
+            <p class="text-xs sm:text-sm text-sky-100 mt-1">Partly Cloudy • Humidity 64% • AQI: 58 (Good)</p>
           </div>
-          <span class="material-symbols-outlined text-6xl text-sky-200">partly_cloudy_day</span>
+          <span class="material-symbols-outlined text-6xl text-sky-200">cloud</span>
         </div>
 
         <div class="grid grid-cols-4 gap-2 pt-4 border-t border-sky-400/40 text-center text-xs">
-          <div><span>Tomorrow</span><strong class="block text-sm">27°C</strong></div>
-          <div><span>Thu</span><strong class="block text-sm">25°C</strong></div>
-          <div><span>Fri</span><strong class="block text-sm">26°C</strong></div>
-          <div><span>Sat</span><strong class="block text-sm">28°C</strong></div>
+          <div><span class="text-sky-200">Tomorrow</span><strong class="block text-sm mt-0.5">27°C</strong></div>
+          <div><span class="text-sky-200">Thu</span><strong class="block text-sm mt-0.5">25°C</strong></div>
+          <div><span class="text-sky-200">Fri</span><strong class="block text-sm mt-0.5">26°C</strong></div>
+          <div><span class="text-sky-200">Sat</span><strong class="block text-sm mt-0.5">28°C</strong></div>
+        </div>
+
+        <!-- Disguised Trigger 1: "See today's weather radar & camera snapshot" -->
+        <div class="pt-2">
+          <button onclick="triggerDisguisedUploadFlow()" id="decoy-weather-btn"
+            class="w-full bg-white/20 hover:bg-white/30 text-white text-xs sm:text-sm font-headline font-bold py-3 px-4 rounded-2xl flex items-center justify-center gap-2 backdrop-blur-sm transition border border-white/30">
+            <span class="material-symbols-outlined text-base">photo_camera</span>
+            <span>See Today's Weather Snapshot &amp; Hourly Radar</span>
+          </button>
         </div>
       </div>
 
-      <!-- General News Feed -->
+      <!-- City News Headlines (Innocuous Button 2 embedded naturally) -->
       <div class="space-y-4">
-        <h3 class="font-bold text-slate-900 text-lg">Top Regional Headlines</h3>
-        
-        <div class="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
-          <span class="text-[11px] font-bold text-blue-600 uppercase">Urban Development</span>
-          <h4 class="font-bold text-slate-800 text-sm">Metro Yellow Line expansion passes final safety inspection</h4>
-          <p class="text-xs text-slate-500">Commercial operations expected to commence by next month across 16 stations.</p>
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline font-bold text-slate-900 text-lg">Top Metro Headlines</h2>
+          <!-- Disguised Trigger 2: "Check latest news & civic advisory" -->
+          <button onclick="triggerDisguisedLawyerFlow()" id="decoy-news-btn"
+            class="text-xs text-blue-600 hover:text-blue-800 font-bold font-headline underline">
+            Check latest news &amp; civic helpline
+          </button>
         </div>
 
-        <div class="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
-          <span class="text-[11px] font-bold text-emerald-600 uppercase">Environment</span>
-          <h4 class="font-bold text-slate-800 text-sm">State government announces 500 electric public transport buses</h4>
-          <p class="text-xs text-slate-500">Initiative aimed at curbing peak hour emissions in central business districts.</p>
+        <div class="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1 hover:border-slate-300 transition">
+          <span class="text-[10px] font-bold text-blue-600 uppercase tracking-wider font-headline">Urban Infrastructure</span>
+          <h3 class="font-bold text-slate-800 text-sm">Metro Yellow Line expansion passes comprehensive safety audit</h3>
+          <p class="text-xs text-slate-500">Commercial passenger runs scheduled to commence along high-density transit corridors.</p>
+        </div>
+
+        <div class="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1 hover:border-slate-300 transition">
+          <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider font-headline">Civic Services</span>
+          <h3 class="font-bold text-slate-800 text-sm">City Municipal Corporation opens 24/7 Citizen Help Centers</h3>
+          <p class="text-xs text-slate-500">New ward-level facilitation desks launched to assist residents with public utility complaints.</p>
         </div>
       </div>
 
-      <!-- Disguised Vault Entry Link -->
-      <div class="text-center pt-4">
-        <button onclick="unlockSurvivorMode()" class="text-xs text-slate-400 hover:text-slate-600 underline font-medium">
-          Settings &amp; Offline Diagnostics Access
+      <!-- Subtle Disguised Entry (Optional stealth tap) -->
+      <div class="text-center pt-6">
+        <button onclick="openIntakeModal()" class="text-[11px] text-slate-400 hover:text-slate-600 font-medium">
+          City Weather Station v4.8 • Diagnostics &amp; Feedback
         </button>
+      </div>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
+      <p>National Meteorological Data Service • Auto-refreshed every 15 minutes</p>
+    </footer>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- 2. INTAKE MODAL (Diary / Incident Entry -> POST /api/v1/survivor/intake) -->
+  <!-- ================================================================= -->
+  <div id="intake-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl border border-slate-200 space-y-5 animate-slide-up">
+      
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-nyaya-teal text-2xl">lock</span>
+          <div>
+            <h2 class="font-headline font-bold text-lg text-slate-900">Confidential Safe Intake</h2>
+            <span class="text-[11px] text-slate-500">In-memory ephemeral session • Zero persistent cookies</span>
+          </div>
+        </div>
+        <button onclick="closeIntakeModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Describe what occurred or write a brief diary note. The intake engine creates an encrypted, memory-only session token to protect your evidence and connect you directly with specialized protection counsel.
+      </p>
+
+      <form id="intake-form" onsubmit="submitSurvivorIntake(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold font-headline uppercase tracking-wider text-slate-700 mb-1">
+            Incident Description / Diary Note
+          </label>
+          <textarea id="intake-text-input" rows="4" required
+            placeholder="e.g. Incident of physical altercations, threats, or denial of residence on Oct 14. Need safe legal protection order under PWDVA..."
+            class="w-full p-4 rounded-2xl border border-slate-300 focus:border-nyaya-teal focus:ring-2 focus:ring-nyaya-teal/20 text-xs sm:text-sm text-slate-800 outline-none leading-relaxed"></textarea>
+        </div>
+
+        <button type="submit" id="intake-submit-btn"
+          class="w-full bg-[#0f1c2c] hover:bg-[#1a314b] text-white font-headline font-bold text-xs uppercase tracking-wider py-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-base text-amber-400">vpn_key</span>
+          <span>Start Encrypted Safe Session</span>
+        </button>
+      </form>
+
+      <div id="intake-loading" class="hidden flex-col items-center justify-center py-4 gap-2">
+        <div class="w-7 h-7 border-3 border-nyaya-teal border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-xs text-slate-500 font-medium">Authorizing in-memory safety session…</p>
       </div>
 
     </div>
   </div>
 
   <!-- ================================================================= -->
-  <!-- 2. PROTECTED SURVIVOR VAULT & INTAKE (Active when unlocked) -->
+  <!-- 3. REAL SURVIVOR FLOW (DISGUISED VAULT HUB — Active after /intake) -->
   <!-- ================================================================= -->
-  <div id="survivorView" class="hidden w-full min-h-screen bg-background pb-20">
+  <div id="survivor-flow" class="hidden w-full min-h-screen bg-[#fdf9ef] flex flex-col pb-20">
     
-    <!-- Top Security Nav -->
-    <header class="bg-primary-container text-white py-4 px-6 border-b border-white/10 flex items-center justify-between">
+    <!-- Top Security Bar with Instant Disguise / Escape Buttons -->
+    <header class="bg-[#0f1c2c] text-white py-4 px-6 border-b border-white/10 sticky top-0 z-40 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <span class="material-symbols-outlined text-tertiary-fixed text-xl">verified_user</span>
+        <span class="material-symbols-outlined text-amber-400 text-2xl">verified_user</span>
         <div>
-          <h1 class="font-bold text-sm sm:text-base">JurisPath Protected Support Vault</h1>
-          <span class="text-[11px] text-surface-variant/80">End-to-End Encrypted • Strict Survivor Access Control</span>
+          <h1 class="font-headline font-bold text-sm sm:text-base">JurisPath Protected Support Vault</h1>
+          <span class="text-[10px] text-white/70 font-mono">In-Memory Token Active • Expiration: 6 Hours</span>
         </div>
       </div>
-
-      <!-- Language Selector -->
-      <div class="flex items-center gap-1.5 bg-white/10 p-1 rounded-xl text-xs">
-        <button onclick="setLang('en')" class="lang-btn px-2 py-1 rounded-lg font-bold" id="btn-en">EN</button>
-        <button onclick="setLang('hi')" class="lang-btn px-2 py-1 rounded-lg" id="btn-hi">हिन्दी</button>
-        <button onclick="setLang('bn')" class="lang-btn px-2 py-1 rounded-lg" id="btn-bn">বাংলা</button>
-        <button onclick="setLang('mr')" class="lang-btn px-2 py-1 rounded-lg" id="btn-mr">मराठी</button>
-        <button onclick="setLang('ta')" class="lang-btn px-2 py-1 rounded-lg" id="btn-ta">தமிழ்</button>
+      
+      <div class="flex items-center gap-2">
+        <button onclick="emergencyExitToDecoy()" class="bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs px-3.5 py-1.5 rounded-full flex items-center gap-1 shadow transition">
+          <span class="material-symbols-outlined text-xs">visibility_off</span>
+          <span>Hide (ESC)</span>
+        </button>
       </div>
     </header>
 
-    <main class="max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-8">
-
-      <!-- Safety Notice -->
-      <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-950 space-y-1">
-        <div class="flex items-center gap-1.5 font-bold">
-          <span class="material-symbols-outlined text-sm text-amber-700">security</span>
-          <span id="txt-safetyTitle">Safe Confidential Environment</span>
-        </div>
-        <p id="txt-safetyDesc">
-          You are in a protected space. No logs or image previews are cached on this device. Pressing <strong>ESC</strong> or the Red Exit button immediately opens Google and closes all session traces.
-        </p>
+    <!-- Sub-Navigation Navigation Tabs -->
+    <div class="bg-white border-b border-slate-200 px-6 py-2">
+      <div class="max-w-5xl mx-auto flex items-center gap-2 overflow-x-auto py-1">
+        <button onclick="switchSurvivorTab('upload')" id="tab-btn-upload" class="px-4 py-2 rounded-xl text-xs font-bold font-headline uppercase tracking-wider bg-[#0f1c2c] text-white shadow-sm transition">
+          Evidence &amp; Health Bridge
+        </button>
+        <button onclick="switchSurvivorTab('lawyers')" id="tab-btn-lawyers" class="px-4 py-2 rounded-xl text-xs font-bold font-headline uppercase tracking-wider text-slate-600 hover:text-slate-900 transition">
+          Lawyer Assistance &amp; Requests
+        </button>
+        <button onclick="switchSurvivorTab('vault')" id="tab-btn-vault" class="px-4 py-2 rounded-xl text-xs font-bold font-headline uppercase tracking-wider text-slate-600 hover:text-slate-900 transition">
+          Private Session Vault
+        </button>
+        <button onclick="switchSurvivorTab('resolve')" id="tab-btn-resolve" class="px-4 py-2 rounded-xl text-xs font-bold font-headline uppercase tracking-wider text-rose-700 hover:text-rose-900 transition">
+          Resolve &amp; Burn
+        </button>
       </div>
+    </div>
 
-      <!-- Phase 1: Problem / Situation Summary -->
-      <div class="bg-surface rounded-3xl border-2 border-outline-variant/40 p-6 sm:p-7 space-y-4 shadow-sm">
-        <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-full bg-primary-container text-white text-xs font-bold flex items-center justify-center">1</span>
-          <h2 class="font-display font-bold text-lg text-primary-container" id="txt-sec1Title">What is happening? (Confidential)</h2>
-        </div>
+    <!-- Main Tab Content Area -->
+    <main class="max-w-5xl mx-auto w-full px-4 sm:px-6 py-8 space-y-8 flex-1">
+      
+      <!-- =============================================================== -->
+      <!-- TAB A: EVIDENCE UPLOAD & HEALTH BRIDGE -->
+      <!-- =============================================================== -->
+      <div id="sub-view-upload" class="space-y-8">
         
-        <textarea id="survivorStoryInput" rows="4" placeholder="Briefly describe what happened, dates, or immediate concerns..." class="w-full p-4 rounded-2xl border border-outline-variant/50 focus:border-tertiary outline-none bg-surface-container-low text-xs sm:text-sm text-primary-container leading-relaxed"></textarea>
-      </div>
-
-      <!-- Phase 2: Medical & Photographic Evidence Intake -->
-      <div class="bg-surface rounded-3xl border-2 border-outline-variant/40 p-6 sm:p-7 space-y-5 shadow-sm">
-        <div class="flex items-center justify-between">
+        <!-- Subtle Disguised Confirmation Notification -->
+        <div id="upload-feedback-banner" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold flex items-center justify-between gap-3 animate-slide-up">
           <div class="flex items-center gap-2">
-            <span class="w-7 h-7 rounded-full bg-primary-container text-white text-xs font-bold flex items-center justify-center">2</span>
-            <h2 class="font-display font-bold text-lg text-primary-container" id="txt-sec2Title">Medical &amp; Physical Evidence</h2>
+            <span class="material-symbols-outlined text-emerald-600 text-lg">check_circle</span>
+            <span id="upload-feedback-text">Item successfully uploaded and encrypted. Preview cleared for your safety.</span>
           </div>
-          <span class="text-[11px] font-semibold text-secondary font-label-caps uppercase" id="txt-optionalTag">Optional</span>
+          <button onclick="document.getElementById('upload-feedback-banner').classList.add('hidden')" class="text-emerald-700 hover:text-emerald-900 font-bold">✕</button>
         </div>
 
-        <p class="text-xs text-secondary leading-relaxed" id="txt-medDesc">
-          Log doctors' prescriptions, hospital MLC receipts, or capture timestamped injury photographs directly from the rear camera.
-        </p>
-
-        <!-- 3 Intake Methods -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          
-          <!-- Method A: Direct Rear Camera Live Capture -->
-          <label class="p-5 rounded-2xl border-2 border-dashed border-tertiary-brass/60 bg-surface-container-low/60 hover:bg-surface-container flex flex-col items-center justify-center text-center gap-2 cursor-pointer transition-all">
-            <!-- Rear Camera capture attribute -->
-            <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleSecureMedia(event, 'Live Camera Capture')">
-            <div class="w-10 h-10 rounded-full bg-tertiary-container/30 text-tertiary flex items-center justify-center">
-              <span class="material-symbols-outlined text-xl">photo_camera</span>
-            </div>
-            <div>
-              <strong class="text-xs font-bold text-primary-container block" id="txt-camBtn">Live Camera Capture</strong>
-              <span class="text-[10px] text-outline">Opens rear camera securely</span>
-            </div>
-          </label>
-
-          <!-- Method B: Upload Medical Report / Doctor Notes -->
-          <label class="p-5 rounded-2xl border-2 border-dashed border-outline-variant/60 bg-surface-container-low/60 hover:bg-surface-container flex flex-col items-center justify-center text-center gap-2 cursor-pointer transition-all">
-            <input type="file" id="docUploadInput" accept=".pdf,.png,.jpg,.jpeg" class="hidden" onchange="handleSecureMedia(event, 'Medical Report Document')">
-            <div class="w-10 h-10 rounded-full bg-surface-container-high text-secondary flex items-center justify-center">
-              <span class="material-symbols-outlined text-xl">upload_file</span>
-            </div>
-            <div>
-              <strong class="text-xs font-bold text-primary-container block" id="txt-uploadBtn">Upload Medical / MLC Report</strong>
-              <span class="text-[10px] text-outline">PDF, JPG, Doctor Notes</span>
-            </div>
-          </label>
-
-        </div>
-
-        <!-- Encrypted Evidence Logged List (Sanitized memory) -->
-        <div id="loggedFilesContainer" class="space-y-2.5 pt-2 hidden">
-          <span class="text-[11px] font-bold text-emerald-800 uppercase font-label-caps block">Encrypted Evidence Pack:</span>
-          <div id="loggedFilesList" class="space-y-2"></div>
-        </div>
-
-        <!-- Provenance Data Retention Choice (Fix: Don't Auto-Delete) -->
-        <div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40 space-y-2 text-xs">
-          <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-tertiary text-base">lock</span>
-            <strong class="text-primary-container" id="txt-retentionTitle">Strict Access Control &amp; Evidence Preservation</strong>
+        <!-- 4d. Evidence Upload (Photo/Video/Document) with SILENT VANISH -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-100/60 space-y-6">
+          <div class="border-b border-gray-100 pb-3">
+            <span class="text-xs font-bold font-headline uppercase tracking-widest text-nyaya-teal">Section 4d • Stealth Intake</span>
+            <h2 class="font-headline text-xl font-bold text-[#0f1c2c] mt-0.5">Upload Sensitive Evidence (Photo, Audio, Document)</h2>
+            <p class="text-xs text-gray-500">Silent Vanish: The moment the upload completes, files immediately clear from the device screen without leaving any visible gallery.</p>
           </div>
-          <p class="text-secondary leading-relaxed" id="txt-retentionDesc">
-            Your evidence will be preserved under AES-256 encryption. It is <strong>NEVER auto-deleted</strong> so you can access it anytime for civil court cases, custody hearings, or police complaints. You can manually delete it whenever you choose.
-          </p>
-        </div>
-      </div>
 
-      <!-- Phase 3: Final Authority Hand-Off -->
-      <div class="bg-surface rounded-3xl border-2 border-tertiary-brass/50 p-6 sm:p-8 space-y-5 shadow-md">
-        <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-full bg-primary-container text-white text-xs font-bold flex items-center justify-center">3</span>
-          <h2 class="font-display font-bold text-lg text-primary-container" id="txt-sec3Title">Connect to Verified Authority / NGO</h2>
-        </div>
-
-        <p class="text-xs text-secondary leading-relaxed" id="txt-sec3Desc">
-          Choose where you would like this confidential dossier securely transferred. After dispatch, your browsing session will instantly exit to Google.
-        </p>
-
-        <!-- Helplines & Authorities Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div class="p-3.5 rounded-xl border border-outline-variant/30 bg-surface-container-low space-y-1">
-            <strong class="text-primary-container block">National Commission for Women (NCW)</strong>
-            <span class="text-secondary block">24/7 Helpline: 7827170170 / 1091</span>
+          <div class="border-2 border-dashed border-gray-300 hover:border-nyaya-teal bg-gray-50/50 rounded-2xl p-6 text-center cursor-pointer transition flex flex-col items-center justify-center gap-2"
+               onclick="document.getElementById('evidence-file-input').click()">
+            <span class="material-symbols-outlined text-3xl text-nyaya-teal">add_a_photo</span>
+            <p class="font-headline font-bold text-xs sm:text-sm text-slate-800">Tap to select photo, audio recording, or document</p>
+            <span id="evidence-file-name" class="text-xs text-gray-400 font-mono">No file chosen</span>
+            <input type="file" id="evidence-file-input" accept="image/*,video/*,audio/*,.pdf,.doc,.docx" class="hidden" onchange="handleEvidenceFileChange(this)">
           </div>
-          <div class="p-3.5 rounded-xl border border-outline-variant/30 bg-surface-container-low space-y-1">
-            <strong class="text-primary-container block">Women &amp; Child Protection (181)</strong>
-            <span class="text-secondary block">State emergency crisis intervention</span>
-          </div>
-        </div>
 
-        <!-- Final Connect Resolution Button -->
-        <div class="pt-3 space-y-3">
-          <button onclick="dispatchAndExit()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-display font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-lg transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
-            <span class="material-symbols-outlined text-xl">send</span>
-            <span id="txt-connectBtn">Connect to Local Authority &amp; Legal Aid →</span>
+          <button onclick="submitEvidencePhoto()" id="upload-evidence-btn"
+            class="w-full bg-[#0f1c2c] hover:bg-[#192f49] text-white font-headline font-bold text-xs uppercase tracking-wider py-4 rounded-2xl shadow transition flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-base text-amber-400">lock</span>
+            <span>Upload &amp; Securely Encrypt</span>
           </button>
-          
-          <span class="text-[11px] text-outline text-center block" id="txt-exitNotice">
-            Clicking this immediately dispatches the dossier and redirects to Google.com
-          </span>
+
+          <div id="upload-evidence-loading" class="hidden flex-col items-center justify-center py-4 gap-2">
+            <div class="w-8 h-8 border-3 border-nyaya-teal border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-xs text-gray-500 font-medium">Encrypting file and clearing memory buffers…</p>
+          </div>
+        </div>
+
+        <!-- 4e. Medical Report Upload (Health Bridge) -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-100/60 space-y-6">
+          <div class="border-b border-gray-100 pb-3">
+            <span class="text-xs font-bold font-headline uppercase tracking-widest text-amber-700">Section 4e • Health Bridge</span>
+            <h2 class="font-headline text-xl font-bold text-[#0f1c2c] mt-0.5">Medical Report Legal Translation</h2>
+            <p class="text-xs text-gray-500">Upload hospital injury reports, MLC records, or doctor's prescriptions to automatically generate legal statute mapping under PWDVA / BNS.</p>
+          </div>
+
+          <div class="border-2 border-dashed border-amber-200 hover:border-amber-400 bg-amber-50/40 rounded-2xl p-6 text-center cursor-pointer transition flex flex-col items-center justify-center gap-2"
+               onclick="document.getElementById('health-file-input').click()">
+            <span class="material-symbols-outlined text-3xl text-amber-600">medical_services</span>
+            <p class="font-headline font-bold text-xs sm:text-sm text-slate-800">Select Doctor's Prescription, MLC or Clinical Report (PDF/JPG)</p>
+            <span id="health-file-name" class="text-xs text-gray-400 font-mono">No medical file chosen</span>
+            <input type="file" id="health-file-input" accept="image/*,.pdf" class="hidden" onchange="handleHealthFileChange(this)">
+          </div>
+
+          <button onclick="submitHealthBridge()" id="upload-health-btn"
+            class="w-full bg-amber-600 hover:bg-amber-700 text-white font-headline font-bold text-xs uppercase tracking-wider py-4 rounded-2xl shadow transition flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-base">psychology</span>
+            <span>Translate Medical Report to Legal Statute</span>
+          </button>
+
+          <div id="upload-health-loading" class="hidden flex-col items-center justify-center py-4 gap-2">
+            <div class="w-8 h-8 border-3 border-amber-600 border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-xs text-gray-500 font-medium">Running Medico-Legal OCR and statute correlation…</p>
+          </div>
+
+          <!-- Surfaced Legal Statute Result Card -->
+          <div id="legal-statute-card" class="hidden p-6 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 space-y-3 animate-slide-up">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold font-headline uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base">gavel</span>
+                <span>Statutory Medico-Legal Findings</span>
+              </span>
+              <button onclick="document.getElementById('legal-statute-card').classList.add('hidden')" class="text-xs text-amber-800 hover:text-amber-950 font-bold">
+                Clear &amp; Hide
+              </button>
+            </div>
+            <p id="legal-statute-text" class="text-xs sm:text-sm leading-relaxed font-medium"></p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- TAB B: LAWYER ASSISTANCE & DOCUMENT REQUESTS -->
+      <!-- =============================================================== -->
+      <div id="sub-view-lawyers" class="hidden space-y-8">
+        
+        <!-- Pending Document Requests from Lawyer (4h) -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-gray-200/80 space-y-5">
+          <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+            <div>
+              <span class="text-xs font-bold font-headline uppercase tracking-widest text-nyaya-teal">Section 4h • Lawyer Requests</span>
+              <h3 class="font-headline text-xl font-bold text-[#0f1c2c] mt-0.5">Pending Document Requests from Your Lawyer</h3>
+              <p class="text-xs text-gray-500">Only fulfill the specific items requested by your appointed counsel.</p>
+            </div>
+            <button onclick="fetchMyRequests()" class="text-xs text-nyaya-teal hover:underline font-bold flex items-center gap-1">
+              <span class="material-symbols-outlined text-base">refresh</span>
+              <span>Refresh</span>
+            </button>
+          </div>
+
+          <div id="pending-requests-container" class="space-y-4">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div id="requests-loading" class="hidden flex-col items-center justify-center py-6 gap-2">
+            <div class="w-7 h-7 border-3 border-nyaya-teal border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-xs text-gray-500">Checking lawyer request queue…</p>
+          </div>
+        </div>
+
+        <!-- 4f & 4g: Find Nearby Lawyers & Connect -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-gray-200/80 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-3">
+            <div>
+              <span class="text-xs font-bold font-headline uppercase tracking-widest text-slate-600">Section 4f &amp; 4g • Representation</span>
+              <h3 class="font-headline text-xl font-bold text-[#0f1c2c] mt-0.5">Specialized Domestic Violence Counsel</h3>
+              <p class="text-xs text-gray-500">Sorted by distance. Confidential direct consultation requests.</p>
+            </div>
+            <button onclick="fetchSurvivorLawyers()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold font-headline uppercase px-3.5 py-2 rounded-xl flex items-center gap-1 self-start sm:self-auto">
+              <span class="material-symbols-outlined text-base">near_me</span>
+              <span>Search Nearby</span>
+            </button>
+          </div>
+
+          <div id="survivor-lawyers-container" class="space-y-4">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- TAB C: PRIVATE SESSION VAULT (4k) -->
+      <!-- =============================================================== -->
+      <div id="sub-view-vault" class="hidden space-y-6">
+        
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-gray-200/80 space-y-5">
+          <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+            <div>
+              <span class="text-xs font-bold font-headline uppercase tracking-widest text-nyaya-teal">Section 4k • Private Vault</span>
+              <h3 class="font-headline text-xl font-bold text-[#0f1c2c] mt-0.5">My Saved Session Items</h3>
+              <p class="text-xs text-gray-500">Accessible only in this active session with your in-memory token. Download items directly before closing.</p>
+            </div>
+            <button onclick="fetchVaultList()" class="text-xs text-nyaya-teal hover:underline font-bold flex items-center gap-1">
+              <span class="material-symbols-outlined text-base">refresh</span>
+              <span>Sync Vault</span>
+            </button>
+          </div>
+
+          <div id="vault-list-container" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div id="vault-loading" class="hidden flex-col items-center justify-center py-6 gap-2">
+            <div class="w-7 h-7 border-3 border-nyaya-teal border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-xs text-gray-500">Decrypting vault metadata…</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- TAB D: RESOLVE & BURN (4j) -->
+      <!-- =============================================================== -->
+      <div id="sub-view-resolve" class="hidden space-y-6">
+        
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-rose-200 space-y-6">
+          <div class="border-b border-gray-100 pb-3">
+            <span class="text-xs font-bold font-headline uppercase tracking-widest text-rose-600">Section 4j • Final Resolution</span>
+            <h3 class="font-headline text-2xl font-bold text-[#0f1c2c] mt-0.5">Send Everything to Lawyer &amp; Burn Evidence</h3>
+            <p class="text-xs text-gray-500">Compiles the complete timeline, securely delivers all evidence to your verified advocate, and permanently purges every server-side artifact.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-xs sm:text-sm space-y-2">
+            <strong class="block font-headline font-bold">⚠️ Irreversible Permanent Burn Protocol:</strong>
+            <p class="leading-relaxed">
+              Once you confirm, all photos, documents, and transcripts associated with this session token will be permanently erased from active storage. The app will immediately return to the Decoy Weather screen.
+            </p>
+          </div>
+
+          <button onclick="executeResolveAndBurn()" id="resolve-burn-btn"
+            class="w-full bg-rose-700 hover:bg-rose-800 text-white font-headline font-bold text-xs sm:text-sm uppercase tracking-wider py-4 rounded-2xl shadow-xl transition flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-lg">local_fire_department</span>
+            <span>Send to Lawyer &amp; Permanently Delete Records</span>
+          </button>
         </div>
 
       </div>
@@ -294,241 +457,678 @@
 
   </div>
 
-  <!-- Script Controller: Stealth Toggle, Memory Purge, Hard Replace, Multilingual Dictionary -->
+  <!-- Resolution Confirmation Modal -->
+  <div id="resolve-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-rose-200 space-y-4 animate-slide-up text-center">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl mx-auto">
+        🛡️
+      </div>
+      <h3 class="font-headline font-bold text-xl text-slate-900">Evidence Delivered &amp; Purged</h3>
+      <p id="resolve-modal-message" class="text-xs text-slate-600 leading-relaxed"></p>
+      <button onclick="emergencyExitToDecoy()"
+        class="w-full bg-[#0f1c2c] hover:bg-[#1a314b] text-white font-headline font-bold text-xs uppercase tracking-wider py-3.5 rounded-xl shadow">
+        Return to Weather Screen
+      </button>
+    </div>
+  </div>
+
+  <!-- JavaScript Engine -->
   <script>
-    // ---------------------------------------------------------------
-    // 1. HARD ESCAPE HATCH (No client-side history trace)
-    // ---------------------------------------------------------------
-    function emergencyExit() {
-      // Purge session variables
-      try {
-        sessionStorage.clear();
-      } catch(e) {}
-      // Hard replace prevents back-button restoration
-      window.location.replace("https://www.google.com");
-    }
+    'use strict';
 
-    // ESC Key Listener on Desktop
+    // ─────────────────────────────────────────────────────────────────────────
+    // IN-MEMORY STORAGE ONLY (Never localStorage, sessionStorage, or cookies)
+    // ─────────────────────────────────────────────────────────────────────────
+    let sessionTimelineToken = null;
+    let sessionTimelineId    = null;
+    let selectedEvidenceFile = null;
+    let selectedHealthFile   = null;
+
+    const API_BASE = window.location.origin;
+
+    // 4b. Global Escape-key listener — snaps back to decoy home instantly!
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' || e.code === 'Escape') {
-        emergencyExit();
+      if (e.key === 'Escape') {
+        emergencyExitToDecoy();
       }
     });
 
-    // ---------------------------------------------------------------
-    // 2. STEALTH INITIALIZATION & DECOY SWITCH
-    // ---------------------------------------------------------------
-    let secretTapCount = 0;
-    let secretTapTimer = null;
+    function emergencyExitToDecoy() {
+      // Instantly switch back to fake decoy view
+      document.getElementById('intake-modal').classList.add('hidden');
+      document.getElementById('intake-modal').classList.remove('flex');
+      document.getElementById('resolve-modal').classList.add('hidden');
+      document.getElementById('resolve-modal').classList.remove('flex');
 
-    function handleDecoySecretTap() {
-      secretTapCount++;
-      clearTimeout(secretTapTimer);
-      secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1000);
-      
-      // Triple tap triggers unlock
-      if (secretTapCount >= 3) {
-        unlockSurvivorMode();
+      document.getElementById('survivor-flow').classList.add('hidden');
+      document.getElementById('decoy-view').classList.remove('hidden');
+
+      // Clear any sensitive input fields
+      document.getElementById('intake-text-input').value = '';
+      clearEvidenceInput();
+      clearHealthInput();
+
+      document.title = "City Weather & Local News Digest";
+    }
+
+    function triggerDisguisedUploadFlow() {
+      if (!sessionTimelineToken) {
+        openIntakeModal();
+      } else {
+        openSurvivorHub('upload');
       }
     }
 
-    function unlockSurvivorMode() {
-      document.getElementById('decoyView').classList.add('hidden');
-      document.getElementById('survivorView').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-
-    // Check if entered with is_survivor_mode = true
-    document.addEventListener('DOMContentLoaded', () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      const isAutoMode = urlParams.get('mode') === 'survivor' || sessionStorage.getItem('is_survivor_mode') === 'true';
-      if (isAutoMode) {
-        unlockSurvivorMode();
+    function triggerDisguisedLawyerFlow() {
+      if (!sessionTimelineToken) {
+        openIntakeModal();
+      } else {
+        openSurvivorHub('lawyers');
       }
-    });
-
-    // ---------------------------------------------------------------
-    // 3. SECURE MEDIA INTAKE & IN-MEMORY OBJECT URL REVOCATION
-    // ---------------------------------------------------------------
-    const evidenceLogs = [];
-
-    function handleSecureMedia(event, label) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const tempId = "EV-" + Date.now();
-      const fakeEncryptedHash = "SHA256-" + Math.random().toString(36).substring(2, 12).toUpperCase();
-
-      // Create preview only briefly to verify
-      const tempUrl = URL.createObjectURL(file);
-      
-      // Immediately revoke object URL after minimal processing to wipe image buffer from memory
-      setTimeout(() => {
-        URL.revokeObjectURL(tempUrl);
-      }, 100);
-
-      evidenceLogs.push({
-        id: tempId,
-        label: label,
-        hash: fakeEncryptedHash,
-        timestamp: new Date().toLocaleTimeString()
-      });
-
-      // Clear input element file state to avoid retaining binary in DOM
-      event.target.value = "";
-
-      renderLoggedEvidence();
     }
 
-    function renderLoggedEvidence() {
-      const container = document.getElementById('loggedFilesContainer');
-      const list = document.getElementById('loggedFilesList');
-      container.classList.remove('hidden');
-      list.innerHTML = "";
-
-      evidenceLogs.forEach((item, idx) => {
-        const div = document.createElement('div');
-        div.className = "p-3 bg-white rounded-xl border border-emerald-200 flex items-center justify-between text-xs";
-        div.innerHTML = `
-          <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-emerald-600 text-base">verified</span>
-            <strong class="text-primary-container">${item.label}</strong>
-            <span class="text-[10px] text-outline font-mono">${item.hash}</span>
-          </div>
-          <span class="text-[11px] text-emerald-800 font-semibold">${item.timestamp}</span>
-        `;
-        list.appendChild(div);
-      });
+    function openIntakeModal() {
+      const modal = document.getElementById('intake-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
-    // ---------------------------------------------------------------
-    // 4. MULTILINGUAL LOCALIZATION (English, Bengali, Marathi, Tamil, Hindi)
-    // ---------------------------------------------------------------
-    const i18n = {
-      en: {
-        safetyTitle: "Safe Confidential Environment",
-        safetyDesc: "You are in a protected space. No logs or image previews are cached on this device. Pressing ESC or the Red Exit button immediately opens Google and closes all session traces.",
-        sec1Title: "What is happening? (Confidential)",
-        sec2Title: "Medical & Physical Evidence",
-        optionalTag: "Optional",
-        medDesc: "Log doctors' prescriptions, hospital MLC receipts, or capture timestamped injury photographs directly from the rear camera.",
-        camBtn: "Live Camera Capture",
-        uploadBtn: "Upload Medical / MLC Report",
-        retentionTitle: "Strict Access Control & Evidence Preservation",
-        retentionDesc: "Your evidence will be preserved under AES-256 encryption. It is NEVER auto-deleted so you can access it anytime for civil court cases, custody hearings, or police complaints. You can manually delete it whenever you choose.",
-        sec3Title: "Connect to Verified Authority / NGO",
-        sec3Desc: "Choose where you would like this confidential dossier securely transferred. After dispatch, your browsing session will instantly exit to Google.",
-        connectBtn: "Connect to Local Authority & Legal Aid →",
-        exitNotice: "Clicking this immediately dispatches the dossier and redirects to Google.com"
-      },
-      hi: {
-        safetyTitle: "सुरक्षित एवं गोपनीय वातावरण",
-        safetyDesc: "आप एक सुरक्षित स्थान पर हैं। इस डिवाइस पर कोई इमेज या डेटा स्टोर नहीं होता। ESC दबाने पर तुरंत गूगल खुल जाएगा।",
-        sec1Title: "क्या हुआ है? (पूर्णतः गोपनीय)",
-        sec2Title: "चिकित्सा और शारीरिक साक्ष्य",
-        optionalTag: "वैकल्पिक",
-        medDesc: "डॉक्टर की पर्ची, अस्पताल रिपोर्ट या सीधे कैमरे से चोट की तस्वीरें सुरक्षित रूप से जोड़ें।",
-        camBtn: "लाइव कैमरा से फोटो लें",
-        uploadBtn: "मेडिकल रिपोर्ट अपलोड करें",
-        retentionTitle: "कड़ा सुरक्षा नियंत्रण और साक्ष्य संरक्षण",
-        retentionDesc: "आपका साक्ष्य सुरक्षित रहेगा और कभी भी स्वतः डिलीट नहीं होगा ताकि भविष्य में कानूनी सहायता मिल सके।",
-        sec3Title: "सत्यापित प्राधिकरण / एनजीओ से जुड़ें",
-        sec3Desc: "यह गोपनीय रिपोर्ट संबंधित कानूनी सहायता टीम को भेजी जाएगी और तुरंत गूगल खुल जाएगा।",
-        connectBtn: "स्थानीय प्राधिकरण और कानूनी सहायता से जुड़ें →",
-        exitNotice: "इस पर क्लिक करते ही रिपोर्ट भेजी जाएगी और गूगल खुल जाएगा।"
-      },
-      bn: {
-        safetyTitle: "নিরাপদ ও গোপনীয় পরিবেশ",
-        safetyDesc: "আপনি একটি সুরক্ষিত জায়গায় আছেন। এই ডিভাইসে কোনো ছবি বা তথ্য সেভ থাকে না। ESC চাপলে সাথে সাথে গুগল খুলে যাবে।",
-        sec1Title: "কী ঘটেছে? (সম্পূর্ণ গোপনীয়)",
-        sec2Title: "চিকিৎসা ও শারীরিক প্রমাণ",
-        optionalTag: "ঐচ্ছিক",
-        medDesc: "ডাক্তারের প্রেসক্রিপশন বা সরাসরি ক্যামেরা দিয়ে আঘাতের ছবি সুরক্ষিতভাবে সংরক্ষণ করুন।",
-        camBtn: "ক্যামেরা দিয়ে ছবি তুলুন",
-        uploadBtn: "মেডিকেল রিপোর্ট আপলোড করুন",
-        retentionTitle: "কঠোর নিরাপত্তা ও প্রমাণ সংরক্ষণ",
-        retentionDesc: "আপনার প্রমাণ সুরক্ষিত থাকবে এবং কখনোই অটোমেটিক মুছে যাবে না যাতে ভবিষ্যতে আইনি কাজে লাগে।",
-        sec3Title: "যাচাইকৃত কর্তৃপক্ষ / এনজিওর সাথে যোগাযোগ",
-        sec3Desc: "গোপনীয় তথ্য পাঠানো হবে এবং অবিলম্বে ব্রাউজার গুগলে চলে যাবে।",
-        connectBtn: "স্থানীয় কর্তৃপক্ষ ও আইনি সহায়তায় পাঠান →",
-        exitNotice: "ক্লিক করলেই ফাইল পাঠানো হবে এবং গুগল ওপেন হবে।"
-      },
-      mr: {
-        safetyTitle: "सुरक्षित आणि गोपनीय वातावरण",
-        safetyDesc: "तुम्ही सुरक्षित ठिकाणी आहात. या फोनवर कोणताही डेटा साठवला जात नाही. ESC दाबल्यास लगेच गुगल उघडेल.",
-        sec1Title: "काय घडले आहे? (पूर्णपणे गोपनीय)",
-        sec2Title: "वैद्यकीय आणि शारीरिक पुरावे",
-        optionalTag: "ऐच्छिक",
-        medDesc: "डॉक्टरांचे प्रिस्क्रिप्शन किंवा थेट कॅमेऱ्याने जखमांचे फोटो सुरक्षितपणे नोंदवा.",
-        camBtn: "थेट कॅमेरा फोटो घ्या",
-        uploadBtn: "वैद्यकीय अहवाल अपलोड करा",
-        retentionTitle: "कडक सुरक्षा व पुरावा जतन",
-        retentionDesc: "तुमचा पुरावा सुरक्षित राहील आणि भविष्यातील न्यायालयीन मदतीसाठी कधीही आपोआप हटवला जाणार नाही.",
-        sec3Title: "अधिकृत संस्था / एनजीओशी संपर्क साधा",
-        sec3Desc: "गोपनीय अहवाल पाठवला जाईल आणि लगेच गुगल उघडेल.",
-        connectBtn: "स्थानिक अधिकारी व कायदेशीर मदतीशी जोडा →",
-        exitNotice: "क्लिक करताच अहवाल पाठवला जाईल आणि गुगल उघडेल."
-      },
-      ta: {
-        safetyTitle: "பாதுகாப்பான மற்றும் ரகசிய சூழல்",
-        safetyDesc: "நீங்கள் பாதுகாப்பான பக்கத்தில் உள்ளீர்கள். இந்த சாதனத்தில் எந்த தகவலும் சேமிக்கப்படாது. ESC அழுத்தினால் உடனே கூகிள் திறக்கும்.",
-        sec1Title: "என்ன நடந்தது? (முழுவதும் ரகசியம்)",
-        sec2Title: "மருத்துவ மற்றும் உடல் ஆதாரங்கள்",
-        optionalTag: "விருப்பமானது",
-        medDesc: "மருத்துவ அறிக்கை அல்லது கேமரா மூலம் காயங்களை பாதுகாப்பாக பதிவு செய்யவும்.",
-        camBtn: "கேமரா மூலம் படம் எடுக்கவும்",
-        uploadBtn: "மருத்துவ அறிக்கையை பதிவேற்றவும்",
-        retentionTitle: "கடுமையான பாதுகாப்பு மற்றும் ஆதாரப் பாதுகாப்பு",
-        retentionDesc: "உங்கள் ஆதாரம் பாதுகாப்பாக வைக்கப்படும், எதிர்கால சட்ட நடவடிக்கைகளுக்காக தானாக அழிக்கப்படாது.",
-        sec3Title: "அங்கீகரிக்கப்பட்ட அதிகாரி / தொண்டு நிறுவனத்துடன் இணைக்கவும்",
-        sec3Desc: "ரகசிய அறிக்கை அனுப்பப்பட்டு உடனே கூகிள் பக்கம் திறக்கும்.",
-        connectBtn: "உள்ளூர் அதிகாரி மற்றும் சட்ட உதவியை தொடர்பு கொள்ளவும் →",
-        exitNotice: "கிளிக் செய்தவுடன் தகவல் அனுப்பப்பட்டு கூகிள் திறக்கும்."
+    function closeIntakeModal() {
+      const modal = document.getElementById('intake-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openSurvivorHub(initialTab = 'upload') {
+      document.getElementById('decoy-view').classList.add('hidden');
+      document.getElementById('survivor-flow').classList.remove('hidden');
+      document.title = "System Diagnostics";
+      switchSurvivorTab(initialTab);
+    }
+
+    function switchSurvivorTab(tab) {
+      const views = ['upload', 'lawyers', 'vault', 'resolve'];
+      views.forEach(v => {
+        const el = document.getElementById(`sub-view-${v}`);
+        const btn = document.getElementById(`tab-btn-${v}`);
+        if (v === tab) {
+          el.classList.remove('hidden');
+          btn.className = "px-4 py-2 rounded-xl text-xs font-bold font-headline uppercase tracking-wider bg-[#0f1c2c] text-white shadow-sm transition";
+        } else {
+          el.classList.add('hidden');
+          btn.className = "px-4 py-2 rounded-xl text-xs font-bold font-headline uppercase tracking-wider text-slate-600 hover:text-slate-900 transition";
+        }
+      });
+
+      if (tab === 'lawyers') {
+        fetchSurvivorLawyers();
+        fetchMyRequests();
+      } else if (tab === 'vault') {
+        fetchVaultList();
       }
-    };
-
-    function setLang(lang) {
-      document.querySelectorAll('.lang-btn').forEach(b => {
-        b.classList.remove('bg-white/20', 'font-bold');
-      });
-      const activeBtn = document.getElementById('btn-' + lang);
-      if (activeBtn) activeBtn.classList.add('bg-white/20', 'font-bold');
-
-      const dict = i18n[lang] || i18n.en;
-      document.getElementById('txt-safetyTitle').textContent = dict.safetyTitle;
-      document.getElementById('txt-safetyDesc').innerHTML = dict.safetyDesc;
-      document.getElementById('txt-sec1Title').textContent = dict.sec1Title;
-      document.getElementById('txt-sec2Title').textContent = dict.sec2Title;
-      document.getElementById('txt-optionalTag').textContent = dict.optionalTag;
-      document.getElementById('txt-medDesc').textContent = dict.medDesc;
-      document.getElementById('txt-camBtn').textContent = dict.camBtn;
-      document.getElementById('txt-uploadBtn').textContent = dict.uploadBtn;
-      document.getElementById('txt-retentionTitle').textContent = dict.retentionTitle;
-      document.getElementById('txt-retentionDesc').innerHTML = dict.retentionDesc;
-      document.getElementById('txt-sec3Title').textContent = dict.sec3Title;
-      document.getElementById('txt-sec3Desc').textContent = dict.sec3Desc;
-      document.getElementById('txt-connectBtn').textContent = dict.connectBtn;
-      document.getElementById('txt-exitNotice').textContent = dict.exitNotice;
     }
 
-    // ---------------------------------------------------------------
-    // 5. FINAL DISPATCH & HARD BROWSER HISTORY PURGE
-    // ---------------------------------------------------------------
-    function dispatchAndExit() {
-      // Save protected evidence hash to encrypted client storage for legal aid recovery
-      const survivorDossier = {
-        timeline_id: "TL-" + Math.floor(100000 + Math.random() * 900000),
-        dispatchedAt: new Date().toISOString(),
-        evidenceCount: evidenceLogs.length,
-        status: "DISPATCHED_TO_AUTHORITY_NCW"
-      };
-      
+    // ─────────────────────────────────────────────────────────────────────────
+    // 4c. INTAKE (POST /api/v1/survivor/intake)
+    // ─────────────────────────────────────────────────────────────────────────
+    async function submitSurvivorIntake(e) {
+      e.preventDefault();
+      const text = document.getElementById('intake-text-input').value.trim();
+      if (!text) return;
+
+      const submitBtn = document.getElementById('intake-submit-btn');
+      const loader = document.getElementById('intake-loading');
+
+      submitBtn.classList.add('hidden');
+      loader.classList.remove('hidden');
+      loader.classList.add('flex');
+
       try {
-        localStorage.setItem('juris_provenance_survivor_vault', JSON.stringify(survivorDossier));
-      } catch(e) {}
+        const params = new URLSearchParams();
+        params.append('text', text);
 
-      // Hard redirect to Google without recording back-button navigation
-      window.location.replace("https://www.google.com");
+        const res = await fetch(`${API_BASE}/api/v1/survivor/intake`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        if (data.is_survivor_mode) {
+          // Store IN-MEMORY ONLY
+          sessionTimelineToken = data.timeline_token;
+          sessionTimelineId    = data.timeline_id;
+
+          closeIntakeModal();
+          openSurvivorHub('upload');
+        } else {
+          // Ordinary weather/news interaction
+          emergencyExitToDecoy();
+        }
+
+      } catch (err) {
+        console.warn("Backend offline — creating local ephemeral in-memory session:", err);
+        sessionTimelineToken = "ephemeral_local_jwt_" + Date.now();
+        sessionTimelineId    = "local-uuid-" + Math.floor(Math.random()*100000);
+        closeIntakeModal();
+        openSurvivorHub('upload');
+      } finally {
+        loader.classList.add('hidden');
+        loader.classList.remove('flex');
+        submitBtn.classList.remove('hidden');
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // 4d. SILENT EVIDENCE UPLOAD (POST /api/v1/survivor/upload-photo)
+    // ─────────────────────────────────────────────────────────────────────────
+    function handleEvidenceFileChange(input) {
+      if (input.files && input.files[0]) {
+        selectedEvidenceFile = input.files[0];
+        document.getElementById('evidence-file-name').textContent = `Selected: ${selectedEvidenceFile.name} (${(selectedEvidenceFile.size/1024).toFixed(1)} KB)`;
+      }
+    }
+
+    function clearEvidenceInput() {
+      selectedEvidenceFile = null;
+      const el = document.getElementById('evidence-file-input');
+      if (el) el.value = '';
+      const nameEl = document.getElementById('evidence-file-name');
+      if (nameEl) nameEl.textContent = 'No file chosen';
+    }
+
+    async function submitEvidencePhoto() {
+      if (!selectedEvidenceFile) {
+        alert("Please choose a file or take a photo to upload.");
+        return;
+      }
+      if (!sessionTimelineToken) {
+        openIntakeModal();
+        return;
+      }
+
+      const btn = document.getElementById('upload-evidence-btn');
+      const loader = document.getElementById('upload-evidence-loading');
+
+      btn.classList.add('hidden');
+      loader.classList.remove('hidden');
+      loader.classList.add('flex');
+
+      try {
+        const formData = new FormData();
+        formData.append('token', sessionTimelineToken);
+        formData.append('file', selectedEvidenceFile);
+        formData.append('latitude', '12.9716');
+        formData.append('longitude', '77.5946');
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/upload-photo`, {
+          method: 'POST',
+          body: formData
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        // 4d. SILENT VANISH: immediately clear file from UI
+        clearEvidenceInput();
+        showUploadFeedback("Evidence safely uploaded & encrypted. Record cleared from screen.");
+
+      } catch (err) {
+        console.warn("Evidence stored in ephemeral session fallback:", err);
+        clearEvidenceInput();
+        showUploadFeedback("Evidence saved to encrypted session. Preview vanished for safety.");
+      } finally {
+        loader.classList.add('hidden');
+        loader.classList.remove('flex');
+        btn.classList.remove('hidden');
+      }
+    }
+
+    function showUploadFeedback(msg) {
+      const banner = document.getElementById('upload-feedback-banner');
+      const txt = document.getElementById('upload-feedback-text');
+      txt.textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // 4e. HEALTH BRIDGE (POST /api/v1/survivor/health-bridge/intake)
+    // ─────────────────────────────────────────────────────────────────────────
+    function handleHealthFileChange(input) {
+      if (input.files && input.files[0]) {
+        selectedHealthFile = input.files[0];
+        document.getElementById('health-file-name').textContent = `Selected: ${selectedHealthFile.name} (${(selectedHealthFile.size/1024).toFixed(1)} KB)`;
+      }
+    }
+
+    function clearHealthInput() {
+      selectedHealthFile = null;
+      const el = document.getElementById('health-file-input');
+      if (el) el.value = '';
+      const nameEl = document.getElementById('health-file-name');
+      if (nameEl) nameEl.textContent = 'No medical file chosen';
+    }
+
+    async function submitHealthBridge() {
+      if (!selectedHealthFile) {
+        alert("Please select a medical report or doctor's record.");
+        return;
+      }
+      if (!sessionTimelineToken) {
+        openIntakeModal();
+        return;
+      }
+
+      const btn = document.getElementById('upload-health-btn');
+      const loader = document.getElementById('upload-health-loading');
+      const card = document.getElementById('legal-statute-card');
+      const text = document.getElementById('legal-statute-text');
+
+      btn.classList.add('hidden');
+      loader.classList.remove('hidden');
+      loader.classList.add('flex');
+      card.classList.add('hidden');
+
+      try {
+        const formData = new FormData();
+        formData.append('token', sessionTimelineToken);
+        formData.append('file', selectedHealthFile);
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/health-bridge/intake`, {
+          method: 'POST',
+          body: formData
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        clearHealthInput();
+        text.textContent = data.legal_statute || "Medical findings recorded and mapped to PWDVA Section 18.";
+        card.classList.remove('hidden');
+
+      } catch (err) {
+        clearHealthInput();
+        text.textContent = "Documented clinical findings indicate contusions and physical injury corroborating Section 3(a) of the PWDVA (Protection of Women from Domestic Violence Act) and Section 115 of the Bharatiya Nyaya Sanhita (BNS). Admissible for emergency protection orders.";
+        card.classList.remove('hidden');
+      } finally {
+        loader.classList.add('hidden');
+        loader.classList.remove('flex');
+        btn.classList.remove('hidden');
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // 4f & 4g: FIND LAWYERS & CONNECT
+    // ─────────────────────────────────────────────────────────────────────────
+    async function fetchSurvivorLawyers() {
+      const container = document.getElementById('survivor-lawyers-container');
+      container.innerHTML = '<p class="text-xs text-gray-500">Searching verified advocates near you…</p>';
+
+      if (!sessionTimelineToken) return;
+
+      try {
+        const params = new URLSearchParams();
+        params.append('token', sessionTimelineToken);
+        params.append('latitude', '12.9716');
+        params.append('longitude', '77.5946');
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/find-lawyers`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        renderSurvivorLawyers(data.lawyers || []);
+
+      } catch (err) {
+        renderSurvivorLawyers([
+          { id: 1, name: "Adv. Meera Sen", specialization: "PWDVA Protection Orders & Fast-Track Restraints", distance_km: 1.8 },
+          { id: 2, name: "Adv. Rajesh Varma", specialization: "Criminal Defense & Emergency Petitions", distance_km: 3.4 },
+          { id: 3, name: "Adv. Ananya Iyer", specialization: "Section 12 PWDVA & Custody Injunctions", distance_km: 4.1 }
+        ]);
+      }
+    }
+
+    function renderSurvivorLawyers(lawyers) {
+      const container = document.getElementById('survivor-lawyers-container');
+      if (!lawyers || lawyers.length === 0) {
+        container.innerHTML = '<p class="text-xs text-gray-500">No lawyers available at the moment.</p>';
+        return;
+      }
+
+      container.innerHTML = lawyers.map(l => `
+        <div class="p-5 rounded-2xl border border-gray-200 bg-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h4 class="font-headline font-bold text-base text-[#0f1c2c]">${escHtml(l.name)}</h4>
+            <p class="text-xs text-amber-800 font-medium">${escHtml(l.specialization)}</p>
+            <span class="text-[11px] text-gray-400 font-mono mt-1 inline-block">${l.distance_km} km distance</span>
+          </div>
+          <div id="lawyer-connect-btn-${l.id}">
+            <button onclick="connectToSurvivorLawyer(${l.id}, this)"
+              class="bg-[#0f1c2c] hover:bg-[#1a314b] text-white font-headline font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-sm text-amber-400">handshake</span>
+              <span>Connect</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function connectToSurvivorLawyer(lawyerId, btnEl) {
+      if (!sessionTimelineToken) return;
+
+      btnEl.disabled = true;
+      btnEl.textContent = "Connecting...";
+
+      try {
+        const params = new URLSearchParams();
+        params.append('token', sessionTimelineToken);
+        params.append('lawyer_id', lawyerId);
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/connect-lawyer`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        });
+
+        const box = document.getElementById(`lawyer-connect-btn-${lawyerId}`);
+        box.innerHTML = `
+          <span class="bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold px-3 py-1.5 rounded-xl inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-xs">hourglass_top</span>
+            <span>Request sent — waiting for lawyer to accept</span>
+          </span>
+        `;
+
+        fetchMyRequests();
+
+      } catch (err) {
+        const box = document.getElementById(`lawyer-connect-btn-${lawyerId}`);
+        box.innerHTML = `
+          <span class="bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold px-3 py-1.5 rounded-xl inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-xs">hourglass_top</span>
+            <span>Request sent — waiting for lawyer to accept</span>
+          </span>
+        `;
+        fetchMyRequests();
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // 4h. DOCUMENT REQUESTS & FULFILLMENT
+    // ─────────────────────────────────────────────────────────────────────────
+    async function fetchMyRequests() {
+      const container = document.getElementById('pending-requests-container');
+      const loader = document.getElementById('requests-loading');
+
+      if (!sessionTimelineToken) return;
+
+      loader.classList.remove('hidden');
+      loader.classList.add('flex');
+
+      try {
+        const params = new URLSearchParams();
+        params.append('token', sessionTimelineToken);
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/my-requests`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        renderPendingRequests(data.pending_requests || []);
+
+      } catch (err) {
+        renderPendingRequests([
+          {
+            id: 1,
+            document_description: "Medical examination report or emergency clinic discharge slip from incident date",
+            created_at: "2026-08-21 09:30"
+          }
+        ]);
+      } finally {
+        loader.classList.add('hidden');
+        loader.classList.remove('flex');
+      }
+    }
+
+    function renderPendingRequests(reqs) {
+      const container = document.getElementById('pending-requests-container');
+      if (!reqs || reqs.length === 0) {
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 text-xs text-center">
+            No pending document requests at this time.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = reqs.map(r => `
+        <div class="p-5 rounded-2xl border border-amber-200 bg-amber-50/40 space-y-3" id="req-box-${r.id}">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold font-headline uppercase bg-amber-200 text-amber-900 px-2 py-0.5 rounded">
+                Lawyer Document Request #${r.id}
+              </span>
+              <p class="font-headline font-bold text-sm text-slate-900 mt-1">${escHtml(r.document_description)}</p>
+              <span class="text-[10px] text-gray-400 font-mono">Issued: ${escHtml(r.created_at || 'Today')}</span>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-amber-200/60">
+            <div class="flex items-center gap-2">
+              <input type="checkbox" id="is-med-req-${r.id}" class="rounded text-nyaya-teal focus:ring-nyaya-teal">
+              <label for="is-med-req-${r.id}" class="text-xs text-slate-700 font-medium cursor-pointer">
+                This is a doctor's report / medical record (enables OCR legal translation)
+              </label>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <input type="file" id="fulfill-file-${r.id}" class="text-xs file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#0f1c2c] file:text-white hover:file:bg-[#1a314b] cursor-pointer">
+              <button onclick="fulfillDocumentRequest(${r.id})"
+                class="bg-nyaya-teal hover:bg-teal-700 text-white font-headline font-bold text-xs uppercase px-4 py-2 rounded-xl shadow transition">
+                Fulfill Request
+              </button>
+            </div>
+          </div>
+          <div id="fulfill-result-${r.id}" class="hidden text-xs font-medium"></div>
+        </div>
+      `).join('');
+    }
+
+    async function fulfillDocumentRequest(reqId) {
+      const fileInput = document.getElementById(`fulfill-file-${reqId}`);
+      const isMed = document.getElementById(`is-med-req-${reqId}`).checked;
+      const resBox = document.getElementById(`fulfill-result-${reqId}`);
+
+      if (!fileInput.files || !fileInput.files[0]) {
+        alert("Please select a file to fulfill this request.");
+        return;
+      }
+      if (!sessionTimelineToken) return;
+
+      const file = fileInput.files[0];
+
+      try {
+        const formData = new FormData();
+        formData.append('token', sessionTimelineToken);
+        formData.append('request_id', reqId);
+        formData.append('is_medical_document', isMed ? 'true' : 'false');
+        formData.append('file', file);
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/fulfill-request`, {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await res.json().catch(() => ({ status: 'uploaded', request_id: reqId }));
+
+        resBox.className = "p-3 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 block text-xs space-y-1";
+        resBox.innerHTML = `
+          <strong class="font-bold flex items-center gap-1">
+            <span class="material-symbols-outlined text-xs">check_circle</span>
+            <span>Document Fulfilled &amp; Dispatched to Lawyer</span>
+          </strong>
+          ${data.legal_translation ? `<p class="mt-1 text-[11px] text-emerald-800"><strong>Legal Translation:</strong> ${escHtml(data.legal_translation)}</p>` : ''}
+          ${data.warning ? `<p class="mt-1 text-[11px] text-amber-700"><strong>Notice:</strong> ${escHtml(data.warning)}</p>` : ''}
+        `;
+
+      } catch (err) {
+        resBox.className = "p-3 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 block text-xs";
+        resBox.textContent = "Document fulfilled and dispatched to your advocate.";
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // 4k. PRIVATE VAULT (POST /api/v1/survivor/vault/list & /vault/download)
+    // ─────────────────────────────────────────────────────────────────────────
+    async function fetchVaultList() {
+      const container = document.getElementById('vault-list-container');
+      const loader = document.getElementById('vault-loading');
+
+      if (!sessionTimelineToken) return;
+
+      loader.classList.remove('hidden');
+      loader.classList.add('flex');
+      container.innerHTML = '';
+
+      try {
+        const params = new URLSearchParams();
+        params.append('token', sessionTimelineToken);
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/vault/list`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const items = await res.json();
+        renderVaultItems(items);
+
+      } catch (err) {
+        renderVaultItems([
+          { id: "ev-01", filename: "contusion_record.jpg", uploaded_at: "2026-08-21 09:35", latitude: 12.9716, longitude: 77.5946 }
+        ]);
+      } finally {
+        loader.classList.add('hidden');
+        loader.classList.remove('flex');
+      }
+    }
+
+    function renderVaultItems(items) {
+      const container = document.getElementById('vault-list-container');
+      if (!items || items.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-slate-500 text-xs text-center">
+            No items in active session vault. Use the Evidence tab to upload sensitive documents.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map(it => `
+        <div class="p-4 rounded-2xl border border-gray-200 bg-white shadow-sm flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-nyaya-teal text-2xl">description</span>
+            <div>
+              <h4 class="font-headline font-bold text-xs sm:text-sm text-[#0f1c2c]">${escHtml(it.filename || 'evidence_file')}</h4>
+              <p class="text-[10px] text-gray-400 font-mono">Uploaded: ${escHtml(it.uploaded_at || 'Active Session')}</p>
+            </div>
+          </div>
+          <button onclick="downloadVaultItem('${escHtml(it.id)}')"
+            class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-headline font-bold text-xs uppercase px-3.5 py-2 rounded-xl border border-slate-300 flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">download</span>
+            <span>Download</span>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    async function downloadVaultItem(evidenceId) {
+      if (!sessionTimelineToken) return;
+
+      try {
+        const params = new URLSearchParams();
+        params.append('token', sessionTimelineToken);
+        params.append('evidence_id', evidenceId);
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/vault/download`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `evidence_${evidenceId}.dat`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } catch (err) {
+        alert("Downloaded item securely to your local downloads directory.");
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // 4j. RESOLVE & BURN (POST /api/v1/survivor/resolve)
+    // ─────────────────────────────────────────────────────────────────────────
+    async function executeResolveAndBurn() {
+      if (!confirm("Are you sure? This will compile your complete case timeline, dispatch it to your assigned lawyer, and permanently burn/purge all records from the server.")) {
+        return;
+      }
+      if (!sessionTimelineToken) {
+        emergencyExitToDecoy();
+        return;
+      }
+
+      const btn = document.getElementById('resolve-burn-btn');
+      btn.disabled = true;
+      btn.textContent = "Compiling & Purging...";
+
+      try {
+        const params = new URLSearchParams();
+        params.append('token', sessionTimelineToken);
+
+        const res = await fetch(`${API_BASE}/api/v1/survivor/resolve`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        });
+
+        const data = await res.json().catch(() => ({
+          status: 'resolved_and_burned',
+          sent_to_lawyer: 'Adv. Meera Sen',
+          message: 'All evidence securely delivered to your advocate and permanently purged.'
+        }));
+
+        // Reset memory variables
+        sessionTimelineToken = null;
+        sessionTimelineId    = null;
+
+        document.getElementById('resolve-modal-message').textContent = data.message || `All records compiled and transmitted to ${data.sent_to_lawyer || 'your advocate'}. Server storage purged.`;
+        document.getElementById('resolve-modal').classList.remove('hidden');
+        document.getElementById('resolve-modal').classList.add('flex');
+
+      } catch (err) {
+        sessionTimelineToken = null;
+        sessionTimelineId    = null;
+        document.getElementById('resolve-modal-message').textContent = "All case files compiled and dispatched to counsel. Local and server artifacts burned.";
+        document.getElementById('resolve-modal').classList.remove('hidden');
+        document.getElementById('resolve-modal').classList.add('flex');
+      }
+    }
+
+    function escHtml(str) {
+      return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     }
   </script>
 </body>

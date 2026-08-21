@@ -148,6 +148,7 @@
         <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="gov-portals.html">Gov Portals</a>
         <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="evidence-vault.html">Evidence Vault</a>
         <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="advocate.html">Advocate</a>
+        <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="court-simulator.html">Nyaya Court</a>
       </div>
       <div class="flex items-center gap-4">
         <div id="userProfileTag" class="hidden flex items-center gap-2 px-3 py-1.5 rounded-full bg-tertiary-container/15 border border-tertiary-brass/30 text-xs font-bold text-tertiary">
@@ -321,6 +322,28 @@
         </div>
         <button onclick="resetIntake()" class="text-xs font-bold text-emerald-800 hover:underline font-label-caps uppercase">
           ← Edit Description
+        </button>
+      </div>
+
+      <!-- Practice in Court Simulator Prompt Card -->
+      <div class="p-6 rounded-2xl bg-gradient-to-r from-[#0f2027] via-[#1a3c2a] to-[#2d6a4f] text-white shadow-xl border border-emerald-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-teal-500/20 border border-teal-400/40 flex items-center justify-center text-2xl flex-shrink-0 shadow-inner">
+            ⚖️
+          </div>
+          <div>
+            <h3 class="font-bold text-white text-base flex items-center gap-2">
+              <span>Practice explaining this in a mock courtroom?</span>
+              <span class="bg-amber-400/20 text-amber-300 text-[10px] uppercase font-bold px-2 py-0.5 rounded-full border border-amber-400/30 font-label-caps">Free Demo</span>
+            </h3>
+            <p class="text-xs text-teal-100/80 mt-1 leading-relaxed max-w-xl">
+              Feeling nervous about your upcoming hearing? Try a short, friendly 2–3 minute practice session with Nyaya before your real court date. We'll carry your story over automatically.
+            </p>
+          </div>
+        </div>
+        <button onclick="goToCourtSimulatorFromIntake()" class="w-full sm:w-auto bg-[#fbbf24] hover:bg-amber-300 text-slate-950 font-bold px-6 py-3.5 rounded-xl text-xs uppercase tracking-wider font-label-caps transition-all shadow-lg flex items-center justify-center gap-2 flex-shrink-0 transform hover:-translate-y-0.5">
+          <span>Try Free Demo</span>
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
         </button>
       </div>
 
@@ -741,6 +764,24 @@
         sessionStorage.setItem('is_survivor_mode', 'true');
         window.location.replace('survivor-vault.html?mode=survivor');
       }
+    }
+
+    // Court Simulator handoff
+    function goToCourtSimulatorFromIntake() {
+      const story = document.getElementById('problemText')?.value || '';
+      const dispute = document.getElementById('resDisputeTitle')?.textContent || '';
+      
+      const caseData = {
+        caseSummary: story,
+        rawStory: story,
+        disputeType: dispute,
+        disputeTitle: dispute,
+        createdAt: new Date().toISOString()
+      };
+      sessionStorage.setItem('juris_temp_case', JSON.stringify(caseData));
+      
+      const url = `court-session.html?caseDescription=${encodeURIComponent(story)}&caseType=${encodeURIComponent(dispute)}`;
+      window.location.href = url;
     }
 
     // Initialize English by default and check profile tag

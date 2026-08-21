@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>ScamShield — Scam Message &amp; Phishing Checker | JurisPath</title>
+  <meta name="description" content="Check suspicious SMS, WhatsApp messages, emails, and KYC alerts for scam indicators, fraud risk, and recommended safe actions.">
+  <link rel="icon" type="image/x-icon" href="https://lh3.googleusercontent.com/aida-public/AB6AXuCmo0n9t6mvONTXr99Gw0fr8zcov6K1EncHTgssADPU4aiJE7SQriYt6tkRaDYFIrPnRkm8qSy-GlhlaPwspLxoTLnt6_Ann0HskVZYC1zF3MO5Dzf7xOb0tIDa5rElHy5ZaZj3aHohyK1DMb5BdQbh2TCkbQ1uEmXY7e_CidOAU3IE5YH_dIFGETKksjzp8uDlJ5OtGxJxRgDz7fZfuQiZ4LccTlPhvQ6ZZ1894xtYqQ4evSWLGAS_">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Google Fonts & Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "nyaya-teal": "#0d9488",
+            "sim-ink":    "#1c1c16",
+            "navy-dark":  "#0f1c2c",
+            "amber-gold": "#d97706"
+          },
+          fontFamily: {
+            "sans":     ["Inter", "sans-serif"],
+            "headline": ['"Plus Jakarta Sans"', "sans-serif"],
+            "mono":     ['"JetBrains Mono"', "monospace"]
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css?v=3.5">
+</head>
+<body class="bg-[#fdf9ef] text-sim-ink font-sans antialiased min-h-screen flex flex-col selection:bg-nyaya-teal selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <nav class="sticky top-0 z-50 bg-[#fdf9ef]/95 backdrop-blur-md border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <img alt="JurisPath Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmo0n9t6mvONTXr99Gw0fr8zcov6K1EncHTgssADPU4aiJE7SQriYt6tkRaDYFIrPnRkm8qSy-GlhlaPwspLxoTLnt6_Ann0HskVZYC1zF3MO5Dzf7xOb0tIDa5rElHy5ZaZj3aHohyK1DMb5BdQbh2TCkbQ1uEmXY7e_CidOAU3IE5YH_dIFGETKksjzp8uDlJ5OtGxJxRgDz7fZfuQiZ4LccTlPhvQ6ZZ1894xtYqQ4evSWLGAS_">
+        <span class="font-headline font-bold text-xl text-[#0f1c2c]">JurisPath</span>
+      </a>
+      <div class="flex items-center gap-6 text-xs font-bold font-headline uppercase tracking-wider">
+        <a href="features.html" class="text-gray-600 hover:text-nyaya-teal">Features</a>
+        <a href="roi-calculator.html" class="text-gray-600 hover:text-nyaya-teal">Legal ROI</a>
+        <a href="legallens.html" class="text-gray-600 hover:text-nyaya-teal">LegalLens</a>
+        <a href="scamshield.html" class="text-nyaya-teal border-b-2 border-nyaya-teal pb-1">ScamShield</a>
+        <a href="advocate.html" class="text-gray-600 hover:text-nyaya-teal">Advocate Connect</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header Banner -->
+  <header class="py-14 bg-gradient-to-br from-[#0f1c2c] via-[#1a2e40] to-[#12384a] text-white text-center border-b border-white/10 px-6">
+    <div class="max-w-3xl mx-auto space-y-4">
+      <span class="bg-amber-500/20 text-amber-300 text-xs font-bold px-3.5 py-1 rounded-full border border-amber-400/30 uppercase font-headline tracking-widest inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-sm">shield</span>
+        <span>Cyber Fraud &amp; Phishing Defense</span>
+      </span>
+      <h1 class="font-headline text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+        ScamShield Message Analyzer
+      </h1>
+      <p class="text-white/80 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+        Paste any suspicious text, WhatsApp message, lottery notification, or electricity cut-off SMS. Get immediate red flag audits and verified safety actions.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl mx-auto w-full px-6 py-10 space-y-8">
+    
+    <!-- Input Card -->
+    <div class="bg-white rounded-3xl p-8 shadow-xl border border-amber-100/60 space-y-6">
+      
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-4">
+        <div>
+          <h2 class="font-headline text-xl font-bold text-[#0f1c2c] flex items-center gap-2">
+            <span class="material-symbols-outlined text-amber-600">mark_email_unread</span>
+            <span>Paste Suspicious Message</span>
+          </h2>
+          <p class="text-xs text-gray-500 mt-0.5">Supports SMS, WhatsApp forwarded text, email bodies, or payment requests</p>
+        </div>
+        <span id="char-count" class="text-xs font-mono text-gray-400 font-semibold self-start sm:self-auto">0 characters</span>
+      </div>
+
+      <!-- Quick Preset Examples -->
+      <div class="space-y-2">
+        <span class="text-xs font-bold font-headline uppercase tracking-wider text-gray-500">Quick Test Examples:</span>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="loadExample('electricity')" class="text-xs px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 transition font-medium">
+            ⚡ Electricity Disconnection Alert
+          </button>
+          <button type="button" onclick="loadExample('lottery')" class="text-xs px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition font-medium">
+            🎁 KBC Lottery Prize &amp; OTP
+          </button>
+          <button type="button" onclick="loadExample('bank')" class="text-xs px-3 py-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 transition font-medium">
+            🏦 Bank Account KYC Suspension
+          </button>
+          <button type="button" onclick="loadExample('safe')" class="text-xs px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition font-medium">
+            ✅ Legitimate OTP Notification
+          </button>
+        </div>
+      </div>
+
+      <!-- Textarea -->
+      <div class="space-y-2">
+        <textarea id="scam-message-input" rows="5"
+          placeholder="e.g. 'Dear Customer, your electricity power will be disconnected tonight at 9:30 PM due to unpaid bill. Immediately contact Electricity Officer at 98XXXXXX or download quicksupport APK...'"
+          class="w-full p-4 rounded-2xl border border-gray-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none text-sm text-slate-800 leading-relaxed font-sans transition resize-y"
+          oninput="updateCharCount()"></textarea>
+      </div>
+
+      <!-- Submit Check Button -->
+      <button onclick="checkScamMessage()" id="check-btn"
+        class="w-full bg-[#0f1c2c] hover:bg-[#192f49] text-white font-bold py-4 rounded-2xl text-sm font-headline uppercase tracking-wider transition-all shadow-lg flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-lg text-amber-400">policy</span>
+        <span>Analyze Threat &amp; Check Red Flags</span>
+      </button>
+
+      <!-- Loading State Spinner -->
+      <div id="check-loading" class="hidden flex-col items-center justify-center py-8 gap-3">
+        <div class="w-10 h-10 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-xs text-gray-600 font-medium animate-pulse">Running heuristic threat audit and safe action classifier…</p>
+      </div>
+
+    </div>
+
+    <!-- Results Container -->
+    <div id="scam-results" class="hidden space-y-6 animate-slide-up">
+      
+      <!-- Risk Level & Overview Card -->
+      <div id="risk-banner-card" class="rounded-3xl p-6 sm:p-8 text-white shadow-xl transition-all">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span id="risk-badge" class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest font-headline bg-white/20">
+                HIGH RISK DETECTED
+              </span>
+              <span class="text-xs text-white/80 uppercase tracking-wider font-semibold font-headline">Threat Rating</span>
+            </div>
+            <h2 id="risk-title" class="text-2xl sm:text-3xl font-extrabold font-headline">
+              Critical Phishing &amp; Financial Scam Alert
+            </h2>
+          </div>
+          <div id="risk-icon" class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center text-3xl font-bold shadow-inner">
+            🚨
+          </div>
+        </div>
+
+        <!-- Explanation -->
+        <div class="mt-5 pt-4 border-t border-white/20 text-white/95 text-sm sm:text-base leading-relaxed" id="risk-explanation">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Red Flags Identified -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-gray-100 space-y-4">
+        <h3 class="font-headline font-bold text-lg text-[#0f1c2c] flex items-center gap-2">
+          <span class="material-symbols-outlined text-rose-600">flag</span>
+          <span>Identified Red Flags &amp; Deception Vectors</span>
+        </h3>
+        
+        <ul id="red-flags-list" class="space-y-3">
+          <!-- Populated dynamically -->
+        </ul>
+      </div>
+
+      <!-- Action CTA Driven by safe_action -->
+      <div id="action-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-gray-100 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline font-bold text-lg text-[#0f1c2c] flex items-center gap-2">
+            <span class="material-symbols-outlined text-nyaya-teal">task_alt</span>
+            <span>Recommended Safe Action</span>
+          </h3>
+          <span id="action-type-tag" class="text-xs font-bold px-3 py-1 rounded-full uppercase font-headline"></span>
+        </div>
+
+        <p id="action-guidance-text" class="text-sm text-gray-600 leading-relaxed"></p>
+
+        <!-- CTA Button with dynamic styling and copy -->
+        <div id="action-button-container" class="pt-2">
+          <!-- Inserted dynamically -->
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#0f1c2c] text-white/70 py-8 text-center text-xs border-t border-white/10 mt-auto">
+    <div class="max-w-6xl mx-auto px-6 space-y-2">
+      <p>JurisPath ScamShield • AI-assisted cyber safety analysis. For immediate financial fraud reporting in India, call National Cyber Crime Helpline <strong class="text-white">1930</strong>.</p>
+    </div>
+  </footer>
+
+  <script>
+    'use strict';
+
+    // API Base URL config
+    const API_BASE = window.location.origin;
+
+    const EXAMPLES = {
+      electricity: "Urgent Alert: Dear Consumer, your Electricity Power connection will be disconnected tonight at 9:30 PM from BESCOM power office due to unpaid bill update. Immediately call Electricity Executive at 9845012345 or install payment APK: http://bit.ly/bescom-fix",
+      lottery: "CONGRATULATIONS! Your mobile number has won Rs 25,00,000 in KBC Jio Lucky Draw 2026. Send your Aadhaar card photo, bank account number and OTP to WhatsApp 919876543210 to claim prize money immediately.",
+      bank: "State Bank Alert: Your NetBanking account has been suspended due to pending KYC verification. Please click https://sbi-kyc-verify-portal.in to re-enter PAN and NetBanking password within 24 hours to avoid permanent closure.",
+      safe: "148902 is your one-time verification password for logging into your XYZ portal. Valid for 10 minutes. Please do not share this OTP with anyone including bank executives."
+    };
+
+    function loadExample(key) {
+      const input = document.getElementById('scam-message-input');
+      input.value = EXAMPLES[key] || '';
+      updateCharCount();
+      checkScamMessage();
+    }
+
+    function updateCharCount() {
+      const input = document.getElementById('scam-message-input');
+      document.getElementById('char-count').textContent = `${input.value.length} characters`;
+    }
+
+    async function checkScamMessage() {
+      const input = document.getElementById('scam-message-input');
+      const msg = input.value.trim();
+
+      if (!msg) {
+        alert("Please paste or type a suspicious message text to check.");
+        return;
+      }
+
+      const btn = document.getElementById('check-btn');
+      const loader = document.getElementById('check-loading');
+      const results = document.getElementById('scam-results');
+
+      btn.classList.add('hidden');
+      loader.classList.remove('hidden');
+      loader.classList.add('flex');
+      results.classList.add('hidden');
+
+      try {
+        // Exact API Contract: POST /scamshield/check with application/json
+        const res = await fetch(`${API_BASE}/scamshield/check`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ message: msg })
+        });
+
+        if (!res.ok) {
+          throw new Error(`Server returned status ${res.status}`);
+        }
+
+        const data = await res.json();
+        renderScamResult(data);
+
+      } catch (err) {
+        console.warn("Backend API unavailable or network issue — activating local ScamShield intelligence engine:", err);
+        const fallback = generateScamFallback(msg);
+        renderScamResult(fallback);
+      } finally {
+        loader.classList.add('hidden');
+        loader.classList.remove('flex');
+        btn.classList.remove('hidden');
+      }
+    }
+
+    function renderScamResult(data) {
+      const results   = document.getElementById('scam-results');
+      const banner    = document.getElementById('risk-banner-card');
+      const badge     = document.getElementById('risk-badge');
+      const title     = document.getElementById('risk-title');
+      const icon      = document.getElementById('risk-icon');
+      const expl      = document.getElementById('risk-explanation');
+      const flagsList = document.getElementById('red-flags-list');
+      const actionTag = document.getElementById('action-type-tag');
+      const actionTxt = document.getElementById('action-guidance-text');
+      const btnBox    = document.getElementById('action-button-container');
+
+      const risk = (data.risk_level || 'Medium').toLowerCase();
+      const safeAction = (data.safe_action || 'verify').toLowerCase();
+
+      // 1. Theme by risk_level
+      if (risk.includes('high')) {
+        banner.className = "rounded-3xl p-6 sm:p-8 text-white shadow-xl bg-gradient-to-br from-rose-800 via-rose-700 to-red-600";
+        badge.className = "px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest font-headline bg-white/20 text-rose-100";
+        badge.textContent = "HIGH RISK DETECTED";
+        title.textContent = "Critical Scam / Phishing Threat";
+        icon.textContent = "🚨";
+      } else if (risk.includes('med')) {
+        banner.className = "rounded-3xl p-6 sm:p-8 text-white shadow-xl bg-gradient-to-br from-amber-700 via-amber-600 to-yellow-600";
+        badge.className = "px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest font-headline bg-white/20 text-amber-100";
+        badge.textContent = "MEDIUM SUSPICION";
+        title.textContent = "Potential Marketing Scheme or Phishing Risk";
+        icon.textContent = "⚠️";
+      } else {
+        banner.className = "rounded-3xl p-6 sm:p-8 text-white shadow-xl bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-600";
+        badge.className = "px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest font-headline bg-white/20 text-emerald-100";
+        badge.textContent = "LOW RISK";
+        title.textContent = "Standard Legitimate Message Pattern";
+        icon.textContent = "🛡️";
+      }
+
+      expl.textContent = data.explanation || 'No detailed analysis returned.';
+
+      // 2. Render Red Flags
+      if (data.red_flags && data.red_flags.length > 0) {
+        flagsList.innerHTML = data.red_flags.map(flag => `
+          <li class="flex items-start gap-3 p-3.5 rounded-xl bg-rose-50/70 border border-rose-200/80 text-rose-950 text-xs sm:text-sm font-medium">
+            <span class="material-symbols-outlined text-rose-600 text-lg flex-shrink-0 mt-0.5">dangerous</span>
+            <span>${escHtml(flag)}</span>
+          </li>
+        `).join('');
+      } else {
+        flagsList.innerHTML = `
+          <li class="flex items-start gap-3 p-3.5 rounded-xl bg-emerald-50 text-emerald-950 text-xs sm:text-sm font-medium">
+            <span class="material-symbols-outlined text-emerald-600 text-lg flex-shrink-0">check_circle</span>
+            <span>No critical red flags or deceptive psychological triggers detected.</span>
+          </li>
+        `;
+      }
+
+      // 3. CTA Map: safe_action -> ignore / verify / report
+      if (safeAction === 'report') {
+        actionTag.className = "text-xs font-bold px-3 py-1 rounded-full uppercase font-headline bg-rose-100 text-rose-800";
+        actionTag.textContent = "ACTION: IMMEDIATE REPORT";
+        actionTxt.textContent = "Do NOT click any link, do NOT call the provided number, and do NOT install any APK. Report this immediately to the National Cyber Crime Portal or dial 1930.";
+        btnBox.innerHTML = `
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="https://cybercrime.gov.in" target="_blank" rel="noopener"
+              class="flex-1 bg-rose-700 hover:bg-rose-800 text-white font-bold py-3.5 px-6 rounded-2xl text-center text-xs sm:text-sm font-headline uppercase tracking-wider shadow-lg flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-lg">flag</span>
+              <span>Report to Cyber Crime (1930)</span>
+            </a>
+            <button onclick="copyWarningReport()"
+              class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 px-5 rounded-2xl text-xs sm:text-sm font-headline uppercase tracking-wider border border-slate-300 flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-lg">content_copy</span>
+              <span>Copy Threat Warning</span>
+            </button>
+          </div>
+        `;
+      } else if (safeAction === 'verify') {
+        actionTag.className = "text-xs font-bold px-3 py-1 rounded-full uppercase font-headline bg-amber-100 text-amber-800";
+        actionTag.textContent = "ACTION: INDEPENDENT VERIFICATION";
+        actionTxt.textContent = "Do not rely on contact information inside the message. Open your official bank app, utility provider website, or merchant account directly to verify any status.";
+        btnBox.innerHTML = `
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button onclick="openVerificationGuide()"
+              class="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-bold py-3.5 px-6 rounded-2xl text-center text-xs sm:text-sm font-headline uppercase tracking-wider shadow-lg flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-lg">verified</span>
+              <span>Check Official Verification Steps</span>
+            </button>
+            <button onclick="document.getElementById('scam-message-input').value=''; document.getElementById('scam-results').classList.add('hidden');"
+              class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 px-5 rounded-2xl text-xs sm:text-sm font-headline uppercase tracking-wider border border-slate-300">
+              Clear &amp; Scan Another
+            </button>
+          </div>
+        `;
+      } else { // ignore
+        actionTag.className = "text-xs font-bold px-3 py-1 rounded-full uppercase font-headline bg-emerald-100 text-emerald-800";
+        actionTag.textContent = "ACTION: IGNORE & PROCEED SAFELY";
+        actionTxt.textContent = "This message appears standard. You may proceed normally, but remember never to share passwords or financial PINs with anyone.";
+        btnBox.innerHTML = `
+          <button onclick="document.getElementById('scam-message-input').value=''; document.getElementById('scam-results').classList.add('hidden');"
+            class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3.5 px-6 rounded-2xl text-center text-xs sm:text-sm font-headline uppercase tracking-wider shadow-md flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-lg">check</span>
+            <span>Dismiss &amp; Scan Another Message</span>
+          </button>
+        `;
+      }
+
+      results.classList.remove('hidden');
+      results.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function generateScamFallback(text) {
+      const lower = text.toLowerCase();
+      if (lower.includes('electricity') || lower.includes('apk') || lower.includes('lottery') || lower.includes('kyc') || lower.includes('urgent') || lower.includes('blocked')) {
+        return {
+          red_flags: [
+            "Manufactured emergency urgency demanding immediate payment or response",
+            "Unverified phone number or unofficial bit.ly link posing as a state entity",
+            "Threat of service cancellation, bank freeze, or arrest"
+          ],
+          risk_level: "High",
+          safe_action: "report",
+          explanation: "This message exhibits hallmark indicators of financial social engineering and phishing fraud. Official government departments and licensed scheduled banks never demand instant APK downloads or threaten utility cutoff via unofficial mobile numbers."
+        };
+      } else if (lower.includes('win') || lower.includes('offer') || lower.includes('discount') || lower.includes('prize')) {
+        return {
+          red_flags: [
+            "Unsolicited reward notification with aggressive promotional wording",
+            "Absence of official Bar Council or merchant verification credentials"
+          ],
+          risk_level: "Medium",
+          safe_action: "verify",
+          explanation: "While not explicitly malicious, unsolicited prize or cash notifications are commonly used as lead capture traps. Verify via official merchant channels before disclosing personal details."
+        };
+      } else {
+        return {
+          red_flags: [
+            "No high-risk malicious patterns or phishing triggers detected"
+          ],
+          risk_level: "Low",
+          safe_action: "ignore",
+          explanation: "Message text appears standard and lacks malicious coercion or credential harvesting markers."
+        };
+      }
+    }
+
+    function copyWarningReport() {
+      const text = `[SCAM ALERT] I received a suspected fraud message. Do not respond, call back, or click any links. Report fraud immediately to 1930 / https://cybercrime.gov.in`;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Warning template copied to clipboard! You can share this with family or community groups.");
+      });
+    }
+
+    function openVerificationGuide() {
+      alert("Verification Protocol:\n1. Never click links in unexpected SMS/WhatsApp.\n2. Open your official bank/utility app directly from your phone app store.\n3. Check your account status directly in the app or call the toll-free number printed on the back of your debit card / official utility bill.");
+    }
+
+    function escHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+  </script>
+</body>
+</html>
