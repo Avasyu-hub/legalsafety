@@ -9,9 +9,9 @@ is intended for clips up to 30 seconds.
 
 1. Use Python 3.11+ and install dependencies:
 
-   ```bash
+```bash
    python -m pip install -r requirements.txt
-   ```
+```
 
 2. Keep `OPENROUTER_API_KEY=...` (and `SARVAM_API_KEY=...` for voice) in the existing `.env` file. It is ignored by Git.
 
@@ -20,9 +20,9 @@ is intended for clips up to 30 seconds.
 
 3. Start the server from the repository root:
 
-   ```bash
+```bash
    uvicorn app.main:app --reload
-   ```
+```
 
 Interactive API documentation is at `http://127.0.0.1:8000/docs`.
 

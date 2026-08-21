@@ -1,8 +1,12 @@
 # Environment secrets
 .env
+backend/.env
 
 # Python tooling
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+backend/venv/
+backend/__pycache__/
+backend/utils/__pycache__/
