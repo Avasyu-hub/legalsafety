@@ -1,12 +1,6 @@
 .env
 __pycache__/
-*.pyc
-*.db
-# Environment secrets
-.env
-
-# Python tooling
-__pycache__/
 *.py[cod]
+*.db
 .pytest_cache/
 .venv/
