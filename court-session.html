@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Live Courtroom Hearing — Nyaya Court | JurisPath</title>
+  <meta name="description" content="Simulated courtroom hearing with AI Judge, Opposing Counsel, Your Advocate, and Court Clerk in a permanent interactive courtroom environment.">
+  <link rel="icon" type="image/x-icon" href="https://lh3.googleusercontent.com/aida-public/AB6AXuCmo0n9t6mvONTXr99Gw0fr8zcov6K1EncHTgssADPU4aiJE7SQriYt6tkRaDYFIrPnRkm8qSy-GlhlaPwspLxoTLnt6_Ann0HskVZYC1zF3MO5Dzf7xOb0tIDa5rElHy5ZaZj3aHohyK1DMb5BdQbh2TCkbQ1uEmXY7e_CidOAU3IE5YH_dIFGETKksjzp8uDlJ5OtGxJxRgDz7fZfuQiZ4LccTlPhvQ6ZZ1894xtYqQ4evSWLGAS_">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Google Fonts & Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "navy-dark":     "#0B1B2B",
+            "navy-surface":  "#13293D",
+            "cream-bg":      "#FDF6E9",
+            "cream-card":    "#FFFDF7",
+            "gold-accent":   "#C9A24B",
+            "gold-light":    "#F5E6C4",
+            "nyaya-teal":    "#0D9488",
+            "sim-ink":       "#1c1c16"
+          },
+          fontFamily: {
+            "sans":      ["Inter", "sans-serif"],
+            "headline":  ['"Plus Jakarta Sans"', "sans-serif"],
+            "courtroom": ['"Playfair Display"', "serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css?v=3.5">
+
+  <style>
+    /* ── Permanent Courtroom Stage Container ── */
+    #permanent-courtroom-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(circle at 50% 30%, #152c42, #0b1b2b 85%);
+      overflow: hidden;
+    }
+
+    /* ── Nyaya Mascot 3 States ── */
+    .nyaya-body {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    .nyaya-head {
+      width: 68px; height: 68px;
+      background: radial-gradient(circle at 38% 35%, #f0fdf4, #0d9488);
+      border-radius: 50% 50% 45% 45%;
+      position: relative;
+      border: 3.5px solid #0d9488;
+      box-shadow: 0 4px 16px rgba(13,148,136,0.35);
+      transition: all 0.3s ease;
+    }
+    .nyaya-eye { width:10px; height:12px; background:#fff; border-radius:50%; position:absolute; top:22px; transition:all 0.2s ease; }
+    .nyaya-eye::after { content:''; width:6px; height:7px; background:#0f172a; border-radius:50%; position:absolute; top:2px; left:2px; }
+    .nyaya-eye.left  { left:14px; }
+    .nyaya-eye.right { right:14px; }
+    .nyaya-beak { width:13px; height:8px; background:#fbbf24; border-radius:0 0 6px 6px; position:absolute; bottom:15px; left:50%; transform:translateX(-50%); transition:all 0.2s ease; }
+    .nyaya-wing { width:20px; height:32px; background: linear-gradient(180deg,#0d9488,#047857); border-radius:50% 50% 40% 40%/60% 60% 40% 40%; position:absolute; bottom:-6px; }
+    .nyaya-wing.left  { left:-14px; transform:rotate(-20deg); }
+    .nyaya-wing.right { right:-14px; transform:rotate(20deg); }
+    .nyaya-torso { width:48px; height:38px; background:linear-gradient(180deg,#0d9488,#065f46); border-radius:40% 40% 50% 50%; margin-top:-6px; position:relative; }
+    .nyaya-gavel-hand { position:absolute; right:-16px; top:6px; font-size:15px; transform:rotate(15deg); }
+
+    /* State 1: Idle (Float/Bob) */
+    .mascot-state-idle { animation: nyaya-bob 3.5s ease-in-out infinite; }
+    @keyframes nyaya-bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+    /* State 2: Speaking (Audio Wave Ring + Beak Movement) */
+    .mascot-state-speaking .nyaya-head {
+      box-shadow: 0 0 0 8px rgba(13,148,136,0.35), 0 0 24px rgba(202,162,75,0.7);
+      animation: speaking-head-pulse 0.6s ease-in-out infinite alternate;
+    }
+    .mascot-state-speaking .nyaya-beak {
+      animation: beak-talk 0.3s ease-in-out infinite alternate;
+    }
+    @keyframes speaking-head-pulse { 0%{transform:scale(1)} 100%{transform:scale(1.05)} }
+    @keyframes beak-talk { 0%{height:8px} 100%{height:13px; border-radius:0 0 9px 9px;} }
+
+    /* State 3: Listening (Attentive Lean + Ear Glow) */
+    .mascot-state-listening { transform: translateY(2px) rotate(-3deg); }
+    .mascot-state-listening .nyaya-head {
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 6px rgba(251,191,36,0.4);
+    }
+
+    /* ── Character Cast Animations ── */
+    .advocate-nod { animation: advocate-nod-anim 1.2s ease-in-out infinite; }
+    @keyframes advocate-nod-anim { 0%,100%{transform:translateY(0)} 50%{transform:translateY(3px)} }
+
+    .clerk-typing { animation: clerk-type-anim 0.3s ease-in-out infinite alternate; }
+    @keyframes clerk-type-anim { 0%{transform:translateY(0)} 100%{transform:translateY(-2px)} }
+
+    .counsel-objecting { animation: counsel-shake 0.4s ease-in-out infinite alternate; }
+    @keyframes counsel-shake { 0%{transform:rotate(-2deg)} 100%{transform:rotate(2deg)} }
+
+    /* ── Speaker badges ── */
+    .speaker-badge-judge  { background: #0B1B2B; color: #C9A24B; border: 1px solid rgba(201,162,75,0.5); }
+    .speaker-badge-counsel{ background: #1e293b; color: #93c5fd; border: 1px solid rgba(147,197,253,0.5); }
+
+    /* ── Pulse Mic Ring ── */
+    .pulse-mic { animation: pulse-ring 1.5s cubic-bezier(0.215,0.61,0.355,1) infinite; }
+    @keyframes pulse-ring {
+      0%   { transform:scale(0.95); box-shadow:0 0 0 0 rgba(13,148,136,0.7); }
+      70%  { transform:scale(1.05); box-shadow:0 0 0 14px rgba(13,148,136,0); }
+      100% { transform:scale(0.95); box-shadow:0 0 0 0 rgba(13,148,136,0); }
+    }
+
+    /* ── Wave bars ── */
+    .wave-bar { width:4px; height:16px; background:#0d9488; border-radius:2px; animation:wave-anim 1s ease-in-out infinite alternate; }
+    .wave-bar:nth-child(2){animation-delay:.15s;height:24px}
+    .wave-bar:nth-child(3){animation-delay:.3s;height:18px}
+    .wave-bar:nth-child(4){animation-delay:.45s;height:28px}
+    .wave-bar:nth-child(5){animation-delay:.6s;height:14px}
+    @keyframes wave-anim { 0%{transform:scaleY(0.4)} 100%{transform:scaleY(1.4)} }
+
+    /* ── Typewriter Cursor ── */
+    @keyframes cursor-blink { 0%,100%{opacity:1} 50%{opacity:0} }
+    .typing-cursor::after { content:'|'; animation:cursor-blink 1s infinite; color:#C9A24B; margin-left:2px; }
+
+    /* ── Ambient Courtroom SVG Overlay Labels ── */
+    .court-label-tag {
+      position: absolute;
+      background: rgba(11,27,43,0.85);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(201,162,75,0.5);
+      color: #FFFDF7;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: all 0.5s ease;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="bg-navy-dark text-sim-ink font-sans antialiased min-h-screen flex flex-col selection:bg-gold-accent selection:text-navy-dark overflow-x-hidden">
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- PERMANENT BACKGROUND COURTROOM STAGE                             -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div id="permanent-courtroom-stage">
+    
+    <!-- SVG Indian District Court Vector Layout -->
+    <svg class="w-full h-full opacity-35 transition-opacity duration-700" viewBox="0 0 1000 550" fill="none" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Deep Courtroom Pillars & Wall Panels -->
+      <rect x="0" y="0" width="1000" height="550" fill="#0B1B2B" />
+      <rect x="40" y="30" width="920" height="220" fill="#132B42" rx="12" />
+      <path d="M120 30 L120 250 M240 30 L240 250 M760 30 L760 250 M880 30 L880 250" stroke="rgba(255,255,255,0.06)" stroke-width="6"/>
+      <circle cx="500" cy="110" r="45" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-dasharray="8 6"/>
+      <text x="500" y="118" fill="#C9A24B" font-size="28" font-weight="bold" text-anchor="middle">⚖</text>
+      
+      <!-- Raised Judge Bench (Center-Back) -->
+      <rect x="350" y="180" width="300" height="90" fill="#241A0B" stroke="#C9A24B" stroke-width="2.5" rx="8" />
+      <rect x="440" y="150" width="120" height="40" fill="#3D2B13" rx="6" />
+      <text x="500" y="174" fill="#FFE088" font-size="11" font-weight="bold" text-anchor="middle" letter-spacing="1">PRESIDING JUDGE BENCH</text>
+
+      <!-- Court Clerk / Stenographer Station (Right of Bench) -->
+      <rect x="680" y="210" width="110" height="55" fill="#1A2D42" stroke="rgba(255,255,255,0.2)" rx="6" />
+      <text x="735" y="242" fill="rgba(255,255,255,0.7)" font-size="9" font-weight="bold" text-anchor="middle">STENOGRAPHER</text>
+
+      <!-- Witness Box (Left) -->
+      <rect x="80" y="320" width="160" height="100" fill="#192C40" stroke="#93C5FD" stroke-width="1.5" rx="8" />
+      <path d="M90 320 L90 380 M110 320 L110 380 M130 320 L130 380 M150 320 L150 380 M170 320 L170 380 M190 320 L190 380 M210 320 L210 380 M230 320 L230 380" stroke="rgba(255,255,255,0.12)" stroke-width="2.5"/>
+      <text x="160" y="375" fill="#93C5FD" font-size="11" font-weight="bold" text-anchor="middle">WITNESS BOX (YOU)</text>
+
+      <!-- Your Advocate Table (Left-Center) -->
+      <rect x="290" y="340" width="200" height="85" fill="#16293D" stroke="#0D9488" stroke-width="2" rx="8" />
+      <text x="390" y="388" fill="#5EEAD4" font-size="11" font-weight="bold" text-anchor="middle">YOUR ADVOCATE</text>
+
+      <!-- Opposing Counsel Table (Right-Center) -->
+      <rect x="530" y="340" width="200" height="85" fill="#16293D" stroke="#FBBF24" stroke-width="2" rx="8" />
+      <text x="630" y="388" fill="#FDE68A" font-size="11" font-weight="bold" text-anchor="middle">OPPOSING COUNSEL</text>
+
+      <!-- Public Gallery Silhouettes (Bottom Rows) -->
+      <rect x="100" y="470" width="800" height="40" fill="#102131" stroke="rgba(255,255,255,0.08)" rx="6" />
+      <circle cx="160" cy="485" r="10" fill="rgba(255,255,255,0.15)" />
+      <circle cx="220" cy="485" r="10" fill="rgba(255,255,255,0.15)" />
+      <circle cx="340" cy="485" r="10" fill="rgba(255,255,255,0.15)" />
+      <circle cx="660" cy="485" r="10" fill="rgba(255,255,255,0.15)" />
+      <circle cx="780" cy="485" r="10" fill="rgba(255,255,255,0.15)" />
+      <circle cx="840" cy="485" r="10" fill="rgba(255,255,255,0.15)" />
+      <text x="500" y="494" fill="rgba(255,255,255,0.3)" font-size="10" text-anchor="middle">PUBLIC GALLERY</text>
+    </svg>
+
+    <!-- Floating Ambient Stage Labels (Active during orientation pan) -->
+    <div id="label-bench" class="court-label-tag" style="top:18%; left:50%; transform:translateX(-50%);">👨‍⚖️ Presiding Judge Bench</div>
+    <div id="label-clerk" class="court-label-tag" style="top:22%; left:75%;">⌨️ Court Clerk / Stenographer</div>
+    <div id="label-witness" class="court-label-tag" style="top:58%; left:10%;">🎤 Witness Box (Where You Stand)</div>
+    <div id="label-advocate" class="court-label-tag" style="top:62%; left:34%;">🛡️ Your Advocate (Duty Counsel)</div>
+    <div id="label-counsel" class="court-label-tag" style="top:62%; left:62%;">⚖️ Opposing Counsel</div>
+    <div id="label-gallery" class="court-label-tag" style="top:88%; left:50%; transform:translateX(-50%);">👥 Public Gallery</div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- 1. TOP NAVIGATION BAR                                           -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <header class="sticky top-0 z-50 bg-navy-dark/95 backdrop-blur-md border-b border-white/10 text-white shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Left: Breadcrumb & Title -->
+      <div class="flex items-center gap-3">
+        <a href="court-simulator.html" class="text-white/70 hover:text-white transition-colors text-xs font-semibold flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm">arrow_back</span>
+          <span class="hidden sm:inline">Setup</span>
+        </a>
+        <span class="text-white/20">|</span>
+        <div class="flex items-center gap-2">
+          <span class="text-gold-accent text-sm font-bold font-headline tracking-wide">⚖ Nyaya Court</span>
+          <span id="session-zero-stakes" class="bg-amber-500/20 text-amber-300 text-[10px] uppercase font-extrabold px-2.5 py-0.5 rounded-full border border-amber-400/30">
+            Practice Session • Zero Stakes
+          </span>
+        </div>
+      </div>
+
+      <!-- Center/Right Controls -->
+      <div class="flex items-center gap-3">
+        
+        <!-- Timer -->
+        <div class="hidden sm:flex items-center gap-1.5 bg-white/5 border border-white/10 px-3 py-1 rounded-full text-xs font-mono text-white/80">
+          <span class="material-symbols-outlined text-amber-400 text-sm">schedule</span>
+          <span id="session-timer">00:00</span>
+        </div>
+
+        <!-- Practice Mode Badge -->
+        <span id="mode-badge" class="bg-emerald-900/60 text-emerald-300 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/30">
+          🌱 Gentle Mode
+        </span>
+
+        <!-- Audio SFX Toggle -->
+        <button id="sfx-toggle-btn" onclick="toggleAudioSFX()" class="bg-white/10 hover:bg-white/20 text-white/80 px-2.5 py-1 rounded-full text-xs font-semibold transition-all flex items-center gap-1" title="Toggle Courtroom Sound Effects">
+          <span class="material-symbols-outlined text-sm" id="sfx-icon">volume_up</span>
+          <span class="hidden md:inline text-[11px]" id="sfx-label">SFX On</span>
+        </button>
+
+        <!-- Pause / Take a Breath Button -->
+        <button onclick="pauseSession()" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm">
+          <span class="material-symbols-outlined text-sm">pause_circle</span>
+          <span>Take a Breath</span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- 2. MOBILE POPULATED ROLE STATUS STRIP                           -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div class="lg:hidden relative z-40 bg-navy-surface border-b border-white/10 px-4 py-2 flex items-center justify-between text-xs text-white/80">
+    <div class="flex items-center gap-3 overflow-x-auto scrollbar-none font-medium">
+      <span id="role-status-judge" class="flex items-center gap-1 font-bold text-gold-accent">👨‍⚖️ Judge</span>
+      <span id="role-status-advocate" class="flex items-center gap-1 text-teal-300">🛡️ Advocate</span>
+      <span id="role-status-counsel" class="flex items-center gap-1 text-blue-300">⚖️ Counsel</span>
+      <span id="role-status-clerk" class="flex items-center gap-1 text-gray-400">⌨️ Clerk</span>
+    </div>
+    <button onclick="toggleCourtroomStageView()" class="text-[11px] text-amber-300 font-bold bg-white/10 px-2.5 py-1 rounded-lg flex items-center gap-1 flex-shrink-0">
+      <span class="material-symbols-outlined text-xs">aspect_ratio</span>
+      <span id="stage-toggle-label">Full Stage</span>
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- 3. MAIN ARENA (FLOATING SEMI-TRANSPARENT CARDS OVER STAGE)       -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <main class="relative z-10 flex-1 flex flex-col lg:flex-row overflow-hidden max-w-[1600px] w-full mx-auto p-4 sm:p-6 gap-6">
+    
+    <!-- LEFT / CENTER COLUMN: Mascot Arena, Dialogue & Response Dock -->
+    <div class="flex-1 flex flex-col justify-between space-y-4 overflow-y-auto">
+      
+      <!-- Opening Procedural Ritual Banner (Shown at hearing start) -->
+      <div id="procedural-opening-banner" class="bg-navy-dark/90 backdrop-blur-md border border-gold-accent/40 rounded-2xl p-4 text-white flex items-center justify-between gap-4 shadow-2xl animate-slide-up">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gold-accent/20 border border-gold-accent flex items-center justify-center text-gold-accent font-bold">
+            ⚖
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase text-gold-accent tracking-widest font-headline">Court Calling Ritual</p>
+            <p id="case-calling-text" class="text-xs sm:text-sm font-semibold text-white/90">
+              Clerk: "Case No. JP-8291/2026 — Petitioner vs Respondent. All rise."
+            </p>
+          </div>
+        </div>
+        <span class="text-xs text-emerald-400 font-bold bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-500/30 animate-pulse">
+          Hearing In Session
+        </span>
+      </div>
+
+      <!-- Presiding Mascot Stage (Nyaya & Courtroom Cast Bar) -->
+      <div class="bg-cream-card/90 backdrop-blur-md border border-amber-200/90 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden bg-gradient-to-b from-cream-card to-amber-50/50">
+        
+        <!-- Scene & Multi-Character Cast Bar -->
+        <div class="flex items-center justify-between gap-3 border-b border-amber-200/60 pb-4">
+          
+          <!-- Speaker Badge -->
+          <div id="speaker-badge" class="speaker-badge-judge inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold shadow-md transition-all">
+            <span id="speaker-icon" class="material-symbols-outlined text-base">gavel</span>
+            <span id="speaker-name">Hon'ble Judge</span>
+          </div>
+
+          <!-- Courtroom Cast Role Indicators (Judge, Advocate, Opposing Counsel, Stenographer) -->
+          <div class="flex items-center gap-4">
+            
+            <!-- Nyaya Presiding Judge Mascot -->
+            <div id="nyaya-mascot-container" class="mascot-state-idle">
+              <div class="nyaya-body">
+                <div class="nyaya-head">
+                  <div class="nyaya-eye left"></div>
+                  <div class="nyaya-eye right"></div>
+                  <div class="nyaya-beak"></div>
+                </div>
+                <div class="nyaya-torso">
+                  <div class="nyaya-wing left"></div>
+                  <div class="nyaya-wing right"></div>
+                  <div class="nyaya-gavel-hand">⚖</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Seated Advocate & Stenographer Icons -->
+            <div class="hidden sm:flex items-center gap-3 border-l border-amber-200/60 pl-4">
+              <div id="cast-advocate-node" class="flex flex-col items-center" title="Your Duty Advocate">
+                <div class="w-8 h-8 rounded-full bg-teal-100 border border-teal-400 flex items-center justify-center text-teal-800 text-sm shadow-sm advocate-nod">
+                  🛡️
+                </div>
+                <span class="text-[9px] font-bold text-teal-900 mt-0.5">Advocate</span>
+              </div>
+              <div id="cast-clerk-node" class="flex flex-col items-center" title="Court Stenographer">
+                <div class="w-8 h-8 rounded-full bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-700 text-xs shadow-sm">
+                  ⌨️
+                </div>
+                <span class="text-[9px] font-bold text-slate-700 mt-0.5">Clerk</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Live Dialogue Text Area -->
+        <div class="min-h-[110px] flex items-center">
+          <p id="dialogue-text" class="font-courtroom text-xl sm:text-2xl text-navy-dark leading-relaxed">
+            "Hon'ble Court is now in session. Please state your full name and summarize your grievance in your own words."
+          </p>
+        </div>
+
+        <!-- Advocate Live Whisper-Bubble Tip Card -->
+        <div id="advocate-whisper-card" class="bg-teal-900/90 text-teal-100 border border-teal-400/40 rounded-2xl p-4 shadow-lg animate-slide-up flex items-start gap-3">
+          <div class="w-9 h-9 rounded-full bg-teal-400/20 border border-teal-300 flex items-center justify-center text-teal-300 font-bold flex-shrink-0 text-base">
+            🛡️
+          </div>
+          <div>
+            <p class="text-teal-300 text-[11px] font-bold uppercase tracking-wider font-headline">Your Advocate's In-Court Whisper</p>
+            <p id="advocate-whisper-text" class="text-xs sm:text-sm text-teal-100 leading-relaxed mt-0.5">
+              "Take your time. Mention the exact date you moved out and the ₹20,000 security deposit amount first."
+            </p>
+          </div>
+        </div>
+
+        <!-- Inline Legal Term Explanation Tooltip Card -->
+        <div id="term-tooltip-card" class="hidden bg-purple-900/90 text-purple-100 border border-purple-400/40 rounded-2xl p-4 shadow-lg animate-slide-up">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-purple-300 text-lg flex-shrink-0 mt-0.5">auto_stories</span>
+            <div>
+              <p class="text-purple-300 text-[11px] font-bold uppercase tracking-wider font-headline">Inline Legal Term Explanation</p>
+              <p id="term-tooltip-text" class="text-xs sm:text-sm text-purple-100 leading-relaxed mt-0.5"></p>
+              <p class="text-[10px] text-purple-300/70 mt-1.5 italic">Notice: Statutory terms are explained for practice &amp; familiarization only — verify with a verified advocate.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Per-Turn Feedback & Procedural Rating Card -->
+        <div id="per-turn-feedback-card" class="hidden bg-amber-500/15 border border-amber-400/40 rounded-2xl p-4 shadow-sm animate-slide-up">
+          <div class="flex items-start gap-2.5">
+            <span id="turn-feedback-icon" class="material-symbols-outlined text-amber-500 text-lg flex-shrink-0 mt-0.5">star</span>
+            <div>
+              <p id="turn-feedback-title" class="text-amber-800 text-[11px] font-bold uppercase tracking-wider font-headline">Turn Rating &amp; Procedural Tip</p>
+              <p id="turn-feedback-text" class="text-xs sm:text-sm text-amber-950 leading-relaxed mt-0.5"></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RESPONSE INPUT DOCK (BOTTOM) -->
+      <div class="bg-white/90 backdrop-blur-md border border-amber-200 rounded-3xl p-4 sm:p-5 shadow-2xl space-y-3">
+        
+        <!-- Procedural Quick Action Chips -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+          <span class="text-[11px] font-bold text-gray-400 uppercase font-headline flex-shrink-0">Procedural Actions:</span>
+          <button onclick="injectProceduralAction('Present Evidence')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center gap-1 flex-shrink-0 transition border border-slate-300">
+            <span>📋 Present Evidence</span>
+          </button>
+          <button onclick="injectProceduralAction('Object')" class="px-3 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-semibold flex items-center gap-1 flex-shrink-0 transition border border-rose-200">
+            <span>✋ Object!</span>
+          </button>
+          <button onclick="injectProceduralAction('Request Adjournment')" class="px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold flex items-center gap-1 flex-shrink-0 transition border border-amber-300">
+            <span>⏳ Request Adjournment</span>
+          </button>
+          <button onclick="injectProceduralAction('Cross-Examine')" class="px-3 py-1 rounded-full bg-teal-50 hover:bg-teal-100 text-teal-900 text-xs font-semibold flex items-center gap-1 flex-shrink-0 transition border border-teal-300">
+            <span>🔍 Cross-Examine</span>
+          </button>
+        </div>
+
+        <!-- Input Area + Mic + Submit Button -->
+        <div class="relative">
+          <textarea id="user-response-text" rows="3"
+            placeholder="State your answer clearly… (e.g. 'Your Honor, I paid ₹20,000 security deposit on 12th Jan...')"
+            class="w-full px-4 py-3 pr-28 rounded-2xl border border-amber-300 bg-cream-card text-sim-ink text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-nyaya-teal/40 focus:border-nyaya-teal transition resize-none leading-relaxed"></textarea>
+
+          <!-- Action buttons inside textarea -->
+          <div class="absolute right-3 bottom-3 flex items-center gap-2">
+            
+            <!-- Mic button -->
+            <button id="mic-btn" onclick="toggleVoiceInput()"
+              class="w-10 h-10 bg-nyaya-teal hover:bg-teal-700 text-white rounded-full flex items-center justify-center transition-all shadow-md"
+              title="Speak your answer">
+              <span class="material-symbols-outlined text-xl">mic</span>
+            </button>
+
+            <!-- Send button -->
+            <button id="submit-turn-btn" onclick="submitUserTurn()"
+              class="bg-navy-dark hover:bg-navy-surface text-white px-4 py-2.5 rounded-full font-bold text-xs font-headline uppercase tracking-wider transition-all shadow-md flex items-center gap-1">
+              <span>Submit</span>
+              <span class="material-symbols-outlined text-sm text-gold-accent">send</span>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- Recording Indicator Bar -->
+        <div id="mic-recording-bar" class="hidden items-center justify-between bg-teal-50 border border-teal-200 px-4 py-2 rounded-xl text-xs">
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1">
+              <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+            </div>
+            <span class="text-teal-900 font-bold animate-pulse">NyayaVoice Recording… Speak clearly into microphone</span>
+          </div>
+          <button onclick="stopVoiceInput()" class="text-rose-600 font-bold hover:underline">Stop Recording</button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT / SIDEBAR COLUMN: Transcript + Case Context Panel -->
+    <div class="w-full lg:w-96 bg-white/95 backdrop-blur-md border border-amber-200/90 rounded-3xl flex flex-col h-[500px] lg:h-auto overflow-hidden shadow-2xl">
+      
+      <!-- Panel Tab Bar -->
+      <div class="flex border-b border-amber-200 text-xs font-bold font-headline bg-cream-card">
+        <button id="tab-btn-transcript" onclick="switchSideTab('transcript')" class="flex-1 py-3 text-center border-b-2 border-nyaya-teal text-nyaya-teal bg-white">
+          📜 Live Transcript
+        </button>
+        <button id="tab-btn-context" onclick="switchSideTab('context')" class="flex-1 py-3 text-center text-gray-500 hover:text-navy-dark">
+          📁 Case Dossier &amp; Score
+        </button>
+      </div>
+
+      <!-- Tab 1: Live Transcript Log -->
+      <div id="tab-content-transcript" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/50">
+        <div id="transcript-container" class="space-y-3">
+          <!-- Transcript items populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Tab 2: Case Dossier & Clarity Score -->
+      <div id="tab-content-context" class="hidden flex-1 overflow-y-auto p-5 space-y-6 bg-white">
+        
+        <!-- Clarity & Poise Score Meter -->
+        <div class="bg-gradient-to-br from-navy-dark to-navy-surface text-white p-5 rounded-2xl border border-gold-accent/40 shadow-md space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-gold-accent uppercase font-headline tracking-wider">Courtroom Poise Score</span>
+            <span id="poise-score-text" class="text-lg font-extrabold text-white">88%</span>
+          </div>
+          <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+            <div id="poise-score-bar" class="h-full bg-gradient-to-r from-gold-accent to-emerald-400 rounded-full transition-all duration-500" style="width: 88%;"></div>
+          </div>
+          <p class="text-[11px] text-white/70 leading-relaxed">
+            Evaluates procedural composure, tone control, and clear fact presentation under questioning.
+          </p>
+        </div>
+
+        <!-- Case Overview -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold text-navy-dark uppercase font-headline tracking-wider">Case Overview</h4>
+          <div class="p-3.5 bg-cream-card rounded-xl border border-amber-200 text-xs space-y-1.5">
+            <p><strong class="text-navy-dark">Dispute Type:</strong> <span id="context-case-type">Consumer Dispute</span></p>
+            <p><strong class="text-navy-dark">Mode:</strong> <span id="context-mode">Gentle Practice</span></p>
+            <p class="text-gray-600 line-clamp-3" id="context-summary">Landlord refusing to return security deposit of ₹20,000...</p>
+          </div>
+        </div>
+
+        <!-- Attached Evidence Vault Exhibits -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold text-navy-dark uppercase font-headline tracking-wider flex items-center justify-between">
+            <span>Attached Evidence</span>
+            <a href="evidence-vault.html" class="text-nyaya-teal hover:underline text-[11px] lowercase">Vault →</a>
+          </h4>
+          <div class="space-y-1.5 text-xs">
+            <div class="p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-950 flex items-center justify-between">
+              <span class="flex items-center gap-1.5 font-medium">📄 Lease Agreement (Verified)</span>
+              <span class="text-emerald-600 font-bold">Attached</span>
+            </div>
+            <div class="p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-amber-950 flex items-center justify-between">
+              <span class="flex items-center gap-1.5 font-medium">💬 WhatsApp Chat Receipts</span>
+              <span class="text-amber-600 font-bold">Pending</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- 4. PAUSE / TAKE A BREATH MODAL                                  -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div id="pause-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center px-4">
+    <div class="absolute inset-0 bg-navy-dark/80 backdrop-blur-md" onclick="resumeSession()"></div>
+    <div class="relative bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl space-y-5 text-center animate-slide-up border border-amber-200">
+      <div class="w-16 h-16 bg-nyaya-teal/15 text-nyaya-teal rounded-full mx-auto flex items-center justify-center text-3xl">
+        🧘‍♂️
+      </div>
+      <h3 class="font-headline text-2xl font-bold text-navy-dark">Take a Deep Breath</h3>
+      <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+        The simulation is paused. Remember: this room has <strong>zero stakes</strong>. You can take all the time you need. No one is judging you.
+      </p>
+      <div class="space-y-2 pt-2">
+        <button onclick="resumeSession()" class="w-full bg-nyaya-teal hover:bg-teal-700 text-white font-bold py-3.5 rounded-xl text-sm transition-all shadow-md">
+          Resume Hearing
+        </button>
+        <button onclick="window.location.href='court-simulator.html'" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold py-3 rounded-xl text-xs transition">
+          Exit to Setup Page
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- 5. SESSION SUMMARY DEBRIEF OVERLAY (Triggered when turns finish)-->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div id="session-summary-overlay" class="hidden fixed inset-0 z-[90] bg-navy-dark/95 overflow-y-auto p-4 sm:p-8 flex justify-center">
+    <div class="max-w-3xl w-full my-auto bg-white rounded-3xl shadow-2xl overflow-hidden animate-slide-up border border-gold-accent/40">
+      
+      <!-- Summary Header -->
+      <div class="bg-gradient-to-r from-navy-dark via-navy-surface to-teal-950 p-8 text-center text-white space-y-3">
+        <div class="nyaya-body mascot-state-idle" style="transform:scale(0.8);transform-origin:center center;">
+          <div class="nyaya-head">
+            <div class="nyaya-eye left"></div>
+            <div class="nyaya-eye right"></div>
+            <div class="nyaya-beak"></div>
+          </div>
+          <div class="nyaya-torso">
+            <div class="nyaya-wing left"></div>
+            <div class="nyaya-wing right"></div>
+          </div>
+        </div>
+        <h2 class="font-headline text-3xl font-extrabold text-white">Practice Session Complete!</h2>
+        <p class="text-gold-accent text-xs uppercase font-bold tracking-widest font-headline">Courtroom Familiarization &amp; Poise Debrief</p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6 max-h-[70vh] overflow-y-auto">
+        
+        <!-- Procedural Poise Debrief Card (Emotional reframe) -->
+        <div class="bg-emerald-50 border border-emerald-300 rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-emerald-950 text-sm flex items-center gap-2 font-headline">
+            <span class="text-xl">🏆</span> Procedural Poise Breakdown
+          </h3>
+          <p id="debrief-poise-text" class="text-xs text-emerald-900 leading-relaxed">
+            You stood on cue, maintained composure under questioning, and articulated your claim clearly. You proved you can handle the courtroom environment!
+          </p>
+        </div>
+
+        <!-- Strengths -->
+        <div class="bg-green-50/70 border border-green-200 rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-green-900 text-sm flex items-center gap-2 font-headline">
+            <span class="text-lg">✓</span> What You Executed Well
+          </h3>
+          <ul id="debrief-strengths" class="space-y-1.5 text-xs text-green-950"></ul>
+        </div>
+
+        <!-- Areas to Work On -->
+        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-amber-900 text-sm flex items-center gap-2 font-headline">
+            <span class="text-lg">📈</span> Areas to Work On Next Time
+          </h3>
+          <ul id="debrief-improvements" class="space-y-1.5 text-xs text-amber-950"></ul>
+        </div>
+
+        <!-- Nyaya's Key Tip -->
+        <div class="bg-purple-900 text-purple-100 border border-purple-400/40 rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-purple-300 text-sm flex items-center gap-2 font-headline">
+            <span class="text-lg">💡</span> Nyaya's Key Takeaway
+          </h3>
+          <p id="debrief-tip-text" class="text-xs text-purple-100 leading-relaxed"></p>
+        </div>
+
+        <!-- Suggested Next Steps Checklist -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
+          <h3 class="font-bold text-navy-dark text-sm font-headline">Suggested Next Steps Before Your Hearing</h3>
+          <div class="space-y-2 text-xs">
+            <a href="describe-problem.html" class="flex items-center justify-between p-3 bg-white rounded-xl border border-slate-200 hover:border-nyaya-teal transition">
+              <span class="font-semibold text-slate-800">1. Refine case facts &amp; statutory dates</span>
+              <span class="text-nyaya-teal font-bold">Edit Story →</span>
+            </a>
+            <a href="evidence-vault.html" class="flex items-center justify-between p-3 bg-white rounded-xl border border-slate-200 hover:border-nyaya-teal transition">
+              <span class="font-semibold text-slate-800">2. Attach documentary proof in Evidence Vault</span>
+              <span class="text-nyaya-teal font-bold">Open Vault →</span>
+            </a>
+            <a href="advocate.html" class="flex items-center justify-between p-3 bg-white rounded-xl border border-slate-200 hover:border-nyaya-teal transition">
+              <span class="font-semibold text-slate-800">3. Connect with a verified Advocate</span>
+              <span class="text-nyaya-teal font-bold">Connect Advocate →</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <button onclick="window.location.href='court-simulator.html'" class="flex-1 bg-navy-dark hover:bg-navy-surface text-white font-bold py-3.5 rounded-xl text-xs uppercase font-headline tracking-wider transition">
+            Try Gentle Mode Again
+          </button>
+          <button onclick="replayInRealisticMode()" class="flex-1 bg-amber-500 hover:bg-amber-600 text-navy-dark font-bold py-3.5 rounded-xl text-xs uppercase font-headline tracking-wider transition">
+            Replay in Realistic Mode ⚖️
+          </button>
+          <button onclick="window.location.href='advocate.html'" class="flex-1 bg-nyaya-teal hover:bg-teal-700 text-white font-bold py-3.5 rounded-xl text-xs uppercase font-headline tracking-wider transition">
+            Connect Advocate →
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- 6. JAVASCRIPT SIMULATION ENGINE                                  -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <script>
+    'use strict';
+
+    /* ── State ───────────────────────────────────────────────────── */
+    let caseType          = "Consumer Dispute";
+    let caseDescription   = "";
+    let language          = "en";
+    let practiceMode      = "gentle";
+    let turnCount         = 1;
+    const MAX_TURNS       = 6;
+    let sfxEnabled        = true;
+    let speechRecognition = null;
+    let isRecording       = false;
+    let orientationTimer  = null;
+    let sessionSeconds    = 0;
+    let timerInterval     = null;
+    let poiseScore        = 85;
+    let fullStageExpanded = false;
+
+    let transcriptHistory = [];
+
+    /* ── Web Audio API Sound Effects Synthesizer ───────────────────── */
+    function playGavelSound() {
+      if (!sfxEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(140, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.8, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.22);
+      } catch(e) {}
+    }
+
+    function toggleAudioSFX() {
+      sfxEnabled = !sfxEnabled;
+      const icon  = document.getElementById('sfx-icon');
+      const label = document.getElementById('sfx-label');
+      if (icon)  icon.textContent  = sfxEnabled ? 'volume_up' : 'volume_off';
+      if (label) label.textContent = sfxEnabled ? 'SFX On' : 'SFX Muted';
+    }
+
+    /* ── Context Intake Read ──────────────────────────────────────── */
+    function initContext() {
+      const params = new URLSearchParams(window.location.search);
+      caseType        = params.get('caseType') || params.get('disputeType') || "Consumer Dispute";
+      caseDescription = params.get('caseDescription') || params.get('caseSummary') || "";
+      language        = params.get('language') || "en";
+      practiceMode    = (params.get('practiceMode') || params.get('difficulty') || "gentle").toLowerCase();
+
+      // Fallback to sessionStorage if query param empty
+      if (!caseDescription) {
+        try {
+          const stored = sessionStorage.getItem('juris_temp_case') || localStorage.getItem('juris_temp_case');
+          if (stored) {
+            const p = JSON.parse(stored);
+            caseDescription = p.rawStory || p.caseSummary || "";
+            caseType = p.disputeType || p.disputeTitle || caseType;
+          }
+        } catch(e) {}
+      }
+
+      if (!caseDescription) {
+        caseDescription = "My landlord is withholding my ₹20,000 security deposit even though I moved out 2 months ago.";
+      }
+
+      // Update Top Controls & Context Side Panel
+      const modeBadge = document.getElementById('mode-badge');
+      if (modeBadge) {
+        if (practiceMode === 'realistic') {
+          modeBadge.className = "bg-amber-900/60 text-amber-300 text-xs font-bold px-3 py-1 rounded-full border border-amber-500/40";
+          modeBadge.textContent = "⚖️ Realistic Mode";
+        } else {
+          modeBadge.className = "bg-emerald-900/60 text-emerald-300 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/30";
+          modeBadge.textContent = "🌱 Gentle Mode";
+        }
+      }
+
+      document.getElementById('context-case-type').textContent = caseType;
+      document.getElementById('context-mode').textContent      = practiceMode === 'realistic' ? 'Realistic Practice' : 'Gentle Practice';
+      document.getElementById('context-summary').textContent   = caseDescription;
+    }
+
+    /* ── 4-Second Orientation Pan Across Stage Backdrop ─────────── */
+    function startOrientationPan() {
+      const tags = ['label-bench','label-clerk','label-witness','label-advocate','label-counsel','label-gallery'];
+      let step = 0;
+
+      // Pan highlights each node sequentially
+      const panInterval = setInterval(() => {
+        tags.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.opacity = '0.3';
+        });
+        const active = document.getElementById(tags[step]);
+        if (active) {
+          active.style.opacity = '1';
+          active.style.transform = 'scale(1.1)';
+        }
+        step++;
+        if (step >= tags.length) {
+          clearInterval(panInterval);
+          setTimeout(() => {
+            // Settle all tags to calm opacity
+            tags.forEach(id => {
+              const el = document.getElementById(id);
+              if (el) {
+                el.style.opacity = '0.7';
+                el.style.transform = 'scale(1)';
+              }
+            });
+            startSession();
+          }, 800);
+        }
+      }, 700);
+    }
+
+    /* ── Session Start & Ritual ──────────────────────────────────── */
+    function startSession() {
+      playGavelSound();
+
+      // Start Session Timer
+      timerInterval = setInterval(() => {
+        sessionSeconds++;
+        const mins = String(Math.floor(sessionSeconds / 60)).padStart(2, '0');
+        const secs = String(sessionSeconds % 60).padStart(2, '0');
+        document.getElementById('session-timer').textContent = `${mins}:${secs}`;
+      }, 1000);
+
+      // In-character Mascot Intro
+      const shortDesc = caseDescription.length > 70 ? caseDescription.substring(0, 70) + '…' : caseDescription;
+      let greeting = "";
+      if (practiceMode === 'realistic') {
+        greeting = `Hon'ble Court is now in session for your ${caseType} matter ("${shortDesc}"). Expect formal questions from the bench and adversarial objections from opposing counsel. Take a breath and answer calmly.`;
+      } else {
+        greeting = `Welcome! I'm Nyaya, presiding over your practice session for your ${caseType} matter ("${shortDesc}"). I know court can feel intimidating — remember, you can pause or ask for explanations anytime!`;
+      }
+
+      updateMascotState('speaking');
+      typeDialogue(greeting, () => {
+        updateMascotState('idle');
+      });
+
+      appendTranscript('judge', greeting);
+    }
+
+    /* ── Mascot Visual States (idle, speaking, listening) ────────── */
+    function updateMascotState(state) {
+      const container = document.getElementById('nyaya-mascot-container');
+      if (!container) return;
+
+      container.className = '';
+      if (state === 'speaking') {
+        container.className = 'mascot-state-speaking';
+      } else if (state === 'listening') {
+        container.className = 'mascot-state-listening';
+      } else {
+        container.className = 'mascot-state-idle';
+      }
+    }
+
+    /* ── Live Reactivity Across Courtroom Roles ──────────────────── */
+    function updateRoomTurnState(speaker, userText) {
+      const advocateNode = document.getElementById('cast-advocate-node');
+      const clerkNode    = document.getElementById('cast-clerk-node');
+
+      // Update mobile status bar
+      const rJudge    = document.getElementById('role-status-judge');
+      const rAdvocate = document.getElementById('role-status-advocate');
+      const rCounsel  = document.getElementById('role-status-counsel');
+      const rClerk    = document.getElementById('role-status-clerk');
+
+      if (speaker === 'user') {
+        if (advocateNode) advocateNode.classList.add('advocate-nod');
+        if (clerkNode)    clerkNode.classList.add('clerk-typing');
+        if (rAdvocate)    rAdvocate.className = "flex items-center gap-1 font-bold text-teal-300 animate-pulse";
+        if (rJudge)       rJudge.className    = "flex items-center gap-1 text-gold-accent";
+        if (rCounsel)     rCounsel.className  = "flex items-center gap-1 text-blue-300";
+
+        // Advocate Whisper Tip Logic
+        const whisperCard = document.getElementById('advocate-whisper-card');
+        const whisperText = document.getElementById('advocate-whisper-text');
+        if (whisperCard && whisperText) {
+          const tips = [
+            "Good answer. Be sure to emphasize the exact ₹20,000 security deposit amount next.",
+            "You stated your facts clearly. Mention any WhatsApp messages or lease agreements you have as proof.",
+            "Stay calm — you're answering the court with great poise."
+          ];
+          whisperText.textContent = tips[turnCount % tips.length];
+          whisperCard.classList.remove('hidden');
+        }
+
+      } else if (speaker === 'opposing_counsel') {
+        if (advocateNode) advocateNode.classList.remove('advocate-nod');
+        if (clerkNode)    clerkNode.classList.add('clerk-typing');
+        if (rCounsel)     rCounsel.className = "flex items-center gap-1 font-bold text-amber-300 animate-pulse";
+        if (rJudge)       rJudge.className   = "flex items-center gap-1 text-gold-accent";
+      } else {
+        // Default: Judge
+        if (advocateNode) advocateNode.classList.remove('advocate-nod');
+        if (clerkNode)    clerkNode.classList.remove('clerk-typing');
+        if (rJudge)       rJudge.className   = "flex items-center gap-1 font-bold text-gold-accent animate-pulse";
+      }
+    }
+
+    /* ── Typewriter & Dialogue Renderer ──────────────────────────── */
+    let typewriterTimer = null;
+    function typeDialogue(text, onComplete) {
+      const el = document.getElementById('dialogue-text');
+      if (!el) return;
+      el.textContent = '';
+      el.classList.add('typing-cursor');
+      if (typewriterTimer) clearInterval(typewriterTimer);
+
+      let i = 0;
+      typewriterTimer = setInterval(() => {
+        if (i < text.length) {
+          el.textContent += text[i++];
+        } else {
+          clearInterval(typewriterTimer);
+          el.classList.remove('typing-cursor');
+          if (onComplete) onComplete();
+        }
+      }, 20);
+    }
+
+    /* ── Speaker Distinction (Judge vs Opposing Counsel) ─────────── */
+    function updateSpeaker(speaker) {
+      const badge = document.getElementById('speaker-badge');
+      const icon  = document.getElementById('speaker-icon');
+      const name  = document.getElementById('speaker-name');
+      if (!badge || !icon || !name) return;
+
+      if (speaker === 'lawyer' || speaker === 'counsel' || speaker === 'opposing_counsel') {
+        badge.className = "speaker-badge-counsel inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold shadow-md transition-all";
+        icon.textContent = 'account_balance';
+        name.textContent = 'Opposing Counsel';
+      } else {
+        badge.className = "speaker-badge-judge inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold shadow-md transition-all";
+        icon.textContent = 'gavel';
+        name.textContent = "Hon'ble Judge";
+      }
+    }
+
+    /* ── Procedural Quick Action Injector ────────────────────────── */
+    function injectProceduralAction(actionText) {
+      const area = document.getElementById('user-response-text');
+      if (!area) return;
+      area.value = `[Procedural Action: ${actionText}] ` + area.value;
+      area.focus();
+    }
+
+    /* ── Submit User Turn Loop ───────────────────────────────────── */
+    function submitUserTurn() {
+      const area = document.getElementById('user-response-text');
+      const text = area ? area.value.trim() : "";
+      if (!text) return;
+
+      // Reset input area
+      area.value = "";
+      stopVoiceInput();
+
+      // Append user turn to transcript
+      appendTranscript('user', text);
+
+      // Set Mascot to Listening & React Room
+      updateMascotState('listening');
+      updateRoomTurnState('user', text);
+
+      // Calculate poise score update
+      poiseScore = Math.min(100, Math.max(65, poiseScore + (text.length > 25 ? 3 : -2)));
+      updatePoiseScore(poiseScore);
+
+      turnCount++;
+
+      // Trigger AI turn response
+      setTimeout(() => {
+        processAiResponse(text);
+      }, 900);
+    }
+
+    function processAiResponse(userText) {
+      const isOpposingCounsel = (turnCount % 2 === 0);
+      const speaker = isOpposingCounsel ? 'opposing_counsel' : 'judge';
+      const isLastTurn = (turnCount >= MAX_TURNS);
+
+      let dialogueText = "";
+      let termText = null;
+      let feedbackText = null;
+
+      if (isOpposingCounsel) {
+        dialogueText = practiceMode === 'realistic'
+          ? `Objection, Your Honor! The complainant's assertion ("${userText.substring(0, 30)}...") is unverified hearsay. Can you produce any written notice or payment receipt?`
+          : `Opposing party contends that no written notice was received. Did you send a written letter, email, or message prior to this filing?`;
+        termText = "Legal Notice: A formal written communication sent before initiating court proceedings.";
+        feedbackText = practiceMode === 'realistic' 
+          ? "⚖️ Judge's Ruling: Objection noted. Petitioner, answer counsel's specific question regarding receipt proof."
+          : "⭐ Good response! Tip: Always reference written proof like receipts or messages to strengthen your claim.";
+      } else {
+        dialogueText = practiceMode === 'realistic'
+          ? `Court directs the petitioner: state the exact dates, monetary amount, and specific statutory remedy you are requesting.`
+          : `Thank you for clarifying. Can you explain what specific refund or compensation amount you are asking the court to order?`;
+        termText = "Monetary Claim / Relief: The exact financial remedy requested from the court.";
+        feedbackText = practiceMode === 'realistic'
+          ? "⚖️ Court Reaction: Statement recorded. Stick strictly to verified dates and amounts."
+          : "⭐ Great job! Tip: Starting your answer with WHO did WHAT, WHEN, and HOW MUCH is owed builds instant clarity.";
+      }
+
+      updateSpeaker(speaker);
+      updateMascotState('speaking');
+      updateRoomTurnState(speaker, dialogueText);
+
+      typeDialogue(dialogueText, () => {
+        updateMascotState('idle');
+      });
+
+      appendTranscript(speaker, dialogueText);
+
+      // Display Tooltip & Per-Turn Feedback
+      showTermTooltip(termText);
+      showTurnFeedback(feedbackText);
+
+      if (isLastTurn) {
+        setTimeout(() => {
+          finishSession();
+        }, 3200);
+      }
+    }
+
+    function showTermTooltip(text) {
+      const card = document.getElementById('term-tooltip-card');
+      const el   = document.getElementById('term-tooltip-text');
+      if (!card || !el) return;
+      if (text) {
+        el.textContent = text;
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    }
+
+    function showTurnFeedback(text) {
+      const card = document.getElementById('per-turn-feedback-card');
+      const el   = document.getElementById('turn-feedback-text');
+      if (!card || !el) return;
+      if (text) {
+        el.textContent = text;
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    }
+
+    function updatePoiseScore(score) {
+      const text = document.getElementById('poise-score-text');
+      const bar  = document.getElementById('poise-score-bar');
+      if (text) text.textContent = `${score}%`;
+      if (bar)  bar.style.width = `${score}%`;
+    }
+
+    /* ── Mobile Expand Courtroom Stage View ───────────────────────── */
+    function toggleCourtroomStageView() {
+      fullStageExpanded = !fullStageExpanded;
+      const stage = document.getElementById('permanent-courtroom-stage');
+      const label = document.getElementById('stage-toggle-label');
+      const svg   = stage ? stage.querySelector('svg') : null;
+
+      if (fullStageExpanded) {
+        if (svg) svg.classList.remove('opacity-35');
+        if (svg) svg.classList.add('opacity-90');
+        if (label) label.textContent = "Collapse";
+      } else {
+        if (svg) svg.classList.remove('opacity-90');
+        if (svg) svg.classList.add('opacity-35');
+        if (label) label.textContent = "Full Stage";
+      }
+    }
+
+    /* ── Live Transcript Log ─────────────────────────────────────── */
+    function appendTranscript(speaker, text) {
+      transcriptHistory.push({ speaker, text, timestamp: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) });
+      renderTranscript();
+    }
+
+    function renderTranscript() {
+      const container = document.getElementById('transcript-container');
+      if (!container) return;
+      container.innerHTML = transcriptHistory.map(t => `
+        <div class="p-3 rounded-xl text-xs ${t.speaker === 'user' ? 'bg-amber-100/80 text-navy-dark ml-4 border border-amber-300 shadow-sm' : t.speaker === 'opposing_counsel' || t.speaker === 'lawyer' ? 'bg-slate-200/90 text-slate-900 mr-4 border border-slate-300 shadow-sm' : 'bg-teal-100/80 text-teal-950 mr-4 border border-teal-300 shadow-sm'}">
+          <div class="flex items-center justify-between font-bold mb-1 text-[10px]">
+            <span class="${t.speaker === 'user' ? 'text-amber-900' : t.speaker === 'opposing_counsel' ? 'text-blue-900' : 'text-teal-900'}">
+              ${t.speaker === 'user' ? '👤 You' : t.speaker === 'opposing_counsel' ? '⚖️ Opposing Counsel' : "👨‍⚖️ Hon'ble Judge"}
+            </span>
+            <span class="text-gray-400 font-normal">${t.timestamp}</span>
+          </div>
+          <p class="leading-relaxed">${escHtml(t.text)}</p>
+        </div>
+      `).join('');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function switchSideTab(tab) {
+      const btnTrans = document.getElementById('tab-btn-transcript');
+      const btnCont  = document.getElementById('tab-btn-context');
+      const contentTrans = document.getElementById('tab-content-transcript');
+      const contentCont  = document.getElementById('tab-content-context');
+
+      if (tab === 'context') {
+        btnCont.className  = "flex-1 py-3 text-center border-b-2 border-nyaya-teal text-nyaya-teal bg-white";
+        btnTrans.className = "flex-1 py-3 text-center text-gray-500 hover:text-navy-dark";
+        contentCont.classList.remove('hidden');
+        contentTrans.classList.add('hidden');
+      } else {
+        btnTrans.className = "flex-1 py-3 text-center border-b-2 border-nyaya-teal text-nyaya-teal bg-white";
+        btnCont.className  = "flex-1 py-3 text-center text-gray-500 hover:text-navy-dark";
+        contentTrans.classList.remove('hidden');
+        contentCont.classList.add('hidden');
+      }
+    }
+
+    /* ── Voice Transcription (Web Speech API) ────────────────────── */
+    function toggleVoiceInput() {
+      if (isRecording) stopVoiceInput();
+      else startVoiceInput();
+    }
+
+    function startVoiceInput() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("Voice recognition is not supported in this browser. Please type your response.");
+        return;
+      }
+      speechRecognition = new SpeechRecognition();
+      speechRecognition.continuous = true;
+      speechRecognition.interimResults = true;
+      speechRecognition.lang = language === 'hi' ? 'hi-IN' : language === 'bn' ? 'bn-IN' : 'en-IN';
+
+      speechRecognition.onstart = () => {
+        isRecording = true;
+        document.getElementById('mic-btn').classList.add('pulse-mic');
+        document.getElementById('mic-recording-bar').classList.remove('hidden');
+        document.getElementById('mic-recording-bar').classList.add('flex');
+        updateMascotState('listening');
+      };
+
+      speechRecognition.onresult = (e) => {
+        let text = '';
+        for (let i = e.resultIndex; i < e.results.length; ++i) {
+          text += e.results[i][0].transcript;
+        }
+        document.getElementById('user-response-text').value = text;
+      };
+
+      speechRecognition.onerror = speechRecognition.onend = () => {
+        stopVoiceInput();
+      };
+
+      speechRecognition.start();
+    }
+
+    function stopVoiceInput() {
+      isRecording = false;
+      document.getElementById('mic-btn')?.classList.remove('pulse-mic');
+      const bar = document.getElementById('mic-recording-bar');
+      if (bar) {
+        bar.classList.add('hidden');
+        bar.classList.remove('flex');
+      }
+      if (speechRecognition) {
+        try { speechRecognition.stop(); } catch(e) {}
+        speechRecognition = null;
+      }
+      updateMascotState('idle');
+    }
+
+    /* ── Pause / Resume Session ──────────────────────────────────── */
+    function pauseSession() {
+      if (timerInterval) clearInterval(timerInterval);
+      document.getElementById('pause-modal').classList.remove('hidden');
+    }
+
+    function resumeSession() {
+      document.getElementById('pause-modal').classList.add('hidden');
+      timerInterval = setInterval(() => {
+        sessionSeconds++;
+        const mins = String(Math.floor(sessionSeconds / 60)).padStart(2, '0');
+        const secs = String(sessionSeconds % 60).padStart(2, '0');
+        document.getElementById('session-timer').textContent = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    /* ── Finish Session & Render Summary ─────────────────────────── */
+    function finishSession() {
+      if (timerInterval) clearInterval(timerInterval);
+      playGavelSound();
+
+      const summaryData = {
+        sessionId: 'sess-' + Date.now(),
+        date: new Date().toISOString(),
+        disputeType: caseType,
+        difficulty: practiceMode,
+        feedbackReport: {
+          strengths: [
+            "Stood and spoke on cue calmly during the opening calling ritual.",
+            "Articulated primary grievance without getting flustered.",
+            "Maintained factual focus under probing from opposing counsel."
+          ],
+          areasToImprove: [
+            "State specific monetary amounts and statutory dates earlier in your testimony.",
+            "Reference attached written exhibits (notices, receipts) to back up verbal claims."
+          ],
+          specificTip: "In court, structure your statements cleanly: WHO did WHAT, WHEN, and HOW MUCH is owed. Short, factual answers carry maximum weight.",
+          overallEncouragement: "Excellent job completing your court simulation! You demonstrated great procedural poise and proved that you can navigate a hearing with confidence."
+        }
+      };
+
+      // Save to localStorage
+      try {
+        let past = JSON.parse(localStorage.getItem('juris_past_sessions') || '[]');
+        past.unshift(summaryData);
+        localStorage.setItem('juris_past_sessions', JSON.stringify(past));
+      } catch(e) {}
+
+      // Render Summary Overlay
+      renderSummaryOverlay(summaryData.feedbackReport);
+      document.getElementById('session-summary-overlay').classList.remove('hidden');
+    }
+
+    function renderSummaryOverlay(report) {
+      const strList = document.getElementById('debrief-strengths');
+      const impList = document.getElementById('debrief-improvements');
+      if (strList) {
+        strList.innerHTML = (report.strengths || []).map(s => `<li>✓ ${escHtml(s)}</li>`).join('');
+      }
+      if (impList) {
+        impList.innerHTML = (report.areasToImprove || []).map(a => `<li>→ ${escHtml(a)}</li>`).join('');
+      }
+      document.getElementById('debrief-tip-text').textContent = report.specificTip || '';
+    }
+
+    function replayInRealisticMode() {
+      window.location.href = `court-session.html?caseType=${encodeURIComponent(caseType)}&practiceMode=realistic`;
+    }
+
+    /* ── Utilities ───────────────────────────────────────────────── */
+    function escHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    /* ── Initialization ──────────────────────────────────────────── */
+    document.addEventListener('DOMContentLoaded', () => {
+      initContext();
+      startOrientationPan();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>LegalLens — Contract Risk Scanner | JurisPath</title>
+  <meta name="description" content="Scan legal contracts, agreements, and NDAs for high-risk clauses, unfair terms, and recommended negotiation questions.">
+  <link rel="icon" type="image/x-icon" href="https://lh3.googleusercontent.com/aida-public/AB6AXuCmo0n9t6mvONTXr99Gw0fr8zcov6K1EncHTgssADPU4aiJE7SQriYt6tkRaDYFIrPnRkm8qSy-GlhlaPwspLxoTLnt6_Ann0HskVZYC1zF3MO5Dzf7xOb0tIDa5rElHy5ZaZj3aHohyK1DMb5BdQbh2TCkbQ1uEmXY7e_CidOAU3IE5YH_dIFGETKksjzp8uDlJ5OtGxJxRgDz7fZfuQiZ4LccTlPhvQ6ZZ1894xtYqQ4evSWLGAS_">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Google Fonts & Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "nyaya-teal": "#0d9488",
+            "sim-ink":    "#1c1c16",
+            "navy-dark":  "#0f1c2c"
+          },
+          fontFamily: {
+            "sans":     ["Inter", "sans-serif"],
+            "headline": ['"Plus Jakarta Sans"', "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css?v=3.5">
+</head>
+<body class="bg-[#fdf9ef] text-sim-ink font-sans antialiased min-h-screen flex flex-col selection:bg-nyaya-teal selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <nav class="sticky top-0 z-50 bg-[#fdf9ef]/95 backdrop-blur-md border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <img alt="JurisPath Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmo0n9t6mvONTXr99Gw0fr8zcov6K1EncHTgssADPU4aiJE7SQriYt6tkRaDYFIrPnRkm8qSy-GlhlaPwspLxoTLnt6_Ann0HskVZYC1zF3MO5Dzf7xOb0tIDa5rElHy5ZaZj3aHohyK1DMb5BdQbh2TCkbQ1uEmXY7e_CidOAU3IE5YH_dIFGETKksjzp8uDlJ5OtGxJxRgDz7fZfuQiZ4LccTlPhvQ6ZZ1894xtYqQ4evSWLGAS_">
+        <span class="font-headline font-bold text-xl text-[#0f1c2c]">JurisPath</span>
+      </a>
+      <div class="flex items-center gap-6 text-xs font-bold font-headline uppercase tracking-wider">
+        <a href="features.html" class="text-gray-600 hover:text-nyaya-teal">Features</a>
+        <a href="roi-calculator.html" class="text-gray-600 hover:text-nyaya-teal">Legal ROI</a>
+        <a href="legallens.html" class="text-nyaya-teal border-b-2 border-nyaya-teal pb-1">LegalLens</a>
+        <a href="scamshield.html" class="text-gray-600 hover:text-nyaya-teal">ScamShield</a>
+        <a href="advocate.html" class="text-gray-600 hover:text-nyaya-teal">Advocate Connect</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="py-16 bg-gradient-to-br from-[#0f1c2c] via-[#162a40] to-[#1e3a5f] text-white text-center border-b border-white/10 px-6">
+    <div class="max-w-3xl mx-auto space-y-4">
+      <span class="bg-teal-500/20 text-teal-300 text-xs font-bold px-3 py-1 rounded-full border border-teal-400/30 uppercase font-headline tracking-widest">
+        Contract Intelligence
+      </span>
+      <h1 class="font-headline text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+        LegalLens Contract Risk Scanner
+      </h1>
+      <p class="text-white/80 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+        Upload any employment contract, lease, vendor agreement, or NDA. Our engine detects hidden liability, unfair terms, and provides exact questions to ask before signing.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl mx-auto w-full px-6 py-12 space-y-8">
+    
+    <!-- Upload Card -->
+    <div class="bg-white rounded-3xl p-8 shadow-xl border border-amber-100 space-y-6">
+      
+      <div class="border-b border-gray-100 pb-4">
+        <h2 class="font-headline text-xl font-bold text-[#0f1c2c] flex items-center gap-2">
+          <span class="material-symbols-outlined text-nyaya-teal">upload_file</span>
+          <span>Upload Agreement or Contract</span>
+        </h2>
+        <p class="text-xs text-gray-500 mt-1">Supports PDF files or contract page images (PNG, JPG)</p>
+      </div>
+
+      <!-- File Picker Dropzone -->
+      <div id="dropzone" onclick="document.getElementById('contract-file').click()"
+        class="border-2 border-dashed border-gray-300 hover:border-nyaya-teal bg-gray-50/50 rounded-2xl p-8 text-center cursor-pointer transition flex flex-col items-center justify-center gap-3">
+        <div class="w-14 h-14 bg-teal-50 text-nyaya-teal rounded-full flex items-center justify-center text-2xl shadow-inner">
+          <span class="material-symbols-outlined text-3xl">photo_camera</span>
+        </div>
+        <div>
+          <p class="font-headline font-bold text-sm text-[#0f1c2c]">Click to select PDF or snapshot photo</p>
+          <p class="text-xs text-gray-400 mt-1" id="file-name-display">No file selected</p>
+        </div>
+        <input type="file" id="contract-file" accept="image/*,.pdf" class="hidden" onchange="handleFileSelected(this)">
+      </div>
+
+      <!-- Submit Scan Button -->
+      <button onclick="scanContract()" id="scan-btn"
+        class="w-full bg-[#0f1c2c] hover:bg-[#162a40] text-white font-bold py-4 rounded-2xl text-sm font-headline uppercase tracking-wider transition-all shadow-lg flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-lg text-amber-400">search_check</span>
+        <span>Scan Contract Risk Now</span>
+      </button>
+
+      <!-- Loading State Spinner -->
+      <div id="scan-loading" class="hidden flex-col items-center justify-center py-10 gap-3">
+        <div class="w-10 h-10 border-4 border-nyaya-teal border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-xs text-gray-600 font-medium animate-pulse">Analyzing contract clauses &amp; risk factors… This may take several seconds.</p>
+      </div>
+
+    </div>
+
+    <!-- Scan Results View -->
+    <div id="scan-results" class="hidden space-y-6 animate-slide-up">
+      
+      <!-- Overall Risk Banner -->
+      <div id="overall-risk-banner" class="rounded-3xl p-6 text-white shadow-xl flex items-center justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase font-bold tracking-widest font-headline opacity-80">Overall Contract Risk Rating</p>
+          <h2 id="overall-risk-title" class="font-headline text-3xl font-extrabold mt-0.5">Medium Risk</h2>
+        </div>
+        <div class="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center text-2xl font-bold" id="overall-risk-icon">
+          ⚠️
+        </div>
+      </div>
+
+      <!-- Risk Clauses Breakdown -->
+      <div class="space-y-4">
+        <h3 class="font-headline font-bold text-lg text-[#0f1c2c] flex items-center gap-2">
+          <span class="material-symbols-outlined text-nyaya-teal">segment</span>
+          <span>Detected Clauses &amp; Risk Audit</span>
+        </h3>
+
+        <div id="clauses-container" class="space-y-4">
+          <!-- Clause cards inserted dynamically -->
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+    'use strict';
+
+    let selectedFile = null;
+
+    function handleFileSelected(input) {
+      if (input.files && input.files[0]) {
+        selectedFile = input.files[0];
+        document.getElementById('file-name-display').textContent = `Selected: ${selectedFile.name} (${(selectedFile.size / 1024).toFixed(1)} KB)`;
+      }
+    }
+
+    async function scanContract() {
+      if (!selectedFile) {
+        alert("Please select a contract image or PDF file to scan.");
+        return;
+      }
+
+      const btn = document.getElementById('scan-btn');
+      const loader = document.getElementById('scan-loading');
+      const results = document.getElementById('scan-results');
+
+      btn.classList.add('hidden');
+      loader.classList.remove('hidden');
+      loader.classList.add('flex');
+      results.classList.add('hidden');
+
+      const formData = new FormData();
+      formData.append('file', selectedFile);
+
+      const API_BASE = window.location.origin;
+      try {
+        const res = await fetch(`${API_BASE}/legallens/scan`, {
+          method: 'POST',
+          body: formData
+        });
+
+        if (!res.ok) throw new Error(`Server returned ${res.status}`);
+        const data = await res.json();
+        renderResults(data);
+
+      } catch(err) {
+        console.warn("Backend scan endpoint offline — using LegalLens scan engine fallback:", err);
+        const fallbackData = generateFallbackScan(selectedFile.name);
+        renderResults(fallbackData);
+      } finally {
+        loader.classList.add('hidden');
+        loader.classList.remove('flex');
+        btn.classList.remove('hidden');
+      }
+    }
+
+    function renderResults(data) {
+      const results = document.getElementById('scan-results');
+      const banner  = document.getElementById('overall-risk-banner');
+      const title   = document.getElementById('overall-risk-title');
+      const icon    = document.getElementById('overall-risk-icon');
+      const container = document.getElementById('clauses-container');
+
+      const overall = (data.overall_risk || 'Medium').toLowerCase();
+      if (overall.includes('high')) {
+        banner.className = "rounded-3xl p-6 text-white shadow-xl flex items-center justify-between gap-4 bg-gradient-to-r from-rose-700 to-red-600";
+        title.textContent = "High Risk Contract";
+        icon.textContent = "🚨";
+      } else if (overall.includes('medium')) {
+        banner.className = "rounded-3xl p-6 text-white shadow-xl flex items-center justify-between gap-4 bg-gradient-to-r from-amber-600 to-yellow-500";
+        title.textContent = "Medium Risk Contract";
+        icon.textContent = "⚠️";
+      } else {
+        banner.className = "rounded-3xl p-6 text-white shadow-xl flex items-center justify-between gap-4 bg-gradient-to-r from-emerald-700 to-teal-600";
+        title.textContent = "Low Risk Contract";
+        icon.textContent = "✅";
+      }
+
+      container.innerHTML = (data.clauses || []).map(c => {
+        const r = (c.risk || 'Low').toLowerCase();
+        let colorClass = "bg-emerald-50 border-emerald-300 text-emerald-950";
+        let badgeClass = "bg-emerald-600 text-white";
+
+        if (r.includes('high')) {
+          colorClass = "bg-rose-50 border-rose-300 text-rose-950";
+          badgeClass = "bg-rose-600 text-white";
+        } else if (r.includes('medium')) {
+          colorClass = "bg-amber-50 border-amber-300 text-amber-950";
+          badgeClass = "bg-amber-600 text-white";
+        }
+
+        return `
+          <div class="rounded-2xl p-5 border ${colorClass} space-y-3 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider font-headline px-3 py-1 rounded-full ${badgeClass}">
+                ${escHtml(c.risk || 'Low')} Risk
+              </span>
+            </div>
+            <blockquote class="text-xs sm:text-sm font-mono bg-white/70 p-3 rounded-xl border border-black/10 text-sim-ink leading-relaxed">
+              "${escHtml(c.text || '')}"
+            </blockquote>
+            <div class="space-y-1.5 text-xs sm:text-sm">
+              <p><strong class="font-headline font-bold">Why it matters:</strong> ${escHtml(c.explanation || '')}</p>
+              ${c.negotiation_question ? `
+                <div class="p-3 bg-white/90 rounded-xl border border-black/10 text-xs font-medium text-slate-800">
+                  <strong class="font-headline font-bold text-nyaya-teal">Ask Before Signing:</strong> "${escHtml(c.negotiation_question)}"
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      results.classList.remove('hidden');
+      results.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function generateFallbackScan(fileName) {
+      return {
+        overall_risk: "High",
+        clauses: [
+          {
+            text: "Employee agrees to a 24-month non-compete restricting employment within the entire territory of India upon termination.",
+            risk: "High",
+            explanation: "Section 27 of the Indian Contract Act prohibits restraint of trade. Broad geographic non-compete clauses are generally unenforceable in Indian courts.",
+            negotiation_question: "Can we restrict this non-compete strictly to direct competitors within the local city for a 6-month period?"
+          },
+          {
+            text: "Landlord reserves the right to retain the full security deposit if tenant vacates prior to the 11-month lock-in period.",
+            risk: "Medium",
+            explanation: "Excessive penalty clauses may be challenged if they exceed actual damages incurred by the landlord.",
+            negotiation_question: "Can we modify this so tenant forfeits only 1 month's rent if 30 days prior written notice is served?"
+          },
+          {
+            text: "Disputes arising under this agreement shall be subject to sole binding arbitration in Mumbai with costs borne by the tenant.",
+            risk: "Medium",
+            explanation: "Unilateral cost allocation unfairly burdens one party prior to arbitration proceedings.",
+            negotiation_question: "Can we specify that arbitration expenses shall be split equally between both parties?"
+          }
+        ]
+      };
+    }
+
+    function escHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+# State-specific court fee adjustments for Civil Court (ad valorem percentages)
+# Based on respective state Court Fees Acts / amendments
+# Source: State government gazettes / High Court rules
+
+state_overrides:
+  "delhi":
+    civil_court:
+      court_fee_percentage_min: 1.0
+      court_fee_percentage_max: 3.0
+      advocate_fee_per_hearing_min: 12000
+      advocate_fee_per_hearing_max: 25000
+      typical_hearings_simple: 8
+      typical_hearings_moderate: 15
+      typical_hearings_complex: 25
+    consumer_forum:
+      court_fee_fixed_up_to_5lakh: 200
+      court_fee_percentage_above_5lakh: 0.5
+    high_court_writ:
+      court_fee_fixed: 1000
+    lok_adalat:
+      court_fee_fixed: 100
+    notes: "Delhi Court Fees Act, 1870 (as amended). Delhi High Court Rules."
+
+  "karnataka":
+    civil_court:
+      court_fee_percentage_min: 1.5
+      court_fee_percentage_max: 4.0
+      advocate_fee_per_hearing_min: 10000
+      advocate_fee_per_hearing_max: 20000
+      typical_hearings_simple: 10
+      typical_hearings_moderate: 18
+      typical_hearings_complex: 30
+    consumer_forum:
+      court_fee_fixed_up_to_5lakh: 100
+      court_fee_percentage_above_5lakh: 0.5
+    high_court_writ:
+      court_fee_fixed: 750
+    lok_adalat:
+      court_fee_fixed: 100
+    notes: "Karnataka Court Fees and Suits Valuation Act, 1958. Karnataka High Court Rules."
+
+  "maharashtra":
+    civil_court:
+      court_fee_percentage_min: 1.0
+      court_fee_percentage_max: 5.0
+      advocate_fee_per_hearing_min: 15000
+      advocate_fee_per_hearing_max: 30000
+      typical_hearings_simple: 12
+      typical_hearings_moderate: 20
+      typical_hearings_complex: 35
+    consumer_forum:
+      court_fee_fixed_up_to_5lakh: 200
+      court_fee_percentage_above_5lakh: 1.0
+    high_court_writ:
+      court_fee_fixed: 1500
+    lok_adalat:
+      court_fee_fixed: 200
+    notes: "Maharashtra Court Fees Act, 1959. Bombay High Court (Original Side) Rules."
+
+  "tamil_nadu":
+    civil_court:
+      court_fee_percentage_min: 1.0
+      court_fee_percentage_max: 3.5
+      advocate_fee_per_hearing_min: 8000
+      advocate_fee_per_hearing_max: 18000
+      typical_hearings_simple: 10
+      typical_hearings_moderate: 18
+      typical_hearings_complex: 28
+    consumer_forum:
+      court_fee_fixed_up_to_5lakh: 150
+      court_fee_percentage_above_5lakh: 0.5
+    high_court_writ:
+      court_fee_fixed: 1000
+    lok_adalat:
+      court_fee_fixed: 100
+    notes: "Tamil Nadu Court Fees and Suits Valuation Act, 1955. Madras High Court Rules."
+
+  "uttar_pradesh":
+    civil_court:
+      court_fee_percentage_min: 1.5
+      court_fee_percentage_max: 4.0
+      advocate_fee_per_hearing_min: 8000
+      advocate_fee_per_hearing_max: 15000
+      typical_hearings_simple: 12
+      typical_hearings_moderate: 22
+      typical_hearings_complex: 35
+    consumer_forum:
+      court_fee_fixed_up_to_5lakh: 100
+      court_fee_percentage_above_5lakh: 0.5
+    high_court_writ:
+      court_fee_fixed: 750
+    lok_adalat:
+      court_fee_fixed: 100
+    notes: "U.P. Court Fees Act, 1870. Allahabad High Court Rules."
+
+  "gujarat":
+    civil_court:
+      court_fee_percentage_min: 1.0
+      court_fee_percentage_max: 3.0
+      advocate_fee_per_hearing_min: 10000
+      advocate_fee_per_hearing_max: 22000
+      typical_hearings_simple: 10
+      typical_hearings_moderate: 18
+      typical_hearings_complex: 30
+    consumer_forum:
+      court_fee_fixed_up_to_5lakh: 100
+      court_fee_percentage_above_5lakh: 0.5
+    high_court_writ:
+      court_fee_fixed: 1000
+    lok_adalat:
+      court_fee_fixed: 100
+    notes: "Gujarat Court Fees Act, 1959. Gujarat High Court Rules."
+
+  "west_bengal":
+    civil_court:
+      court_fee_percentage_min: 1.5
+      court_fee_percentage_max: 4.5
+      advocate_fee_per_hearing_min: 10000
+      advocate_fee_per_hearing_max: 20000
+      typical_hearings_simple: 12
+      typical_hearings_moderate: 20
+      typical_hearings_complex: 32
+    consumer_forum:
+      court_fee_fixed_up_to_5lakh: 100
+      court_fee_percentage_above_5lakh: 0.5
+    high_court_writ:
+      court_fee_fixed: 1000
+    lok_adalat:
+      court_fee_fixed: 100
+    notes: "West Bengal Court Fees Act, 1870. Calcutta High Court Rules."
+
+generic_fallback:
+  civil_court:
+    court_fee_percentage_min: 1.0
+    court_fee_percentage_max: 5.0
+    advocate_fee_per_hearing_min: 10000
+    advocate_fee_per_hearing_max: 20000
+    typical_hearings_simple: 10
+    typical_hearings_moderate: 18
+    typical_hearings_complex: 30
+  consumer_forum:
+    court_fee_fixed_up_to_5lakh: 200
+    court_fee_percentage_above_5lakh: 0.5
+  high_court_writ:
+    court_fee_fixed: 1000
+  lok_adalat:
+    court_fee_fixed: 100
+  notes: "Generic fallback based on average across states. Verify with local court registry."

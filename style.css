@@ -1,0 +1,354 @@
+/* ===================================================================
+   JURIS PATH — LUXURY WARM GOLD & SAPPHIRE DESIGN SYSTEM
+   =================================================================== */
+
+:root {
+  --bg-alabaster: #fdf9ef;
+  --bg-alabaster-subtle: #f8f4ea;
+  --bg-alabaster-card: #ffffff;
+  --bg-alabaster-dim: #ede8dc;
+  --bg-surface-variant: #e6e0d2;
+
+  --color-primary: #0f1c2c;
+  --color-primary-dark: #070c18;
+  --color-secondary: #47607e;
+  --color-tertiary: #735c00;
+  --color-tertiary-brass: #cca730;
+  --color-tertiary-gold: #ffd700;
+  --color-tertiary-light: #ffe088;
+  --color-tertiary-warm: #d4af37;
+
+  --gold-glow: rgba(204, 167, 48, 0.25);
+  --gold-glow-subtle: rgba(212, 175, 55, 0.12);
+  --border-gold-subtle: rgba(204, 167, 48, 0.25);
+  --border-gold-strong: rgba(204, 167, 48, 0.6);
+
+  --shadow-warm-card: 0 10px 30px rgba(15, 28, 44, 0.06), 0 0 15px rgba(204, 167, 48, 0.08);
+  --shadow-warm-hover: 0 16px 36px rgba(15, 28, 44, 0.1), 0 0 24px rgba(204, 167, 48, 0.2);
+}
+
+/* ===================================================================
+   HERO GRADIENTS & HEADINGS
+   =================================================================== */
+.hero-banner {
+  background-color: #0f1c2c;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBbkA8Ltp5C2SApWsqyA4AmoxcxUXzppfO4J4hyWHmJRe4RDUb3wDvz623itwGeVhXyyzc-GNIIkBzNomV8wW0-enO9bjvywxjrCcAa1SWQ9b0RjGpS23bAtuU-dE8AXce5EJFr_66d_BxHF5Yg-o3_Z0_Z_iqsUp9nJSNZtztGIuoKi8pmNSLjkfSBbzgn3XCpSJIayVUDXJQ1-OiL4LxPkJ8XVI1LJTifW_KSuE1Sr2PiNatCIXXC);
+  background-size: cover;
+  background-position: center;
+}
+
+.custom-gradient-overlay {
+  background: radial-gradient(circle at 20% 50%, rgba(204, 167, 48, 0.2) 0%, transparent 60%),
+              linear-gradient(to top, rgba(15, 28, 44, 0.96) 0%, rgba(15, 28, 44, 0.55) 50%, rgba(15, 28, 44, 0.25) 100%);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #ffe088 0%, #ffd700 45%, #cca730 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+}
+
+/* ===================================================================
+   INTERACTIVE RESOLUTION ENGINE & GLASS CARDS
+   =================================================================== */
+.interactive-resolution-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(253, 249, 239, 0.9) 100%);
+  border: 1px solid rgba(204, 167, 48, 0.3);
+  box-shadow: 0 20px 50px rgba(15, 28, 44, 0.08), 0 0 25px rgba(204, 167, 48, 0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.interactive-resolution-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(204, 167, 48, 0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.radial-progress-svg {
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.radial-progress-meter {
+  stroke: rgba(204, 167, 48, 0.15);
+}
+
+.radial-progress-value {
+  stroke: url(#goldGradientStroke);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease-in-out;
+}
+
+.path-step-pill {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.path-step-pill.active {
+  background: linear-gradient(135deg, #0f1c2c 0%, #1c2e44 100%);
+  color: #ffffff;
+  border-color: #cca730;
+  box-shadow: 0 4px 16px rgba(15, 28, 44, 0.18), 0 0 10px rgba(204, 167, 48, 0.3);
+}
+
+.path-step-pill:not(.active):hover {
+  background-color: #f1eee4;
+  border-color: #cca730;
+  transform: translateY(-2px);
+}
+
+.versus-column {
+  transition: all 0.3s ease;
+}
+
+.versus-column:hover {
+  transform: translateY(-4px);
+}
+
+/* ===================================================================
+   WARM PROCESS CARDS & ACCENTS
+   =================================================================== */
+.process-card-styled {
+  background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+  border: 1px solid rgba(204, 167, 48, 0.25);
+  box-shadow: var(--shadow-warm-card);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.process-card-styled::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #cca730, transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.process-card-styled:hover {
+  transform: translateY(-6px);
+  border-color: #cca730;
+  box-shadow: var(--shadow-warm-hover);
+}
+
+.process-card-styled:hover::before {
+  opacity: 1;
+}
+
+.gold-icon-container {
+  width: 52px;
+  height: 52px;
+  background: radial-gradient(circle, rgba(204, 167, 48, 0.2) 0%, rgba(204, 167, 48, 0.05) 70%);
+  border: 1px solid rgba(204, 167, 48, 0.35);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #735c00;
+  transition: all 0.3s ease;
+}
+
+.process-card-styled:hover .gold-icon-container {
+  background: linear-gradient(135deg, #cca730 0%, #735c00 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(204, 167, 48, 0.4);
+  transform: scale(1.05);
+}
+
+.section-gold-ambient {
+  background: radial-gradient(circle at 85% 15%, rgba(204, 167, 48, 0.08) 0%, transparent 60%),
+              radial-gradient(circle at 10% 85%, rgba(204, 167, 48, 0.06) 0%, transparent 50%),
+              #f8f4ea;
+}
+
+/* ===================================================================
+   PRELOADER
+   =================================================================== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #0f1c2c 0%, #070c18 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s;
+}
+
+body:not(.loading-state) .preloader {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-content {
+  text-align: center;
+  max-width: 420px;
+  width: 85%;
+  padding: 28px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 4px;
+  font-weight: 700;
+  color: #ffe088;
+  font-size: 1.1rem;
+}
+
+.gold-sparkle {
+  color: #cca730;
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+.preloader-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #ffffff;
+  margin-bottom: 22px;
+}
+
+.loader-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.loader-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #735c00, #ffd700);
+  box-shadow: 0 0 14px rgba(204, 167, 48, 0.6);
+  transition: width 0.15s ease-out;
+}
+
+.loader-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.load-percent {
+  font-weight: 700;
+  color: #ffe088;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===================================================================
+   SCROLL ANIMATION TRACK & VIEWPORT
+   =================================================================== */
+.scroll-animation-track {
+  position: relative;
+  width: 100%;
+  height: 300vh;
+  background-color: #070c18;
+  z-index: 20;
+}
+
+.sticky-video-viewport {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #070c18;
+}
+
+.animation-canvas {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #cca730;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 10;
+  animation: bounce-slow 2s infinite ease-in-out;
+}
+
+.mouse-icon {
+  width: 20px;
+  height: 32px;
+  border: 2px solid #cca730;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.mouse-icon .wheel {
+  width: 3px;
+  height: 6px;
+  background: #ffe088;
+  border-radius: 2px;
+  animation: mouse-scroll 1.6s infinite ease-in-out;
+}
+
+@keyframes mouse-scroll {
+  0% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(8px); opacity: 0.2; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes bounce-slow {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.site-content-wrapper {
+  position: relative;
+  width: 100%;
+  background-color: #fdf9ef;
+  z-index: 30;
+}

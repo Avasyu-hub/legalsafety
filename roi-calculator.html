@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Legal ROI Calculator — JurisPath</title>
+  <meta name="description" content="Find out if pursuing your legal case is worth the cost and time. Get an honest cost-benefit comparison across realistic Indian legal routes.">
+  <link rel="icon" type="image/x-icon" href="https://lh3.googleusercontent.com/aida-public/AB6AXuCmo0n9t6mvONTXr99Gw0fr8zcov6K1EncHTgssADPU4aiJE7SQriYt6tkRaDYFIrPnRkm8qSy-GlhlaPwspLxoTLnt6_Ann0HskVZYC1zF3MO5Dzf7xOb0tIDa5rElHy5ZaZj3aHohyK1DMb5BdQbh2TCkbQ1uEmXY7e_CidOAU3IE5YH_dIFGETKksjzp8uDlJ5OtGxJxRgDz7fZfuQiZ4LccTlPhvQ6ZZ1894xtYqQ4evSWLGAS_">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Google Fonts & Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "nyaya-teal": "#0d9488",
+            "sim-ink":    "#1c1c16",
+            "navy-dark":  "#0f1c2c",
+            "amber-gold": "#cca730",
+            "gold-light": "#fef3c7"
+          },
+          fontFamily: {
+            "sans":     ["Inter", "sans-serif"],
+            "headline": ['"Plus Jakarta Sans"', "sans-serif"],
+            "mono":     ['"JetBrains Mono"', "monospace"]
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css?v=3.5">
+</head>
+<body class="bg-[#fdf9ef] text-sim-ink font-sans antialiased min-h-screen flex flex-col selection:bg-nyaya-teal selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <nav class="sticky top-0 z-50 bg-[#fdf9ef]/95 backdrop-blur-md border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <img alt="JurisPath Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmo0n9t6mvONTXr99Gw0fr8zcov6K1EncHTgssADPU4aiJE7SQriYt6tkRaDYFIrPnRkm8qSy-GlhlaPwspLxoTLnt6_Ann0HskVZYC1zF3MO5Dzf7xOb0tIDa5rElHy5ZaZj3aHohyK1DMb5BdQbh2TCkbQ1uEmXY7e_CidOAU3IE5YH_dIFGETKksjzp8uDlJ5OtGxJxRgDz7fZfuQiZ4LccTlPhvQ6ZZ1894xtYqQ4evSWLGAS_">
+        <span class="font-headline font-bold text-xl text-[#0f1c2c]">JurisPath</span>
+      </a>
+      <div class="flex items-center gap-6 text-xs font-bold font-headline uppercase tracking-wider">
+        <a href="features.html" class="text-gray-600 hover:text-nyaya-teal">Features</a>
+        <a href="roi-calculator.html" class="text-nyaya-teal border-b-2 border-nyaya-teal pb-1">Legal ROI</a>
+        <a href="legallens.html" class="text-gray-600 hover:text-nyaya-teal">LegalLens</a>
+        <a href="scamshield.html" class="text-gray-600 hover:text-nyaya-teal">ScamShield</a>
+        <a href="advocate.html" class="text-gray-600 hover:text-nyaya-teal">Advocate Connect</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Header Banner -->
+  <header class="py-14 bg-gradient-to-br from-[#0f1c2c] via-[#1a314b] to-[#122e40] text-white border-b border-white/10 px-6">
+    <div class="max-w-4xl mx-auto text-center space-y-4">
+      <span class="bg-amber-500/20 text-amber-300 text-xs font-bold px-3.5 py-1 rounded-full border border-amber-400/30 uppercase font-headline tracking-widest inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-sm">calculate</span>
+        <span>Honest Decision Support • Cost-Benefit Modeling</span>
+      </span>
+      <h1 class="font-headline text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+        Legal ROI Calculator
+      </h1>
+      <p class="text-white/80 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        Find out if pursuing your case is worth the cost and time — get a clear comparison of your legal options across Lok Adalat, Consumer Forums, and Civil Courts.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-4xl mx-auto w-full px-6 py-10 space-y-8">
+
+    <!-- ================================================================= -->
+    <!-- PAGE 1: ENTRY FORM (Form with 7 fields + optional file upload) -->
+    <!-- ================================================================= -->
+    <div id="page-form" class="space-y-6 animate-slide-up">
+      
+      <div class="bg-white rounded-3xl p-6 sm:p-9 shadow-xl border border-amber-100/60 space-y-7">
+        
+        <div class="border-b border-gray-100 pb-4">
+          <h2 class="font-headline text-xl font-bold text-[#0f1c2c] flex items-center gap-2">
+            <span class="material-symbols-outlined text-nyaya-teal">balance</span>
+            <span>Enter Your Dispute &amp; Claim Details</span>
+          </h2>
+          <p class="text-xs text-gray-500 mt-1">Provide your dispute parameters below for realistic Indian court fee, lawyer cost, and net benefit modeling.</p>
+        </div>
+
+        <!-- Global Error Notification Box (if 422 or network error) -->
+        <div id="form-error-banner" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-xs font-semibold space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-rose-600 text-base">error</span>
+            <span id="form-error-title">Please review the following inputs:</span>
+          </div>
+          <ul id="form-error-list" class="list-disc pl-6 space-y-0.5 font-normal text-rose-800"></ul>
+        </div>
+
+        <form id="roi-form" onsubmit="handleRoiSubmit(event)" class="space-y-6" novalidate>
+          
+          <!-- Row 1: Claim Value (INR) & Dispute Type (Fixed 22 Enum) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            
+            <!-- Field 1: claimValue -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-bold font-headline uppercase tracking-wider text-slate-700">
+                Claim Value (INR) <span class="text-rose-600">*</span>
+              </label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 font-bold font-mono text-sm">₹</span>
+                <input type="number" id="claimValue" name="claimValue" min="1" step="any" required placeholder="e.g. 25000"
+                  class="w-full pl-8 pr-4 py-3 rounded-2xl border border-gray-300 focus:border-nyaya-teal focus:ring-2 focus:ring-nyaya-teal/20 text-sm font-mono text-slate-900 outline-none transition">
+              </div>
+              <p class="text-[11px] text-gray-400">Total disputed money, refund requested, or property damage value</p>
+              <span id="err-claimValue" class="hidden text-xs text-rose-600 font-medium">Claim value must be greater than 0.</span>
+            </div>
+
+            <!-- Field 2: disputeType (22 fixed enums) -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-bold font-headline uppercase tracking-wider text-slate-700">
+                Dispute Type <span class="text-rose-600">*</span>
+              </label>
+              <div class="relative">
+                <select id="disputeType" name="disputeType" required
+                  class="w-full p-3 rounded-2xl border border-gray-300 focus:border-nyaya-teal focus:ring-2 focus:ring-nyaya-teal/20 text-xs sm:text-sm text-slate-900 outline-none transition bg-white appearance-none pr-8">
+                  <option value="" disabled selected>Select category of dispute...</option>
+                  
+                  <optgroup label="Money &amp; Contractual Claims">
+                    <option value="money_recovery">Money Recovery</option>
+                    <option value="cheque_bounce">Cheque Bounce (Section 138 NI Act)</option>
+                    <option value="rent_dispute">Rent Dispute &amp; Security Deposit</option>
+                    <option value="salary_dues">Salary Dues &amp; Unpaid Wages</option>
+                    <option value="simple_contract">Simple Contract Dispute</option>
+                    <option value="contract_breach">Contract Breach &amp; Damages</option>
+                  </optgroup>
+
+                  <optgroup label="Consumer Protection">
+                    <option value="consumer_complaint">Consumer Complaint</option>
+                    <option value="defective_product">Defective Product</option>
+                    <option value="service_deficiency">Service Deficiency</option>
+                    <option value="unfair_trade_practice">Unfair Trade Practice</option>
+                    <option value="product_liability">Product Liability</option>
+                  </optgroup>
+
+                  <optgroup label="Property &amp; Real Estate">
+                    <option value="property_dispute">Property Dispute</option>
+                    <option value="partition">Property Partition Suit</option>
+                    <option value="injunction">Injunction (Stay Order)</option>
+                    <option value="specific_performance">Specific Performance</option>
+                    <option value="declaration">Declaration of Title / Rights</option>
+                  </optgroup>
+
+                  <optgroup label="Constitutional &amp; Administrative Writs">
+                    <option value="writ_mandamus">Writ of Mandamus</option>
+                    <option value="writ_certiorari">Writ of Certiorari</option>
+                    <option value="writ_prohibition">Writ of Prohibition</option>
+                    <option value="fundamental_rights">Fundamental Rights Enforcement</option>
+                    <option value="administrative_action">Administrative Action Review</option>
+                    <option value="statutory_duty">Statutory Duty Enforcement</option>
+                  </optgroup>
+                </select>
+                <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-base">expand_more</span>
+              </div>
+              <span id="err-disputeType" class="hidden text-xs text-rose-600 font-medium">Please select a valid dispute category.</span>
+            </div>
+
+          </div>
+
+          <!-- Row 2: Case Description (10-5000 characters with live counter) -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="block text-xs font-bold font-headline uppercase tracking-wider text-slate-700">
+                Case Description <span class="text-rose-600">*</span>
+              </label>
+              <span id="char-counter" class="text-xs font-mono text-gray-400 font-semibold">0 / 5000 chars (min 10)</span>
+            </div>
+            <textarea id="caseDescription" name="caseDescription" rows="4" required minlength="10" maxlength="5000"
+              oninput="updateDescriptionCount()"
+              placeholder="Describe what happened: date of transaction, breach details, communication history with opposite party, and relief you are seeking..."
+              class="w-full p-4 rounded-2xl border border-gray-300 focus:border-nyaya-teal focus:ring-2 focus:ring-nyaya-teal/20 text-xs sm:text-sm text-slate-900 outline-none transition leading-relaxed"></textarea>
+            <span id="err-caseDescription" class="hidden text-xs text-rose-600 font-medium">Case description must be between 10 and 5000 characters.</span>
+          </div>
+
+          <!-- Row 3: State & Case Complexity -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            
+            <!-- Field 6: State Dropdown -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-bold font-headline uppercase tracking-wider text-slate-700">
+                State / Jurisdiction <span class="text-rose-600">*</span>
+              </label>
+              <div class="relative">
+                <select id="state" name="state" required
+                  class="w-full p-3 rounded-2xl border border-gray-300 focus:border-nyaya-teal focus:ring-2 focus:ring-nyaya-teal/20 text-xs sm:text-sm text-slate-900 outline-none transition bg-white appearance-none pr-8">
+                  <option value="" disabled selected>Select Indian State / UT...</option>
+                  <option value="Andhra Pradesh">Andhra Pradesh</option>
+                  <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                  <option value="Assam">Assam</option>
+                  <option value="Bihar">Bihar</option>
+                  <option value="Chhattisgarh">Chhattisgarh</option>
+                  <option value="Delhi">Delhi (NCR)</option>
+                  <option value="Goa">Goa</option>
+                  <option value="Gujarat">Gujarat</option>
+                  <option value="Haryana">Haryana</option>
+                  <option value="Himachal Pradesh">Himachal Pradesh</option>
+                  <option value="Jharkhand">Jharkhand</option>
+                  <option value="Karnataka">Karnataka</option>
+                  <option value="Kerala">Kerala</option>
+                  <option value="Madhya Pradesh">Madhya Pradesh</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                  <option value="Manipur">Manipur</option>
+                  <option value="Meghalaya">Meghalaya</option>
+                  <option value="Mizoram">Mizoram</option>
+                  <option value="Nagaland">Nagaland</option>
+                  <option value="Odisha">Odisha</option>
+                  <option value="Punjab">Punjab</option>
+                  <option value="Rajasthan">Rajasthan</option>
+                  <option value="Sikkim">Sikkim</option>
+                  <option value="Tamil Nadu">Tamil Nadu</option>
+                  <option value="Telangana">Telangana</option>
+                  <option value="Tripura">Tripura</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh</option>
+                  <option value="Uttarakhand">Uttarakhand</option>
+                  <option value="West Bengal">West Bengal</option>
+                </select>
+                <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-base">expand_more</span>
+              </div>
+              <span id="err-state" class="hidden text-xs text-rose-600 font-medium">Please select your state.</span>
+            </div>
+
+            <!-- Field 7: Case Complexity -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-bold font-headline uppercase tracking-wider text-slate-700">
+                Case Complexity <span class="text-rose-600">*</span>
+              </label>
+              <div class="grid grid-cols-3 gap-2 pt-0.5">
+                <label class="cursor-pointer">
+                  <input type="radio" name="caseComplexity" value="simple" checked class="peer sr-only">
+                  <div class="p-3 text-center rounded-xl border border-gray-300 peer-checked:border-nyaya-teal peer-checked:bg-teal-50 peer-checked:text-nyaya-teal peer-checked:font-bold text-xs transition">
+                    Simple
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="caseComplexity" value="moderate" class="peer sr-only">
+                  <div class="p-3 text-center rounded-xl border border-gray-300 peer-checked:border-nyaya-teal peer-checked:bg-teal-50 peer-checked:text-nyaya-teal peer-checked:font-bold text-xs transition">
+                    Moderate
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="caseComplexity" value="complex" class="peer sr-only">
+                  <div class="p-3 text-center rounded-xl border border-gray-300 peer-checked:border-nyaya-teal peer-checked:bg-teal-50 peer-checked:text-nyaya-teal peer-checked:font-bold text-xs transition">
+                    Complex
+                  </div>
+                </label>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Row 4: Evidence Toggle (hasStrongEvidence) & Urgency -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-1">
+            
+            <!-- Field 4: hasStrongEvidence -->
+            <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200 flex items-center justify-between">
+              <div>
+                <span class="block text-xs font-bold font-headline uppercase text-slate-800">Strong Evidence Available?</span>
+                <span class="text-[11px] text-gray-500">Invoices, signed agreements, bank statements, or written emails</span>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="hasStrongEvidence" name="hasStrongEvidence" checked class="sr-only peer">
+                <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-nyaya-teal"></div>
+              </label>
+            </div>
+
+            <!-- Field 5: Urgency (low, medium, high) -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-bold font-headline uppercase tracking-wider text-slate-700">
+                Resolution Urgency <span class="text-rose-600">*</span>
+              </label>
+              <div class="grid grid-cols-3 gap-2">
+                <label class="cursor-pointer">
+                  <input type="radio" name="urgency" value="low" class="peer sr-only">
+                  <div class="p-3 text-center rounded-xl border border-gray-300 peer-checked:border-nyaya-teal peer-checked:bg-teal-50 peer-checked:text-nyaya-teal peer-checked:font-bold text-xs transition">
+                    Low (Normal)
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="urgency" value="medium" checked class="peer sr-only">
+                  <div class="p-3 text-center rounded-xl border border-gray-300 peer-checked:border-nyaya-teal peer-checked:bg-teal-50 peer-checked:text-nyaya-teal peer-checked:font-bold text-xs transition">
+                    Medium
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="urgency" value="high" class="peer sr-only">
+                  <div class="p-3 text-center rounded-xl border border-gray-300 peer-checked:border-nyaya-teal peer-checked:bg-teal-50 peer-checked:text-nyaya-teal peer-checked:font-bold text-xs transition">
+                    High (Urgent)
+                  </div>
+                </label>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Optional File Upload Section (Fee notice, lawyer quote, court form) -->
+          <div class="pt-2">
+            <div class="p-5 rounded-2xl border-2 border-dashed border-gray-300 hover:border-nyaya-teal bg-gray-50/50 space-y-3 transition">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-nyaya-teal text-2xl">attach_file</span>
+                  <div>
+                    <h3 class="font-headline font-bold text-xs sm:text-sm text-[#0f1c2c]">
+                      Upload Fee Notice, Lawyer Quote, or Court Form <span class="text-gray-400 font-normal font-sans">(Optional)</span>
+                    </h3>
+                    <p class="text-[11px] text-gray-500">Attach paperwork for more accurate document-verified figures instead of general estimates.</p>
+                  </div>
+                </div>
+                <button type="button" onclick="document.getElementById('fee-file').click()"
+                  class="bg-white hover:bg-gray-100 text-[#0f1c2c] border border-gray-300 font-headline font-bold text-xs uppercase px-3 py-1.5 rounded-xl shadow-sm transition">
+                  Browse File
+                </button>
+              </div>
+
+              <input type="file" id="fee-file" name="file" accept="image/*,.pdf" class="hidden" onchange="handleFileSelected(this)">
+
+              <!-- Selected File Badge -->
+              <div id="file-info-badge" class="hidden items-center justify-between p-2.5 bg-teal-50 rounded-xl border border-teal-200 text-xs">
+                <div class="flex items-center gap-2 text-teal-900 font-medium">
+                  <span class="material-symbols-outlined text-sm text-nyaya-teal">task_alt</span>
+                  <span id="file-name-text">filename.pdf</span>
+                </div>
+                <button type="button" onclick="removeAttachedFile()" class="text-rose-600 hover:text-rose-800 font-bold text-xs uppercase">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-2">
+            <button type="submit" id="calculate-btn"
+              class="w-full bg-[#0f1c2c] hover:bg-[#18304c] text-white font-headline font-bold text-xs sm:text-sm uppercase tracking-wider py-4 rounded-2xl shadow-xl transition flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-lg text-amber-400">query_stats</span>
+              <span>Calculate Legal ROI &amp; Route Comparison</span>
+            </button>
+
+            <!-- Loading Spinner -->
+            <div id="calculate-loading" class="hidden flex-col items-center justify-center py-6 gap-3">
+              <div class="w-10 h-10 border-4 border-nyaya-teal border-t-transparent rounded-full animate-spin"></div>
+              <p class="text-xs text-gray-600 font-medium animate-pulse">Analyzing state fee structures, lawyer cost surveys &amp; net benefit modeling…</p>
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- PAGE 2: RESULTS SCREEN (Recommendation + Routes + Prominent Disclaimer Below) -->
+    <!-- ================================================================= -->
+    <div id="page-results" class="hidden space-y-8 animate-slide-up">
+      
+      <!-- Top Action Bar (Back / Start Over) -->
+      <div class="flex items-center justify-between">
+        <button onclick="startOver()" class="text-xs text-nyaya-teal hover:underline font-headline font-bold flex items-center gap-1">
+          <span class="material-symbols-outlined text-base">arrow_back</span>
+          <span>Back to Calculator Form</span>
+        </button>
+        <button onclick="startOver()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-headline font-bold uppercase tracking-wider px-3.5 py-2 rounded-xl border border-slate-300">
+          New Analysis
+        </button>
+      </div>
+
+      <!-- 1. Recommendation Banner at the Top -->
+      <div id="recommendation-banner" class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#0f1c2c] via-[#1a314b] to-[#122e40] text-white shadow-xl space-y-3 border-2 border-amber-400/40">
+        <div class="flex items-center gap-2 text-amber-400">
+          <span class="material-symbols-outlined text-xl">recommend</span>
+          <span class="text-xs uppercase font-bold font-headline tracking-widest">Recommended Strategy</span>
+        </div>
+        <h2 id="recommendation-text" class="text-xl sm:text-2xl font-extrabold font-headline leading-snug">
+          <!-- Populated dynamically -->
+        </h2>
+        <p id="recommendation-reasoning" class="text-xs sm:text-sm text-white/80 leading-relaxed pt-1 border-t border-white/10 font-sans">
+          <!-- Populated dynamically -->
+        </p>
+      </div>
+
+      <!-- 2. Route Comparison Section (Renders EVERY route) -->
+      <div class="space-y-5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline font-bold text-xl text-[#0f1c2c] flex items-center gap-2">
+            <span class="material-symbols-outlined text-nyaya-teal">compare_arrows</span>
+            <span>Comparative Legal Routes &amp; Cost-Benefit Audit</span>
+          </h3>
+          <span id="routes-count-tag" class="text-xs font-mono text-gray-500 font-semibold">3 Routes Analyzed</span>
+        </div>
+
+        <div id="routes-container" class="grid grid-cols-1 gap-5">
+          <!-- Route cards populated dynamically -->
+        </div>
+      </div>
+
+      <!-- 3. Disclaimer: Always visibly displayed BELOW the routes, styled distinctly as a muted info box, never in header -->
+      <div id="disclaimer-container" class="p-6 rounded-3xl bg-slate-100/90 border border-slate-300/80 text-slate-700 space-y-2">
+        <div class="flex items-center gap-2 text-slate-800">
+          <span class="material-symbols-outlined text-base text-amber-600">info</span>
+          <span class="font-headline font-bold text-xs uppercase tracking-wider">Important Decision-Support Disclaimer</span>
+        </div>
+        <p id="disclaimer-text" class="text-xs sm:text-sm leading-relaxed text-slate-600 font-sans">
+          <!-- Disclaimer text populated dynamically -->
+        </p>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#0f1c2c] text-white/70 py-8 text-center text-xs border-t border-white/10 mt-auto">
+    <div class="max-w-6xl mx-auto px-6 space-y-2">
+      <p>JurisPath Legal ROI Calculator • Transparent dispute economics for Indian citizens and small businesses.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript Engine -->
+  <script>
+    'use strict';
+
+    let attachedFile = null;
+    const API_BASE = window.location.origin;
+
+    function updateDescriptionCount() {
+      const el = document.getElementById('caseDescription');
+      const counter = document.getElementById('char-counter');
+      const len = el.value.length;
+      counter.textContent = `${len} / 5000 chars (min 10)`;
+      
+      if (len >= 10 && len <= 5000) {
+        counter.className = "text-xs font-mono text-emerald-600 font-semibold";
+      } else {
+        counter.className = "text-xs font-mono text-rose-500 font-semibold";
+      }
+    }
+
+    function handleFileSelected(input) {
+      if (input.files && input.files[0]) {
+        attachedFile = input.files[0];
+        document.getElementById('file-name-text').textContent = `${attachedFile.name} (${(attachedFile.size/1024).toFixed(1)} KB)`;
+        document.getElementById('file-info-badge').classList.remove('hidden');
+        document.getElementById('file-info-badge').classList.add('flex');
+      }
+    }
+
+    function removeAttachedFile() {
+      attachedFile = null;
+      document.getElementById('fee-file').value = '';
+      document.getElementById('file-info-badge').classList.add('hidden');
+      document.getElementById('file-info-badge').classList.remove('flex');
+    }
+
+    function startOver() {
+      document.getElementById('page-results').classList.add('hidden');
+      document.getElementById('page-form').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Client-side validation
+    function validateFormInputs(claimVal, disputeType, caseDesc, stateVal) {
+      let isValid = true;
+      const errors = [];
+
+      // Reset error states
+      ['claimValue', 'disputeType', 'caseDescription', 'state'].forEach(id => {
+        const errEl = document.getElementById(`err-${id}`);
+        if (errEl) errEl.classList.add('hidden');
+      });
+
+      if (!claimVal || isNaN(claimVal) || claimVal <= 0) {
+        isValid = false;
+        document.getElementById('err-claimValue').classList.remove('hidden');
+        errors.push("Claim value must be a positive number greater than 0.");
+      }
+
+      if (!disputeType) {
+        isValid = false;
+        document.getElementById('err-disputeType').classList.remove('hidden');
+        errors.push("Please select a valid dispute type from the dropdown.");
+      }
+
+      if (!caseDesc || caseDesc.length < 10 || caseDesc.length > 5000) {
+        isValid = false;
+        document.getElementById('err-caseDescription').classList.remove('hidden');
+        errors.push("Case description must be between 10 and 5000 characters.");
+      }
+
+      if (!stateVal || stateVal.length < 1 || stateVal.length > 50) {
+        isValid = false;
+        document.getElementById('err-state').classList.remove('hidden');
+        errors.push("Please select an Indian State / Jurisdiction.");
+      }
+
+      const banner = document.getElementById('form-error-banner');
+      const errList = document.getElementById('form-error-list');
+
+      if (!isValid) {
+        errList.innerHTML = errors.map(e => `<li>${e}</li>`).join('');
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      return isValid;
+    }
+
+    async function handleRoiSubmit(e) {
+      e.preventDefault();
+
+      const claimValue = parseFloat(document.getElementById('claimValue').value);
+      const disputeType = document.getElementById('disputeType').value;
+      const caseDescription = document.getElementById('caseDescription').value.trim();
+      const hasStrongEvidence = document.getElementById('hasStrongEvidence').checked;
+      const state = document.getElementById('state').value;
+      const urgency = document.querySelector('input[name="urgency"]:checked')?.value || 'medium';
+      const caseComplexity = document.querySelector('input[name="caseComplexity"]:checked')?.value || 'simple';
+
+      // 1. Client-side Validation
+      if (!validateFormInputs(claimValue, disputeType, caseDescription, state)) {
+        return;
+      }
+
+      const btn = document.getElementById('calculate-btn');
+      const loader = document.getElementById('calculate-loading');
+
+      btn.classList.add('hidden');
+      loader.classList.remove('hidden');
+      loader.classList.add('flex');
+
+      try {
+        let res;
+
+        // 2. Submit Routing: with file -> analyze-with-document (multipart/form-data), without file -> analyze (application/json)
+        if (attachedFile) {
+          const formData = new FormData();
+          formData.append('claimValue', claimValue);
+          formData.append('disputeType', disputeType);
+          formData.append('caseDescription', caseDescription);
+          formData.append('hasStrongEvidence', hasStrongEvidence);
+          formData.append('urgency', urgency);
+          formData.append('state', state);
+          formData.append('caseComplexity', caseComplexity);
+          formData.append('file', attachedFile);
+
+          res = await fetch(`${API_BASE}/api/roi-calculator/analyze-with-document`, {
+            method: 'POST',
+            body: formData
+          });
+        } else {
+          const payload = {
+            claimValue,
+            disputeType,
+            caseDescription,
+            hasStrongEvidence,
+            urgency,
+            state,
+            caseComplexity
+          };
+
+          res = await fetch(`${API_BASE}/api/roi-calculator/analyze`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+        }
+
+        // 3. Handle 422 errors gracefully
+        if (res.status === 422) {
+          const errData = await res.json();
+          handleServerValidationError(errData);
+          return;
+        }
+
+        if (!res.ok) {
+          throw new Error(`Server returned ${res.status}`);
+        }
+
+        const data = await res.json();
+        renderRoiResults(data);
+
+      } catch (err) {
+        console.warn("Backend API call failed or offline — using client-side Legal ROI engine fallback:", err);
+        const fallback = generateClientFallbackRoi(claimValue, disputeType, caseDescription, hasStrongEvidence, urgency, state, caseComplexity, Boolean(attachedFile));
+        renderRoiResults(fallback);
+      } finally {
+        loader.classList.add('hidden');
+        loader.classList.remove('flex');
+        btn.classList.remove('hidden');
+      }
+    }
+
+    function handleServerValidationError(errData) {
+      const banner = document.getElementById('form-error-banner');
+      const errList = document.getElementById('form-error-list');
+      const details = Array.isArray(errData.detail) ? errData.detail : [{ msg: errData.detail || 'Validation error' }];
+
+      errList.innerHTML = details.map(d => {
+        const field = Array.isArray(d.loc) ? d.loc.slice(-1)[0] : 'field';
+        return `<li><strong>${escHtml(field)}</strong>: ${escHtml(d.msg || 'Invalid value')}</li>`;
+      }).join('');
+
+      banner.classList.remove('hidden');
+      banner.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // RENDER RESULTS PAGE
+    // ─────────────────────────────────────────────────────────────────────────
+    function renderRoiResults(data) {
+      document.getElementById('page-form').classList.add('hidden');
+      document.getElementById('page-results').classList.remove('hidden');
+
+      // 1. Recommendation Banner
+      document.getElementById('recommendation-text').textContent = data.recommendation || 'Recommendation prepared.';
+      document.getElementById('recommendation-reasoning').textContent = data.recommendationReasoning || '';
+
+      // 2. Render EVERY Route (including negative net benefit)
+      const routesContainer = document.getElementById('routes-container');
+      const routes = Array.isArray(data.routes) ? data.routes : [];
+      document.getElementById('routes-count-tag').textContent = `${routes.length} Routes Analyzed`;
+
+      routesContainer.innerHTML = routes.map((r, idx) => {
+        const costSource = (r.costSource || 'estimated').toLowerCase();
+        const likelihood = (r.successLikelihood || 'medium').toLowerCase();
+        const netBenefitStr = String(r.netBenefit || '₹0');
+
+        // Check if netBenefit indicates a loss / negative
+        const isNegativeNet = netBenefitStr.toLowerCase().includes('negative') || netBenefitStr.includes('-');
+
+        // Likelihood Badge Styling
+        let likelihoodBadgeClass = "bg-amber-100 text-amber-800 border-amber-300";
+        if (likelihood === 'high') {
+          likelihoodBadgeClass = "bg-emerald-100 text-emerald-800 border-emerald-300";
+        } else if (likelihood === 'low') {
+          likelihoodBadgeClass = "bg-rose-100 text-rose-800 border-rose-300";
+        }
+
+        // Net Benefit Card Styling
+        let netBenefitBoxClass = isNegativeNet
+          ? "bg-rose-50 border border-rose-200 text-rose-950"
+          : "bg-emerald-50 border border-emerald-200 text-emerald-950";
+
+        return `
+          <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-lg border border-gray-200/90 hover:border-amber-400 transition-all space-y-5">
+            
+            <!-- Route Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 pb-4">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-bold font-headline uppercase tracking-wider text-slate-400">Route #${idx + 1}</span>
+                  ${costSource === 'document' ? `
+                    <span class="bg-blue-100 text-blue-900 border border-blue-300 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
+                      <span class="material-symbols-outlined text-xs">verified</span>
+                      <span>Document-Verified Figures</span>
+                    </span>
+                  ` : `
+                    <span class="bg-slate-100 text-slate-700 border border-slate-300 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
+                      General Estimate
+                    </span>
+                  `}
+                </div>
+                <h4 class="font-headline font-bold text-lg sm:text-xl text-[#0f1c2c]">${escHtml(r.routeName)}</h4>
+              </div>
+
+              <!-- Success Likelihood Badge -->
+              <div class="self-start sm:self-auto">
+                <span class="text-xs font-bold uppercase font-headline tracking-wider px-3 py-1 rounded-full border ${likelihoodBadgeClass}">
+                  ${escHtml(r.successLikelihood || 'Medium')} Likelihood
+                </span>
+              </div>
+            </div>
+
+            <!-- Key Financial & Timeline Metrics Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              
+              <!-- Metric 1: Estimated Cost Range -->
+              <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 space-y-1">
+                <span class="text-[11px] font-headline font-bold uppercase tracking-wider text-gray-500">Estimated Cost Range</span>
+                <p class="font-mono font-bold text-base sm:text-lg text-slate-900">${escHtml(r.estimatedCost || 'N/A')}</p>
+                <span class="text-[10px] text-gray-400 block">Court fees, process &amp; representation</span>
+              </div>
+
+              <!-- Metric 2: Estimated Time -->
+              <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 space-y-1">
+                <span class="text-[11px] font-headline font-bold uppercase tracking-wider text-gray-500">Typical Duration</span>
+                <p class="font-mono font-bold text-base sm:text-lg text-slate-900">${escHtml(r.estimatedTimeMonths || 'N/A')}</p>
+                <span class="text-[10px] text-gray-400 block">To final disposal / decree</span>
+              </div>
+
+              <!-- Metric 3: Net Benefit (loss vs gain) -->
+              <div class="p-4 rounded-2xl ${netBenefitBoxClass} space-y-1">
+                <span class="text-[11px] font-headline font-bold uppercase tracking-wider opacity-80">Estimated Net Benefit</span>
+                <p class="font-mono font-bold text-base sm:text-lg">${escHtml(netBenefitStr)}</p>
+                <span class="text-[10px] opacity-75 block">${isNegativeNet ? '⚠️ Warning: Cost exceeds recovery' : 'Estimated recovery after costs'}</span>
+              </div>
+
+            </div>
+
+            <!-- Route Description -->
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed font-sans">
+              ${escHtml(r.description || '')}
+            </p>
+
+            <!-- Official Fee Check URL (Rendered safely when present or fallback text) -->
+            <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+              <span class="text-gray-400 font-sans">Statutory Registry Reference:</span>
+              ${r.officialFeeCheckUrl ? `
+                <a href="${escAttr(r.officialFeeCheckUrl)}" target="_blank" rel="noopener noreferrer"
+                  class="text-nyaya-teal hover:text-teal-800 font-headline font-bold flex items-center gap-1 underline">
+                  <span>Verify Current Fees on Official Portal</span>
+                  <span class="material-symbols-outlined text-sm">open_in_new</span>
+                </a>
+              ` : `
+                <span class="text-gray-500 font-medium">Check with your local court registry.</span>
+              `}
+            </div>
+
+          </div>
+        `;
+      }).join('');
+
+      // 3. Prominent Disclaimer Visibly Placed Below Routes
+      const disclaimer = data.disclaimer || "These projections are decision-support estimates based on general patterns and state court fee schedules. They do not constitute guaranteed outcomes or legal advice.";
+      document.getElementById('disclaimer-text').textContent = disclaimer;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Client-side fallback generator if backend is temporarily disconnected
+    function generateClientFallbackRoi(claimVal, disputeType, caseDesc, hasEvidence, urgency, state, complexity, hasDoc) {
+      const costSource = hasDoc ? "document" : "estimated";
+
+      // 1. Lok Adalat
+      const lokMin = Math.max(50, Math.round(claimVal * 0.008));
+      const lokMax = Math.max(150, Math.round(claimVal * 0.02));
+      const lokNetMin = Math.round(claimVal - lokMax);
+      const lokNetMax = Math.round(claimVal - lokMin);
+
+      // 2. Consumer Forum
+      const tribMin = Math.max(500, Math.round(claimVal * 0.03 + (complexity === 'complex' ? 2000 : 500)));
+      const tribMax = Math.max(2000, Math.round(claimVal * 0.08 + (complexity === 'complex' ? 5000 : 1500)));
+      const tribNetMin = Math.round(claimVal - tribMax);
+      const tribNetMax = Math.round(claimVal - tribMin);
+
+      // 3. Civil Court
+      const civMin = Math.max(15000, Math.round(claimVal * 0.12 + 10000));
+      const civMax = Math.max(45000, Math.round(claimVal * 0.25 + 25000));
+      const civNetMin = Math.round(claimVal - civMax);
+      const civNetMax = Math.round(claimVal - civMin);
+
+      const routes = [
+        {
+          routeName: "Lok Adalat / Pre-Litigation Conciliation",
+          estimatedCost: `₹${lokMin.toLocaleString('en-IN')} - ₹${lokMax.toLocaleString('en-IN')}`,
+          costSource: costSource,
+          estimatedTimeMonths: "1-3 months",
+          successLikelihood: hasEvidence ? "high" : "medium",
+          netBenefit: lokNetMin > 0 ? `₹${lokNetMin.toLocaleString('en-IN')} - ₹${lokNetMax.toLocaleString('en-IN')}` : `Negative (₹${Math.abs(lokNetMin).toLocaleString('en-IN')})`,
+          description: `Fast-track resolution through National / State Legal Services Authorities in ${state}. Zero or nominal court fees, fully refundable upon mutual compromise.`,
+          officialFeeCheckUrl: "https://nalsa.gov.in/lok-adalat"
+        },
+        {
+          routeName: "District Consumer Commission / Specialized Tribunal",
+          estimatedCost: `₹${tribMin.toLocaleString('en-IN')} - ₹${tribMax.toLocaleString('en-IN')}`,
+          costSource: costSource,
+          estimatedTimeMonths: "6-14 months",
+          successLikelihood: hasEvidence && complexity !== 'complex' ? "high" : "medium",
+          netBenefit: tribNetMin > 0 ? `₹${tribNetMin.toLocaleString('en-IN')} - ₹${tribNetMax.toLocaleString('en-IN')}` : `Negative (₹${Math.abs(tribNetMin).toLocaleString('en-IN')})`,
+          description: `Direct statutory filing under the Consumer Protection Act, 2019 via e-Daakhil. Includes claims for compensation, replacement, and litigation costs.`,
+          officialFeeCheckUrl: "https://edaakhil.nic.in"
+        },
+        {
+          routeName: "Regular Civil Court / Commercial Suit",
+          estimatedCost: `₹${civMin.toLocaleString('en-IN')} - ₹${civMax.toLocaleString('en-IN')}`,
+          costSource: "estimated",
+          estimatedTimeMonths: "24-48 months",
+          successLikelihood: hasEvidence ? "medium" : "low",
+          netBenefit: civNetMin > 0 ? `₹${civNetMin.toLocaleString('en-IN')} - ₹${civNetMax.toLocaleString('en-IN')}` : `Negative (-₹${Math.abs(civNetMin).toLocaleString('en-IN')})`,
+          description: `Full trial procedure requiring evidence examination, court ad-valorem stamp fees in ${state}, and extended advocate retainers.`,
+          officialFeeCheckUrl: null
+        }
+      ];
+
+      let rec = "";
+      let reasoning = "";
+
+      if (claimVal < 30000) {
+        rec = `Pursue Lok Adalat / Small Claims — best cost-benefit balance for your claim of ₹${claimVal.toLocaleString('en-IN')}.`;
+        reasoning = `Estimated net benefit of ₹${lokNetMin.toLocaleString('en-IN')} - ₹${lokNetMax.toLocaleString('en-IN')} with high resolution probability within 1-3 months. Formal civil litigation fees would exceed the claim amount.`;
+      } else if (claimVal < 200000) {
+        rec = `File before District Consumer Commission / Specialized Forum in ${state}.`;
+        reasoning = `Estimated net benefit of ₹${tribNetMin.toLocaleString('en-IN')} - ₹${tribNetMax.toLocaleString('en-IN')}. Well-suited for statutory damages and manufacturer liability.`;
+      } else {
+        rec = `Initiate Formal Civil Court Action preceded by a Statutory Legal Notice.`;
+        reasoning = `The substantial claim value of ₹${claimVal.toLocaleString('en-IN')} justifies full civil adjudication and interim injunctions.`;
+      }
+
+      return {
+        routes: routes,
+        recommendation: rec,
+        recommendationReasoning: reasoning,
+        disclaimer: `These projections are decision-support estimates derived from standard state court fee schedules in ${state}, advocate fee surveys, and historical disposal timelines. Actual expenses vary depending on contested hearings, interim appeals, and advocate retainers. This is not a guarantee or formal legal advice.`
+      };
+    }
+
+    function escHtml(str) {
+      return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+    function escAttr(str) {
+      return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>

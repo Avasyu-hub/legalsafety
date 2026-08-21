@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Juris Path - Beyond Answers. Towards Resolution.</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Google Fonts & Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#fdf9ef",
+            "surface-bright": "#fdf9ef",
+            "outline": "#74777d",
+            "error": "#ba1a1a",
+            "primary-container": "#0f1c2c",
+            "surface-variant": "#e6e2d8",
+            "secondary-fixed": "#d1e4ff",
+            "secondary-container": "#c2dcff",
+            "surface-container": "#f1eee4",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#0f1c2c",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#4f3e00",
+            "surface-container-high": "#ece8de",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#2f4865",
+            "on-error": "#ffffff",
+            "on-primary-container": "#778598",
+            "inverse-primary": "#bac8dc",
+            "surface-dim": "#dddad0",
+            "on-surface": "#1c1c16",
+            "secondary-fixed-dim": "#afc9ea",
+            "primary": "#000000",
+            "error-container": "#ffdad6",
+            "inverse-surface": "#31312a",
+            "tertiary-fixed": "#ffe088",
+            "on-background": "#1c1c16",
+            "on-tertiary-fixed-variant": "#574500",
+            "primary-fixed": "#d6e4f9",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#44474c",
+            "outline-variant": "#c4c6cc",
+            "on-tertiary-fixed": "#241a00",
+            "tertiary-container": "#cca730",
+            "surface-container-low": "#f7f3e9",
+            "on-secondary-container": "#48617e",
+            "tertiary": "#735c00",
+            "surface": "#fdf9ef",
+            "primary-fixed-dim": "#bac8dc",
+            "tertiary-fixed-dim": "#e9c349",
+            "secondary": "#47607e",
+            "on-primary-fixed-variant": "#3a4859",
+            "surface-tint": "#525f71",
+            "inverse-on-surface": "#f4f0e6",
+            "on-secondary-fixed": "#001d36",
+            "surface-container-highest": "#e6e2d8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "container-max": "1280px",
+            "margin-desktop": "64px",
+            "margin-mobile": "16px",
+            "gutter": "24px",
+            "unit": "8px"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter", "sans-serif"],
+            "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
+            "label-caps": ["Inter", "sans-serif"],
+            "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "display": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-md": ["Plus Jakarta Sans", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+            "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+            "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "display": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css?v=2.3">
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-tertiary selection:text-on-tertiary">
+
+  <!-- Preloader Screen -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-content">
+      <div class="brand-badge">
+        <span class="gold-sparkle">✦</span>
+        <span class="brand-name">JURIS PATH</span>
+        <span class="gold-sparkle">✦</span>
+      </div>
+      <h2 class="preloader-title">Loading Experience</h2>
+      <div class="loader-track">
+        <div id="loaderBar" class="loader-progress" style="width: 0%;"></div>
+      </div>
+      <div class="loader-meta">
+        <span id="loadText">Buffering frames...</span>
+        <span id="loadPercent" class="load-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- 1. SCROLL ANIMATION VIDEO SECTION (TOP) -->
+  <!-- ================================================================= -->
+  <section id="animationSection" class="scroll-animation-track">
+    <div class="sticky-video-viewport">
+      <canvas id="animationCanvas" class="animation-canvas"></canvas>
+      
+      <!-- Subtle scroll cue -->
+      <div id="scrollCue" class="scroll-cue">
+        <div class="mouse-icon">
+          <span class="wheel"></span>
+        </div>
+        <span>Scroll to explore</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================= -->
+  <!-- 2. STREAMLINED FRONT PAGE CONTENT -->
+  <!-- ================================================================= -->
+  <div class="site-content-wrapper" id="siteContent">
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 w-full z-50 bg-background/95 backdrop-blur-md border-b border-outline-variant/20 transition-all duration-300">
+      <div class="flex justify-between items-center h-20 px-6 md:px-16 max-w-container-max mx-auto">
+        <a class="flex items-center gap-3 group" href="index.html" onclick="handleLogoTripleTap(event)">
+          <img alt="Juris Path Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmo0n9t6mvONTXr99Gw0fr8zcov6K1EncHTgssADPU4aiJE7SQriYt6tkRaDYFIrPnRkm8qSy-GlhlaPwspLxoTLnt6_Ann0HskVZYC1zF3MO5Dzf7xOb0tIDa5rElHy5ZaZj3aHohyK1DMb5BdQbh2TCkbQ1uEmXY7e_CidOAU3IE5YH_dIFGETKksjzp8uDlJ5OtGxJxRgDz7fZfuQiZ4LccTlPhvQ6ZZ1894xtYqQ4evSWLGAS_">
+          <span class="font-headline-md text-headline-md font-bold text-tertiary dark:text-tertiary-fixed-dim">Juris Path</span>
+        </a>
+        <div class="hidden md:flex items-center gap-5">
+          <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="#how-it-works">How It Works</a>
+          <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="features.html">Features</a>
+          <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="roi-calculator.html">Legal ROI</a>
+          <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="legallens.html">LegalLens</a>
+          <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="scamshield.html">ScamShield</a>
+          <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="advocate.html">Advocate</a>
+          <a class="text-[13px] font-semibold tracking-wider font-label-caps uppercase text-secondary hover:text-tertiary transition-colors duration-300" href="court-simulator.html">Nyaya Court</a>
+        </div>
+        <div class="flex items-center gap-6">
+          <button class="hidden lg:flex items-center gap-1 text-secondary hover:text-tertiary transition-colors">
+            <span class="material-symbols-outlined text-[18px]">language</span>
+            <span class="font-label-caps text-label-caps">EN</span>
+          </button>
+          <a class="bg-tertiary-container hover:bg-tertiary text-on-tertiary-container hover:text-on-tertiary px-6 py-3 rounded font-label-caps text-label-caps transition-colors duration-300 font-semibold shadow-sm hover:shadow-md" href="describe-problem.html">Get Started</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-[90vh] w-full flex items-end pb-24 hero-banner">
+      <div class="absolute inset-0 hero-bg"></div>
+      <div class="absolute inset-0 custom-gradient-overlay"></div>
+      
+      <div class="relative z-10 w-full max-w-container-max mx-auto px-6 md:px-margin-desktop grid grid-cols-12 gap-gutter">
+        <div class="col-span-12 md:col-span-8 lg:col-span-7">
+
+          <!-- Court Simulator Promo Pill -->
+          <a href="court-simulator.html" class="inline-flex items-center gap-2.5 px-4 py-2 mb-6 rounded-full bg-gradient-to-r from-amber-500/20 to-teal-500/20 border border-amber-400/40 text-amber-200 hover:text-white hover:border-amber-300 backdrop-blur-md transition-all shadow-lg hover:shadow-amber-500/10 group cursor-pointer">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs">⚖</span>
+            <span class="font-label-caps text-xs font-bold tracking-wide">NEW: Practice your hearing — try a free demo courtroom experience</span>
+            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform text-amber-300">arrow_forward</span>
+          </a>
+          
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-display text-on-primary mb-6 leading-tight font-bold">
+            Beyond Answers.<br class="hidden sm:inline"> Towards Resolution.
+          </h1>
+
+          <p class="font-body-lg text-body-lg text-surface-variant mb-10 max-w-2xl leading-relaxed">
+            Most legal help stops at telling you your rights. We go further — the exact authority to contact, the evidence you need, and whether your case is actually progressing.
+          </p>
+
+          <div class="flex flex-wrap gap-4 mb-12">
+            <a class="bg-tertiary-container hover:bg-tertiary text-on-tertiary-container hover:text-on-tertiary px-8 py-4 rounded font-label-caps text-label-caps transition-all duration-300 shadow-lg hover:shadow-xl font-bold tracking-wide transform hover:-translate-y-0.5" href="describe-problem.html">
+              Describe Your Problem
+            </a>
+            <a class="border border-tertiary-brass/60 bg-surface-variant/10 text-on-primary hover:bg-tertiary-brass/20 px-8 py-4 rounded font-label-caps text-label-caps transition-all duration-300 font-bold tracking-wide backdrop-blur-sm" href="#how-it-works">
+              See How It Works
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-6 sm:gap-8 border-t border-outline-variant/30 pt-6">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-tertiary-fixed text-xl">check_circle</span>
+              <span class="font-label-caps text-label-caps text-surface-variant font-semibold">10,000+ Cases Guided</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-tertiary-fixed text-xl">domain</span>
+              <span class="font-label-caps text-label-caps text-surface-variant font-semibold">3 Legal Domains Covered</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-tertiary-fixed text-xl">bolt</span>
+              <span class="font-label-caps text-label-caps text-surface-variant font-semibold">Free to Start</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- The Process Section (5 Clean Unnumbered Steps) -->
+    <section class="py-24 section-gold-ambient border-y border-outline-variant/15" id="how-it-works">
+      <div class="max-w-container-max mx-auto px-6 md:px-margin-desktop">
+        <div class="text-center mb-16">
+          <span class="font-label-caps text-label-caps text-tertiary block mb-3 font-bold tracking-wider">THE PROCESS</span>
+          <h2 class="font-headline-lg text-headline-lg text-primary-container font-extrabold">A Structured Path Forward</h2>
+          <p class="font-body-md text-secondary mt-2 max-w-xl mx-auto">From initial problem assessment to decisive resolution.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+          
+          <!-- Card 1 -->
+          <div class="process-card-styled p-7 rounded-xl flex flex-col justify-between">
+            <div>
+              <div class="gold-icon-container mb-6">
+                <span class="material-symbols-outlined text-[28px]">description</span>
+              </div>
+              <h3 class="font-headline-md text-xl text-primary-container mb-3 font-bold">Describe Your Problem</h3>
+              <p class="font-body-md text-sm text-secondary leading-relaxed">Detail your situation in plain language. Our system identifies the core legal issues instantly.</p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="process-card-styled p-7 rounded-xl flex flex-col justify-between">
+            <div>
+              <div class="gold-icon-container mb-6">
+                <span class="material-symbols-outlined text-[28px]">gavel</span>
+              </div>
+              <h3 class="font-headline-md text-xl text-primary-container mb-3 font-bold">Know Your Rights</h3>
+              <p class="font-body-md text-sm text-secondary leading-relaxed">Receive a precise breakdown of applicable laws, regulations, and relevant precedents.</p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="process-card-styled p-7 rounded-xl flex flex-col justify-between">
+            <div>
+              <div class="gold-icon-container mb-6">
+                <span class="material-symbols-outlined text-[28px]">account_balance</span>
+              </div>
+              <h3 class="font-headline-md text-xl text-primary-container mb-3 font-bold">Find the Authority</h3>
+              <p class="font-body-md text-sm text-secondary leading-relaxed">We pinpoint the exact regulatory body, court, or mediator required to address your specific claim.</p>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="process-card-styled p-7 rounded-xl flex flex-col justify-between">
+            <div>
+              <div class="gold-icon-container mb-6">
+                <span class="material-symbols-outlined text-[28px]">track_changes</span>
+              </div>
+              <h3 class="font-headline-md text-xl text-primary-container mb-3 font-bold">Track Your Case</h3>
+              <p class="font-body-md text-sm text-secondary leading-relaxed">Monitor progress, manage deadlines, and securely store all communications in one central vault.</p>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="process-card-styled p-7 rounded-xl flex flex-col justify-between border-2 border-tertiary-brass/50 shadow-md">
+            <div>
+              <div class="gold-icon-container mb-6 bg-gradient-to-br from-tertiary-container/30 to-tertiary/20">
+                <span class="material-symbols-outlined text-[28px] text-tertiary">support_agent</span>
+              </div>
+              <h3 class="font-headline-md text-xl text-primary-container mb-3 font-bold">Connect with Your Advocate</h3>
+              <p class="font-body-md text-sm text-secondary leading-relaxed">Get the right legal expertise when you need it. Connect directly with a verified advocate who can review your case and guide you through the next steps.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Clean Navigation Hub (Leads to Dedicated Separate Pages) -->
+    <section class="py-20 bg-surface border-b border-outline-variant/15">
+      <div class="max-w-container-max mx-auto px-6 md:px-margin-desktop">
+        <div class="text-center mb-12">
+          <span class="font-label-caps text-label-caps text-tertiary block mb-2 font-bold tracking-widest">EXPLORE SECTIONS</span>
+          <h2 class="font-headline-lg text-headline-lg text-primary-container font-extrabold">Dedicated Intelligence Hubs</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          
+          <!-- Hub 1: Describe Problem -->
+          <a href="describe-problem.html" class="p-8 rounded-2xl bg-surface border border-tertiary-brass/40 hover:border-tertiary transition-all shadow-sm hover:shadow-md group flex flex-col justify-between text-left">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-tertiary-container/20 text-tertiary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-2xl">edit_note</span>
+              </div>
+              <h3 class="font-headline-md text-lg text-primary-container font-bold mb-2">Describe Problem</h3>
+              <p class="text-xs text-secondary leading-relaxed">Tell your story in simple words or speak with voice input to generate your Legal DNA.</p>
+            </div>
+            <span class="mt-6 text-xs font-bold text-tertiary flex items-center gap-1 font-label-caps uppercase">Start Intake →</span>
+          </a>
+
+          <!-- Hub 2: Features -->
+          <a href="features.html" class="p-8 rounded-2xl bg-surface border border-tertiary-brass/40 hover:border-tertiary transition-all shadow-sm hover:shadow-md group flex flex-col justify-between text-left">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-tertiary-container/20 text-tertiary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-2xl">policy</span>
+              </div>
+              <h3 class="font-headline-md text-lg text-primary-container font-bold mb-2">Features</h3>
+              <p class="text-xs text-secondary leading-relaxed">Explore Rights Radar, Justice Router, Claim Check, LegalLens, and Scam Shield.</p>
+            </div>
+            <span class="mt-6 text-xs font-bold text-tertiary flex items-center gap-1 font-label-caps uppercase">View Features →</span>
+          </a>
+
+          <!-- Hub 3: Evidence Vault -->
+          <a href="evidence-vault.html" class="p-8 rounded-2xl bg-surface border border-tertiary-brass/40 hover:border-tertiary transition-all shadow-sm hover:shadow-md group flex flex-col justify-between text-left">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-tertiary-container/20 text-tertiary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-2xl">inventory_2</span>
+              </div>
+              <h3 class="font-headline-md text-lg text-primary-container font-bold mb-2">Evidence Vault</h3>
+              <p class="text-xs text-secondary leading-relaxed">Upload case files, check missing exhibits, and view your case readiness score.</p>
+            </div>
+            <span class="mt-6 text-xs font-bold text-tertiary flex items-center gap-1 font-label-caps uppercase">Open Vault →</span>
+          </a>
+
+          <!-- Hub 4: Advocate Connect & Bond Order -->
+          <a href="advocate.html" class="p-8 rounded-2xl bg-gradient-to-br from-primary-container to-[#1a2f48] text-white border-2 border-tertiary-brass shadow-md hover:shadow-xl group flex flex-col justify-between text-left sm:col-span-2 lg:col-span-1">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-2xl">history_edu</span>
+              </div>
+              <h3 class="font-headline-md text-lg text-white font-bold mb-2">Advocate &amp; Bond</h3>
+              <p class="text-xs text-surface-variant leading-relaxed">Connect with vetted advocates, review AI case briefs, and sign the mandatory Legal Bond Order.</p>
+            </div>
+            <span class="mt-6 text-xs font-bold text-tertiary-fixed flex items-center gap-1 font-label-caps uppercase">Connect &amp; Sign →</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Advocate Connect & Statutory Legal Bond Section (Replaces Old About Section) -->
+    <section class="py-24 bg-surface-container-low border-t border-outline-variant/10" id="advocate">
+      <div class="max-w-container-max mx-auto px-6 md:px-margin-desktop">
+        
+        <div class="text-center mb-16 space-y-3">
+          <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-900 px-4 py-1 rounded-full text-xs font-bold font-label-caps uppercase tracking-wider border border-amber-300">
+            <span class="material-symbols-outlined text-base">gavel</span>
+            <span>Bar Council Oversight • Statutory Bond Gatekeeper</span>
+          </div>
+          <h2 class="font-headline-lg text-headline-lg text-primary-container font-extrabold">Connect With Advocate &amp; Issue Legal Bond Order</h2>
+          <p class="font-body-lg text-body-lg text-secondary max-w-3xl mx-auto leading-relaxed">
+            Before transmitting any statutory demand notice or portal petition, your case summary is vetted by a Bar Council registered advocate who affixes an official <strong>Legal Bond Order (Form JP-ADV-01)</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Card 1 -->
+          <div class="p-8 rounded-3xl bg-surface border-2 border-outline-variant/30 hover:border-tertiary-brass transition-all shadow-sm space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-tertiary-container/15 text-tertiary flex items-center justify-center">
+              <span class="material-symbols-outlined text-3xl">person_search</span>
+            </div>
+            <h3 class="font-headline-md text-xl font-bold text-primary-container">1. Connect With Advocate</h3>
+            <p class="text-xs text-secondary leading-relaxed">
+              Match with vetted High Court and Tribunal lawyers across Tenancy, Consumer Protection, Cybercrime, and Labour conciliation.
+            </p>
+            <div class="pt-2 text-xs font-bold text-tertiary flex items-center gap-1">
+              <span>Bar Council Verified</span>
+              <span class="material-symbols-outlined text-sm">verified</span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="p-8 rounded-3xl bg-surface border-2 border-outline-variant/30 hover:border-tertiary-brass transition-all shadow-sm space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-tertiary-container/15 text-tertiary flex items-center justify-center">
+              <span class="material-symbols-outlined text-3xl">summarize</span>
+            </div>
+            <h3 class="font-headline-md text-xl font-bold text-primary-container">2. Complete Case Summary</h3>
+            <p class="text-xs text-secondary leading-relaxed">
+              Advocates receive a structured executive legal brief: incident timeline, cited statutory sections, claim amounts, and attached vault exhibits.
+            </p>
+            <div class="pt-2 text-xs font-bold text-tertiary flex items-center gap-1">
+              <span>94% Merit Readiness</span>
+              <span class="material-symbols-outlined text-sm">fact_check</span>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="p-8 rounded-3xl bg-surface border-2 border-tertiary-brass text-primary-container shadow-md space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-primary-container text-tertiary-fixed flex items-center justify-center">
+              <span class="material-symbols-outlined text-3xl">history_edu</span>
+            </div>
+            <h3 class="font-headline-md text-xl font-bold text-primary-container">3. Signature &amp; Bond Order</h3>
+            <p class="text-xs text-secondary leading-relaxed">
+              Advocate e-signs the mandatory Bond Order. Only then is portal submission (e-Daakhil / Cybercrime) and postal notice generation unlocked.
+            </p>
+            <div class="pt-2 text-xs font-bold text-emerald-800 flex items-center gap-1">
+              <span>Statutory Compliance Gate</span>
+              <span class="material-symbols-outlined text-sm">lock_open</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Direct CTA to Advocate Portal -->
+        <div class="mt-12 text-center">
+          <a href="advocate.html" class="inline-flex items-center gap-2 bg-gradient-to-r from-tertiary-container to-tertiary-fixed text-on-tertiary-container hover:from-tertiary hover:to-tertiary-container hover:text-white px-8 py-4 rounded-xl font-label-caps text-xs font-extrabold uppercase tracking-wider shadow-lg transition-all transform hover:-translate-y-0.5">
+            <span class="material-symbols-outlined text-lg">gavel</span>
+            <span>Launch Advocate Portal &amp; Request Bond Order →</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="py-32 bg-primary-container text-center relative overflow-hidden" id="final-cta">
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-tertiary-container/5 to-transparent pointer-events-none"></div>
+      <div class="max-w-3xl mx-auto px-6 md:px-margin-desktop relative z-10">
+        <h2 class="font-display text-4xl md:text-display text-on-primary mb-8 font-extrabold">Your Legal Problem Has a Path Forward</h2>
+        <a class="inline-block bg-gradient-to-r from-tertiary-container to-tertiary-fixed text-on-tertiary-container hover:from-tertiary hover:to-tertiary-container hover:text-white px-10 py-5 rounded-lg font-label-caps text-label-caps transition-all duration-300 font-extrabold shadow-xl hover:shadow-2xl transform hover:-translate-y-0.5 tracking-wider" href="describe-problem.html">
+          Describe Your Problem Free →
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary-container dark:bg-black w-full py-16 border-t border-white/10">
+      <div class="max-w-container-max mx-auto px-8 md:px-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-gutter">
+        <div class="col-span-1 md:col-span-1 flex flex-col gap-6">
+          <a class="flex items-center gap-3" href="index.html">
+            <img alt="Juris Path Logo" class="h-8 w-auto grayscale brightness-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmo0n9t6mvONTXr99Gw0fr8zcov6K1EncHTgssADPU4aiJE7SQriYt6tkRaDYFIrPnRkm8qSy-GlhlaPwspLxoTLnt6_Ann0HskVZYC1zF3MO5Dzf7xOb0tIDa5rElHy5ZaZj3aHohyK1DMb5BdQbh2TCkbQ1uEmXY7e_CidOAU3IE5YH_dIFGETKksjzp8uDlJ5OtGxJxRgDz7fZfuQiZ4LccTlPhvQ6ZZ1894xtYqQ4evSWLGAS_">
+            <span class="font-headline-md text-headline-md text-tertiary-fixed font-bold">Juris Path</span>
+          </a>
+          <p class="font-body-md text-body-md text-surface-variant/70">
+            © 2026 Juris Path. Elite Legal Advisory.<br>All Rights Reserved.
+          </p>
+        </div>
+        <div class="flex flex-col gap-4">
+          <span class="font-label-caps text-label-caps text-surface-variant mb-2 font-semibold">Legal</span>
+          <a class="font-body-md text-body-md text-surface-variant/70 hover:text-surface-variant hover:underline transition-all" href="#">Terms of Service</a>
+          <a class="font-body-md text-body-md text-surface-variant/70 hover:text-surface-variant hover:underline transition-all" href="#">Privacy Policy</a>
+        </div>
+        <div class="flex flex-col gap-4">
+          <span class="font-label-caps text-label-caps text-surface-variant mb-2 font-semibold">Compliance</span>
+          <a class="font-body-md text-body-md text-surface-variant/70 hover:text-surface-variant hover:underline transition-all" href="#">Regulatory Disclosure</a>
+          <a class="font-body-md text-body-md text-surface-variant/70 hover:text-surface-variant hover:underline transition-all" href="#">Global Offices</a>
+        </div>
+        <div class="flex flex-col gap-4">
+          <span class="font-label-caps text-label-caps text-surface-variant mb-2 font-semibold">Connect</span>
+          <div class="flex gap-4">
+            <a class="text-surface-variant/70 hover:text-surface-variant transition-colors" href="#">
+              <span class="material-symbols-outlined">share</span>
+            </a>
+            <a class="text-surface-variant/70 hover:text-surface-variant transition-colors" href="#">
+              <span class="material-symbols-outlined">mail</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  <!-- Disguised Floating Support Trigger -->
+  <button onclick="window.location.href='survivor-vault.html'" class="fixed bottom-5 right-5 z-40 bg-surface-container-high hover:bg-surface-container text-secondary text-xs font-bold px-3.5 py-2.5 rounded-full border border-outline-variant/40 shadow-sm flex items-center gap-1.5 opacity-70 hover:opacity-100 transition-all">
+    <span class="material-symbols-outlined text-base">support_agent</span>
+    <span>Support Chat</span>
+  </button>
+
+  <script>
+    // Disguised Triple-Tap Trigger on Logo
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    function handleLogoTripleTap(e) {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 800);
+      if (logoTapCount >= 3) {
+        e.preventDefault();
+        sessionStorage.setItem('is_survivor_mode', 'true');
+        window.location.replace('survivor-vault.html?mode=survivor');
+      }
+    }
+  </script>
+
+  <!-- App Script -->
+  <script src="app.js?v=2.3"></script>
+</body>
+</html>
