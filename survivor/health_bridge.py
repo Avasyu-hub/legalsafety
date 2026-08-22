@@ -2,7 +2,7 @@ from fastapi import APIRouter, UploadFile, File, Form
 from .utils.security import decode_timeline_token
 from .utils.db import get_connection
 from .utils.nemotron import translate_medical_to_legal
-from utils.llm import ask_gemini_with_file
+from backend_utils.llm import ask_gemini_with_file
 import shutil
 import os
 

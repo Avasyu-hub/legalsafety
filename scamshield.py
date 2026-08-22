@@ -1,7 +1,7 @@
 import json
 from fastapi import APIRouter
 from pydantic import BaseModel
-from utils.llm import ask_gemini_text
+from backend_utils.llm import ask_gemini_text
 
 router = APIRouter()
 

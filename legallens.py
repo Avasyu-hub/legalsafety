@@ -2,7 +2,7 @@ import os
 import shutil
 import json
 from fastapi import APIRouter, UploadFile, File
-from utils.llm import ask_gemini_with_file
+from backend_utils.llm import ask_gemini_with_file
 
 router = APIRouter()
 

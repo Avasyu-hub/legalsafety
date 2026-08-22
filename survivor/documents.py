@@ -3,7 +3,7 @@ from .utils.security import decode_timeline_token, strip_exif
 from .utils.storage import upload_encrypted_file
 from .utils.db import get_connection
 from .utils.legal_map import translate_medical_to_legal
-from utils.llm import ask_gemini_with_file
+from backend_utils.llm import ask_gemini_with_file
 import tempfile
 import os
 
