@@ -1,17 +1,25 @@
+import os
 import jwt
 import uuid
 import datetime
 from cryptography.fernet import Fernet
 from PIL import Image
 import io
+from dotenv import load_dotenv
 
-# --- Config (temporary secret keys for hackathon use) ---
-JWT_SECRET = "hackathon-super-secret-key-change-later"
+load_dotenv()
+
+JWT_SECRET = os.getenv("JWT_SECRET")
+if not JWT_SECRET:
+    raise RuntimeError("JWT_SECRET environment variable is required but not set. Set it in .env file.")
+
 JWT_ALGORITHM = "HS256"
 
-# Generate once and reuse — for a real app this would be stored securely
-ENCRYPTION_KEY = Fernet.generate_key()
-fernet = Fernet(ENCRYPTION_KEY)
+ENCRYPTION_KEY = os.getenv("ENCRYPTION_KEY")
+if not ENCRYPTION_KEY:
+    raise RuntimeError("ENCRYPTION_KEY environment variable is required but not set. Set it in .env file.")
+
+fernet = Fernet(ENCRYPTION_KEY.encode())
 
 
 def create_timeline_token():
