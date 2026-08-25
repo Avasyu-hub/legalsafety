@@ -5,6 +5,7 @@ from .utils.nemotron import translate_medical_to_legal
 from backend_utils.llm import ask_gemini_with_file
 import shutil
 import os
+import uuid
 
 router = APIRouter()
 
@@ -23,7 +24,8 @@ async def health_bridge_intake(
     """
     timeline_id = decode_timeline_token(token)
 
-    temp_path = f"temp_{file.filename}"
+    ext = os.path.splitext(file.filename)[1]
+    temp_path = f"temp_{uuid.uuid4().hex}{ext}"
     with open(temp_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
