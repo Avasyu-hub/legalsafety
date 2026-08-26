@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from pathlib import Path
 from api.provenance import router as provenance_router
 from api.court_simulator import router as court_simulator_router
@@ -60,6 +61,31 @@ app.mount("/audio", StaticFiles(directory="./audio_cache"), name="audio")
 @app.get("/health")
 async def health_check():
     return {"status": "healthy"}
+
+FRONTEND_FILES = [
+    "index.html", "features.html", "legal-dna.html", "justice-router.html",
+    "court-simulator.html", "roi-calculator.html", "evidence-vault.html",
+    "survivor-vault.html", "know-your-rights.html", "legallens.html",
+    "scamshield.html", "gov-portals.html", "dashboard.html",
+    "describe-problem.html", "court-session.html", "advocate.html",
+    "app.js", "style.css"
+]
+
+for fname in FRONTEND_FILES:
+    @app.get(f"/{fname}")
+    async def serve_file(fname=fname):
+        if Path(fname).is_file():
+            return FileResponse(fname)
+        from fastapi import HTTPException
+        raise HTTPException(status_code=404, detail="Not Found")
+
+@app.get("/")
+async def serve_index():
+    if Path("index.html").is_file():
+        return FileResponse("index.html")
+    from fastapi import HTTPException
+    raise HTTPException(status_code=404, detail="Not Found")
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host=settings.host, port=settings.port)
