@@ -7,6 +7,7 @@ from pathlib import Path
 from api.provenance import router as provenance_router
 from api.court_simulator import router as court_simulator_router
 from api.roi_calculator import router as roi_calculator_router
+from app.routers.evidence_vault import router as evidence_vault_router
 from legallens import router as legallens_router
 from scamshield import router as scamshield_router
 from survivor.session import router as survivor_router
@@ -67,6 +68,7 @@ app.include_router(rights_radar_router)
 app.include_router(justice_router_router)
 app.include_router(case_execution_router)
 app.include_router(case_workflow_router)
+app.include_router(evidence_vault_router)
 app.mount("/audio", StaticFiles(directory="./audio_cache"), name="audio")
 app.mount("/court-scenes", StaticFiles(directory="./court-scenes"), name="court-scenes")
 @app.get("/health")

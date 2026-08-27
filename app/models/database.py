@@ -69,3 +69,34 @@ class Case(Base):
             "status": self.status,
             "status_history": self.status_history,
         }
+
+
+class Evidence(Base):
+    """Evidence document uploaded for a case."""
+    __tablename__ = "evidence"
+
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    case_id = Column(String(36), nullable=False, index=True)
+    filename = Column(String(255), nullable=False)
+    original_filename = Column(String(255), nullable=False)
+    file_path = Column(String(512), nullable=False)
+    file_size = Column(Float, nullable=False)
+    mime_type = Column(String(100), nullable=False)
+    extracted_text = Column(Text, nullable=True)
+    extracted_summary = Column(Text, nullable=True)
+    uploaded_at = Column(DateTime, default=utc_now, nullable=False)
+    claim_type = Column(String(50), nullable=True)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "evidenceId": self.id,
+            "caseId": self.case_id,
+            "filename": self.filename,
+            "originalFilename": self.original_filename,
+            "fileSize": self.file_size,
+            "mimeType": self.mime_type,
+            "extractedText": self.extracted_text,
+            "extractedSummary": self.extracted_summary,
+            "uploadedAt": self.uploaded_at.isoformat() if self.uploaded_at else None,
+            "claimType": self.claim_type,
+        }

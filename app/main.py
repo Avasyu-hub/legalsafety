@@ -15,6 +15,7 @@ from app.routers.features import (
     survivor_router,
 )
 from app.routers.roi_calculator import router as roi_calculator_router
+from app.routers.evidence_vault import router as evidence_vault_router
 from app.services.database import init_db
 
 app = FastAPI(title="JurisPath Legal Intelligence & Safety API", version="1.0.0")
@@ -40,6 +41,7 @@ app.include_router(scamshield_router)
 app.include_router(advocate_connect_router)
 app.include_router(survivor_router)
 app.include_router(roi_calculator_router)
+app.include_router(evidence_vault_router)
 
 init_db()
 

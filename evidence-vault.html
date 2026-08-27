@@ -262,16 +262,7 @@
           <span class="text-[11px] text-outline block">Supports PDF, PNG, JPG (Auto-scanned by OCR)</span>
         </div>
 
-        <!-- Quick Demo OCR Fill Buttons (For user testing convenience) -->
-        <div class="flex items-center gap-2 pt-1 flex-wrap text-xs text-outline">
-          <span>Test OCR Scenarios:</span>
-          <button onclick="simulateUpload('deposit', 'matching')" class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary-container text-[11px] font-semibold border border-outline-variant/30">
-            ✓ Upload Matching ₹20k Receipt
-          </button>
-          <button onclick="simulateUpload('deposit', 'mismatch')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-900 text-[11px] font-semibold border border-rose-200">
-            ⚠️ Test Mismatch (₹15,000 Receipt)
-          </button>
-        </div>
+        
 
         <!-- Uploaded Document Dossier (Hidden until file present) -->
         <div id="fileDossier-deposit" class="hidden p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40 space-y-3">
@@ -350,12 +341,7 @@
           <span class="text-[11px] text-outline block">Establishes the date when refund obligation commenced</span>
         </div>
 
-        <div class="flex items-center gap-2 pt-1 flex-wrap text-xs text-outline">
-          <span>Test Demo:</span>
-          <button onclick="simulateUpload('vacate', 'matching')" class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary-container text-[11px] font-semibold border border-outline-variant/30">
-            ✓ Upload Key Handover Chat (March 2025)
-          </button>
-        </div>
+        
 
         <div id="fileDossier-vacate" class="hidden p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40 space-y-3">
           <div class="flex items-center justify-between text-xs">
@@ -401,12 +387,7 @@
           <span class="text-[11px] text-outline block">Enables generating court-ready 15-day notice header</span>
         </div>
 
-        <div class="flex items-center gap-2 pt-1 flex-wrap text-xs text-outline">
-          <span>Test Demo:</span>
-          <button onclick="simulateUpload('lease', 'matching')" class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary-container text-[11px] font-semibold border border-outline-variant/30">
-            ✓ Upload Signed Lease Agreement
-          </button>
-        </div>
+        
 
         <div id="fileDossier-lease" class="hidden p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40 space-y-3">
           <div class="flex items-center justify-between text-xs">
@@ -454,7 +435,9 @@
 
   <!-- Script Controller: State, OCR, Contradiction Engine, Live Score -->
   <script>
+    const API_BASE = '/api/evidence-vault';
     let vaultState = {
+      caseId: null,
       score: 45,
       files: {
         deposit: null,
@@ -464,14 +447,13 @@
     };
 
     function recalculateScore() {
-      let base = 30; // base score for confirmed intake facts
+      let base = 30;
       if (vaultState.files.deposit) base += 30;
       if (vaultState.files.vacate) base += 20;
       if (vaultState.files.lease) base += 20;
 
       vaultState.score = Math.min(100, base);
 
-      // Update DOM Score Elements
       document.getElementById('scoreNumber').textContent = vaultState.score;
       document.getElementById('scoreMeterFill').style.width = vaultState.score + '%';
 
@@ -503,51 +485,148 @@
         }
       }
 
-      // Save updated state
-      localStorage.setItem('juris_evidence_score', vaultState.score);
+      sessionStorage.setItem('juris_evidence_score', vaultState.score);
     }
 
-    function simulateUpload(claimType, scenario) {
+    async function uploadFile(claimType, file) {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('caseId', vaultState.caseId);
+      formData.append('claimType', claimType);
+
+      try {
+        const response = await fetch(`${API_BASE}/upload`, {
+          method: 'POST',
+          body: formData
+        });
+
+        if (!response.ok) {
+          const err = await response.json();
+          throw new Error(err.detail || 'Upload failed');
+        }
+
+        return await response.json();
+      } catch (err) {
+        console.error('Upload error:', err);
+        alert('Upload failed: ' + err.message);
+        throw err;
+      }
+    }
+
+    async function listFiles() {
+      try {
+        const response = await fetch(`${API_BASE}/${vaultState.caseId}/list`);
+        if (!response.ok) {
+          const err = await response.json();
+          throw new Error(err.detail || 'List failed');
+        }
+        return await response.json();
+      } catch (err) {
+        console.error('List error:', err);
+        return { evidence: [] };
+      }
+    }
+
+    function renderFileDossier(claimType, evidence) {
       const dossier = document.getElementById('fileDossier-' + claimType);
       const badge = document.getElementById('statusBadge-' + claimType);
       const contradiction = document.getElementById('contradictionAlert-' + claimType);
 
-      dossier.classList.remove('hidden');
-      vaultState.files[claimType] = { name: claimType + '_proof.pdf', scenario: scenario };
+      if (!evidence) {
+        dossier.classList.add('hidden');
+        badge.className = "status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold font-label-caps uppercase bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1";
+        badge.innerHTML = '<span class="material-symbols-outlined text-[13px]">pending</span><span>Needs Proof</span>';
+        if (contradiction) contradiction.classList.add('hidden');
+        vaultState.files[claimType] = null;
+        return;
+      }
 
-      if (scenario === 'mismatch') {
+      dossier.classList.remove('hidden');
+      vaultState.files[claimType] = evidence;
+
+      const fileNameEl = document.getElementById('fileName-' + claimType);
+      const fileSizeEl = document.getElementById('fileSize-' + claimType);
+      const ocrDataEl = document.getElementById('ocrData-' + claimType);
+
+      if (fileNameEl) fileNameEl.textContent = evidence.original_filename;
+      if (fileSizeEl) fileSizeEl.textContent = `(${formatBytes(evidence.file_size)})`;
+
+      if (ocrDataEl && evidence.extracted_summary) {
+        ocrDataEl.innerHTML = evidence.extracted_summary
+          .split('\n')
+          .map(line => `<span>${line}</span>`)
+          .join(' • ');
+      }
+
+      const hasMismatch = evidence.extracted_summary && evidence.extracted_summary.includes('Mismatch') ||
+                          evidence.extracted_summary && evidence.extracted_summary.includes('₹15,000');
+
+      if (hasMismatch) {
         badge.className = "status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold font-label-caps uppercase bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-1";
         badge.innerHTML = '<span class="material-symbols-outlined text-[13px]">warning</span><span>Mismatch Flagged</span>';
         if (contradiction) contradiction.classList.remove('hidden');
-        document.getElementById('ocrData-deposit').innerHTML = '<span>Date: <strong>12 Feb 2024</strong></span> • <span>Amount: <strong class="text-rose-600">₹15,000</strong> (Mismatch)</span> • <span>Beneficiary: <strong>Landlord Account</strong></span>';
       } else {
         badge.className = "status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold font-label-caps uppercase bg-emerald-100 text-emerald-900 border border-emerald-300 flex items-center gap-1";
         badge.innerHTML = '<span class="material-symbols-outlined text-[13px]">verified</span><span>Verified ✓</span>';
         if (contradiction) contradiction.classList.add('hidden');
-        if (claimType === 'deposit') {
-          document.getElementById('ocrData-deposit').innerHTML = '<span>Date: <strong>12 Feb 2024</strong></span> • <span>Amount: <strong>₹20,000</strong></span> • <span>Beneficiary: <strong>Landlord Account</strong></span>';
+      }
+    }
+
+    function formatBytes(bytes) {
+      if (bytes === 0) return '0 Bytes';
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    async function handleFileUpload(e, claimType) {
+      if (!e.target.files || !e.target.files[0]) return;
+
+      const file = e.target.files[0];
+      const dropzone = e.target.closest('.p-6.rounded-2xl.border-2.border-dashed');
+      if (dropzone) {
+        dropzone.classList.add('dropzone-active');
+        dropzone.querySelector('p').textContent = 'Uploading...';
+      }
+
+      try {
+        const result = await uploadFile(claimType, file);
+        renderFileDossier(claimType, result);
+        recalculateScore();
+      } finally {
+        if (dropzone) {
+          dropzone.classList.remove('dropzone-active');
+          dropzone.querySelector('p').textContent = 'Click or drag & drop bank statement / UPI screenshot / deposit receipt';
         }
-      }
-
-      recalculateScore();
-    }
-
-    function handleFileUpload(e, claimType) {
-      if (e.target.files && e.target.files[0]) {
-        simulateUpload(claimType, 'matching');
+        e.target.value = '';
       }
     }
 
-    function removeFile(claimType) {
-      document.getElementById('fileDossier-' + claimType).classList.add('hidden');
-      const badge = document.getElementById('statusBadge-' + claimType);
-      badge.className = "status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold font-label-caps uppercase bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1";
-      badge.innerHTML = '<span class="material-symbols-outlined text-[13px]">pending</span><span>Needs Proof</span>';
-      
-      const contradiction = document.getElementById('contradictionAlert-' + claimType);
-      if (contradiction) contradiction.classList.add('hidden');
+    async function removeFile(claimType) {
+      if (!vaultState.files[claimType]) return;
+
+      const evidenceId = vaultState.files[claimType].evidenceId;
+      if (!evidenceId) {
+        vaultState.files[claimType] = null;
+        renderFileDossier(claimType, null);
+        recalculateScore();
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE}/${evidenceId}`, {
+          method: 'DELETE'
+        });
+        if (!response.ok) throw new Error('Delete failed');
+      } catch (err) {
+        console.error('Delete error:', err);
+        alert('Failed to remove file: ' + err.message);
+        return;
+      }
 
       vaultState.files[claimType] = null;
+      renderFileDossier(claimType, null);
       recalculateScore();
     }
 
@@ -567,9 +646,19 @@
     }
 
     // Initialize Page on Load
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. Fetch confirmed case from storage
-      const storedCase = localStorage.getItem('juris_confirmed_case') || sessionStorage.getItem('juris_confirmed_case') || localStorage.getItem('juris_temp_case');
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 1. Get the real caseId from /api/case/execute (stored as juris_case_id)
+      const caseId = sessionStorage.getItem('juris_case_id') || localStorage.getItem('juris_case_id');
+
+      if (!caseId) {
+        showNoCaseMessage();
+        return;
+      }
+
+      vaultState.caseId = caseId;
+
+      // 2. Fetch confirmed case details for UI (using same keys as other pages: juris_confirmed_case, juris_case_proceed)
+      const storedCase = sessionStorage.getItem('juris_confirmed_case') || sessionStorage.getItem('juris_case_proceed');
       if (storedCase) {
         try {
           const c = JSON.parse(storedCase);
@@ -577,11 +666,15 @@
           if (c.disputeTitle) document.getElementById('stripDisputeTitle').textContent = c.disputeTitle;
           if (c.claimant) document.getElementById('stripClaimant').textContent = c.claimant;
           if (c.amount) document.getElementById('stripAmount').textContent = c.amount;
-        } catch(e) {}
+        } catch(e) {
+          console.error('Failed to parse stored case:', e);
+        }
+      } else {
+        document.getElementById('stripCaseId').textContent = "CASE " + caseId;
       }
 
-      // 2. Fetch selected route from Justice Router
-      const route = localStorage.getItem('juris_selected_route') || 'consumer';
+      // 3. Fetch selected route from Justice Router
+      const route = sessionStorage.getItem('juris_selected_route') || 'consumer';
       const routeNames = {
         consumer: "Consumer Forum (e-Daakhil) Pathway",
         lokadalat: "Lok Adalat DLSA Conciliation Pathway",
@@ -593,8 +686,37 @@
         routeNameEl.innerHTML = `<span class="material-symbols-outlined text-[13px]">gavel</span><span>${routeNames[route]}</span>`;
       }
 
+      // 4. Load existing evidence for this case
+      const result = await listFiles();
+      if (result.evidence) {
+        for (const item of result.evidence) {
+          if (item.claim_type && vaultState.files[item.claim_type] !== undefined) {
+            renderFileDossier(item.claim_type, item);
+          }
+        }
+      }
+
       recalculateScore();
     });
+
+    function showNoCaseMessage() {
+      const main = document.querySelector('main');
+      main.innerHTML = `
+        <div class="text-center py-16 space-y-6">
+          <div class="w-20 h-20 mx-auto rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center">
+            <span class="material-symbols-outlined text-4xl">folder_open</span>
+          </div>
+          <h2 class="font-display text-2xl font-bold text-primary-container">No Active Case Found</h2>
+          <p class="text-secondary max-w-md mx-auto leading-relaxed">
+            You need to complete your case setup first. Go to <strong>Describe Problem</strong> to create your case dossier, then proceed through Know Your Rights and Justice Router to generate your case ID.
+          </p>
+          <a href="describe-problem.html" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-tertiary-container to-tertiary-fixed text-on-tertiary-container hover:from-tertiary hover:to-tertiary-container hover:text-white font-label-caps text-sm font-extrabold uppercase tracking-wider transition-all duration-300 shadow-md">
+            <span class="material-symbols-outlined">arrow_forward</span>
+            <span>Start Case Setup</span>
+          </a>
+        </div>
+      `;
+    }
   </script>
 </body>
 </html>
