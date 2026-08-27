@@ -10,3 +10,8 @@ __pycache__/
 backend/venv/
 backend/__pycache__/
 backend/utils/__pycache__/
+survivor/secure_storage/
+evidence_uploads/
+sent_case_files/
+server.log
+server_err.log
