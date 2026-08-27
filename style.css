@@ -352,3 +352,36 @@ body:not(.loading-state) .preloader {
   background-color: #fdf9ef;
   z-index: 30;
 }
+
+/* ===================================================================
+   COURT SIMULATOR - SCENE BACKGROUNDS
+   =================================================================== */
+#court-scene-bg {
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.4s ease;
+}
+
+#court-scene-bg.consumer {
+  background-image: url('court-scenes/consumer-court.svg');
+}
+
+#court-scene-bg.criminal {
+  background-image: url('court-scenes/criminal-court.svg');
+}
+
+#court-scene-bg.civil {
+  background-image: url('court-scenes/civil-court.svg');
+}
+
+#court-scene-bg.family {
+  background-image: url('court-scenes/family-court.svg');
+}
+
+#court-scene-bg.property {
+  background-image: url('court-scenes/property-court.svg');
+}
+
+#court-scene-bg.default {
+  background-image: url('court-scenes/consumer-court.svg');
+}

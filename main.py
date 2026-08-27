@@ -22,6 +22,11 @@ from services.nemotron import nemotron_client
 from services.llm import openrouter_client
 from services.tts import sarvam_tts_client
 from database import init_db
+from app.routers.legal_dna import router as legal_dna_router
+from app.routers.rights_radar import router as rights_radar_router
+from app.routers.justice_router import router as justice_router_router
+from app.routers.case_execution import router as case_execution_router
+from app.routers.case import router as case_workflow_router
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()
@@ -57,7 +62,13 @@ app.include_router(resolve_router, prefix="/api/v1/survivor", tags=["Survivor - 
 app.include_router(vault_router, prefix="/api/v1/survivor", tags=["Survivor - Vault"])
 app.include_router(health_bridge_router, prefix="/api/v1/survivor", tags=["Survivor - Health Bridge"])
 app.include_router(advocate_connect_router, prefix="/api/v1/advocate-connect", tags=["Advocate Connect"])
+app.include_router(legal_dna_router)
+app.include_router(rights_radar_router)
+app.include_router(justice_router_router)
+app.include_router(case_execution_router)
+app.include_router(case_workflow_router)
 app.mount("/audio", StaticFiles(directory="./audio_cache"), name="audio")
+app.mount("/court-scenes", StaticFiles(directory="./court-scenes"), name="court-scenes")
 @app.get("/health")
 async def health_check():
     return {"status": "healthy"}

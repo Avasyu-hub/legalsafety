@@ -1,0 +1,26 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" fill="#fdf9ef"/>
+  <rect x="0" y="0" width="1200" height="500" fill="#eef0ec"/>
+  <rect x="0" y="480" width="1200" height="20" fill="#dde1d8"/>
+  <rect x="80" y="60" width="1040" height="380" fill="#22303c"/>
+  <rect x="110" y="90" width="980" height="320" fill="#2e3f4d"/>
+  <g opacity="0.5">
+    <rect x="160" y="120" width="70" height="260" fill="#22303c"/>
+    <rect x="320" y="120" width="70" height="260" fill="#22303c"/>
+    <rect x="480" y="120" width="70" height="260" fill="#22303c"/>
+    <rect x="640" y="120" width="70" height="260" fill="#22303c"/>
+    <rect x="800" y="120" width="70" height="260" fill="#22303c"/>
+    <rect x="960" y="120" width="70" height="260" fill="#22303c"/>
+  </g>
+  <rect x="500" y="480" width="200" height="150" rx="6" fill="#3c2a1a"/>
+  <rect x="470" y="460" width="260" height="30" rx="4" fill="#4a3420"/>
+  <circle cx="600" cy="470" r="10" fill="#557a6a"/>
+  <g fill="#8a9488">
+    <rect x="220" y="600" width="140" height="90" rx="4"/>
+    <rect x="400" y="600" width="140" height="90" rx="4"/>
+    <rect x="760" y="600" width="140" height="90" rx="4"/>
+    <rect x="940" y="600" width="140" height="90" rx="4"/>
+  </g>
+  <rect x="0" y="720" width="1200" height="80" fill="#dde1d8"/>
+  <text x="600" y="60" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="600" fill="#22303c">Civil Court</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" fill="#fdf9ef"/>
+  <rect x="0" y="0" width="1200" height="500" fill="#efe4d4"/>
+  <rect x="0" y="480" width="1200" height="20" fill="#ded0b0"/>
+  <rect x="80" y="60" width="1040" height="380" fill="#1c1c16"/>
+  <rect x="110" y="90" width="980" height="320" fill="#26241c"/>
+  <g opacity="0.5">
+    <rect x="160" y="120" width="70" height="260" fill="#1c1c16"/>
+    <rect x="320" y="120" width="70" height="260" fill="#1c1c16"/>
+    <rect x="480" y="120" width="70" height="260" fill="#1c1c16"/>
+    <rect x="640" y="120" width="70" height="260" fill="#1c1c16"/>
+    <rect x="800" y="120" width="70" height="260" fill="#1c1c16"/>
+    <rect x="960" y="120" width="70" height="260" fill="#1c1c16"/>
+  </g>
+  <rect x="500" y="480" width="200" height="150" rx="6" fill="#3c2a1a"/>
+  <rect x="470" y="460" width="260" height="30" rx="4" fill="#4a3420"/>
+  <circle cx="600" cy="470" r="10" fill="#b45309"/>
+  <rect x="330" y="560" width="150" height="130" rx="4" fill="#6b6455"/>
+  <rect x="720" y="560" width="150" height="130" rx="4" fill="#6b6455"/>
+  <g fill="#8a7a5c">
+    <rect x="150" y="600" width="120" height="90" rx="4"/>
+    <rect x="930" y="600" width="120" height="90" rx="4"/>
+  </g>
+  <rect x="0" y="720" width="1200" height="80" fill="#ded0b0"/>
+  <text x="600" y="60" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="600" fill="#1c1c16">Criminal Court</text>
+</svg>
