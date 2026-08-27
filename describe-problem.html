@@ -695,7 +695,7 @@
         }
 
         const data = await response.json();
-        extractedCaseData = data.extractedCase;
+        extractedCaseData = data;
         missingDataQuestions = data.missingData || [];
 
         // Update pipeline steps
@@ -746,18 +746,8 @@
         const div = document.createElement('div');
         div.className = 'p-3 bg-white/80 rounded-lg border border-amber-200 space-y-2';
         div.innerHTML = `
-          <label class="font-medium text-primary-container text-xs block">${index + 1}. ${q.question}</label>
-          <div class="space-y-1" id="missingDataAnswers_${index}">
-            ${q.options.map((opt, optIndex) => `
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="radio" name="missingData_${index}" value="${opt.value}" class="w-4 h-4 text-tertiary border-tertiary-brass focus:ring-tertiary" ${optIndex === 0 ? 'checked' : ''}>
-                <span class="text-xs text-secondary">${opt.label}</span>
-              </label>
-            `).join('')}
-            ${q.type === 'text' ? `
-              <input type="text" name="missingData_${index}" placeholder="${q.placeholder || 'Enter details...'}" class="w-full px-3 py-2 text-xs border border-outline-variant/40 rounded-lg focus:border-tertiary focus:outline-none bg-white">
-            ` : ''}
-          </div>
+          <label class="font-medium text-primary-container text-xs block">${index + 1}. ${q}</label>
+          <input type="text" name="missingData_${index}" placeholder="Enter details..." class="w-full px-3 py-2 text-xs border border-outline-variant/40 rounded-lg focus:border-tertiary focus:outline-none bg-white" data-missing-key="${q}">
         `;
         container.appendChild(div);
       });
@@ -765,13 +755,12 @@
 
     function getMissingDataAnswers() {
       const answers = {};
-      missingDataQuestions.forEach((q, index) => {
-        const radios = document.querySelectorAll(`input[name="missingData_${index}"]:checked`);
-        const textInput = document.querySelector(`input[name="missingData_${index}"][type="text"]`);
-        if (radios.length > 0) {
-          answers[q.key] = radios[0].value;
-        } else if (textInput && textInput.value.trim()) {
-          answers[q.key] = textInput.value.trim();
+      const inputs = document.querySelectorAll('#missingDataQuestions input[type="text"]');
+      inputs.forEach(input => {
+        const key = input.dataset.missingKey;
+        const value = input.value.trim();
+        if (key && value) {
+          answers[key] = value;
         }
       });
       return answers;
@@ -786,11 +775,13 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       try {
-        // Call /api/legal-dna/confirm
+        // Call /api/legal-dna/confirm - spread case fields flat, use "answers" key
+        const payload = { ...extractedCaseData, answers };
+        
         const response = await fetch('/api/legal-dna/confirm', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ extractedCase: extractedCaseData, missingDataAnswers: answers })
+          body: JSON.stringify(payload)
         });
 
         if (!response.ok) {

@@ -8,7 +8,60 @@ from dotenv import load_dotenv
 from fastapi import HTTPException, status
 from pydantic import ValidationError
 
-from app.models.legal_dna import LegalDNAResponse
+from app.models.legal_dna import LegalDNAResponse, KeyEvent
+
+
+LEGAL_DNA_FIELDS = {
+    "disputetype": "disputeType",
+    "disputetypeconfidence": "disputeTypeConfidence",
+    "claimant": "claimant",
+    "claimantconfidence": "claimantConfidence",
+    "respondent": "respondent",
+    "respondentconfidence": "respondentConfidence",
+    "amount": "amount",
+    "amountconfidence": "amountConfidence",
+    "keyevents": "keyEvents",
+    "currentstatus": "currentStatus",
+    "currentstatusconfidence": "currentStatusConfidence",
+    "missingdata": "missingData",
+    "detectedlanguage": "detectedLanguage",
+    "transcribedtext": "transcribedText",
+}
+
+KEY_EVENT_FIELDS = {
+    "date": "date",
+    "description": "description",
+    "confidence": "confidence",
+}
+
+
+def _normalize_legal_dna_keys(data: dict) -> dict:
+    """Normalize LLM JSON keys to expected camelCase, case-insensitively."""
+    normalized = {}
+    for key, value in data.items():
+        lower_key = key.lower()
+        if lower_key in LEGAL_DNA_FIELDS:
+            normalized_key = LEGAL_DNA_FIELDS[lower_key]
+        else:
+            normalized_key = key
+        if normalized_key == "keyEvents" and isinstance(value, list):
+            normalized[normalized_key] = [
+                _normalize_key_event_keys(event) if isinstance(event, dict) else event
+                for event in value
+            ]
+        else:
+            normalized[normalized_key] = value
+    return normalized
+
+
+def _normalize_key_event_keys(event: dict) -> dict:
+    """Normalize KeyEvent keys to expected camelCase, case-insensitively."""
+    normalized = {}
+    for key, value in event.items():
+        lower_key = key.lower()
+        normalized_key = KEY_EVENT_FIELDS.get(lower_key, key)
+        normalized[normalized_key] = value
+    return normalized
 
 OPENROUTER_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
 OPENROUTER_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free"
@@ -114,17 +167,26 @@ async def _post_to_openrouter(
 async def generate_legal_dna(system_prompt: str, user_prompt: str) -> LegalDNAResponse:
     """Request one JSON-only Legal DNA response and validate its complete schema."""
     print(f"[openrouter] generate_legal_dna invoked (model={OPENROUTER_MODEL})")
+    content = ""
     try:
         content = await _post_to_openrouter(system_prompt, user_prompt, x_title="Nyaya360 Legal DNA")
-        result = LegalDNAResponse.model_validate_json(content)
+        print(f"[openrouter] raw model response received ({len(content)} chars):\n{content}")
+        parsed = json.loads(content)
+        normalized = _normalize_legal_dna_keys(parsed)
+        result = LegalDNAResponse.model_validate(normalized)
         print("[openrouter] response JSON validated against LegalDNAResponse")
         return result
     except (ValueError, ValidationError, json.JSONDecodeError) as exc:
-        print(f"[openrouter] invalid model JSON: {type(exc).__name__}")
+        print(f"[openrouter] invalid model JSON: {type(exc).__name__}: {exc}")
+        print(f"[openrouter] raw model response:\n{content}")
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
             detail="OpenRouter returned invalid Legal DNA JSON; please try again",
         ) from exc
+    except Exception as exc:
+        print(f"[openrouter] UNEXPECTED ERROR during validation: {type(exc).__name__}: {exc}")
+        print(f"[openrouter] raw model response:\n{content}")
+        raise
 
 
 async def generate_procedure_steps(system_prompt: str, user_prompt: str) -> list[dict]:
@@ -143,14 +205,16 @@ async def generate_procedure_steps(system_prompt: str, user_prompt: str) -> list
         if isinstance(parsed, list):
             return parsed
         if isinstance(parsed, dict):
-            # Accept {"steps": [...]} or {"procedureSteps": [...]}
-            for key in ("steps", "procedureSteps", "procedure_steps"):
-                if key in parsed and isinstance(parsed[key], list):
-                    return parsed[key]
+            # Accept various key names case-insensitively
+            lower_parsed = {k.lower(): v for k, v in parsed.items()}
+            for key in ("steps", "proceduresteps", "procedure_steps"):
+                if key in lower_parsed and isinstance(lower_parsed[key], list):
+                    return lower_parsed[key]
         print("[openrouter] generate_procedure_steps: unexpected shape, returning empty")
         return []
     except (ValueError, json.JSONDecodeError) as exc:
         print(f"[openrouter] generate_procedure_steps JSON error: {type(exc).__name__}")
+        print(f"[openrouter] raw model response:\n{content}")
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
             detail="OpenRouter returned invalid procedure steps JSON; please try again",
