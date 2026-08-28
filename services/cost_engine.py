@@ -169,9 +169,14 @@ class CostBenefitEngine:
     def _should_suppress_civil_court(self, claim_value: float) -> bool:
         return claim_value < self.small_claim_threshold
 
+    def _should_suppress_lok_adalat(self, claim_value: float) -> bool:
+        return claim_value > self.large_claim_threshold
+
     def _get_suppression_note(self, route: RouteConfig, claim_value: float) -> str:
         if route.route_id == "civil_court" and self._should_suppress_civil_court(claim_value):
             return f" [NOT RECOMMENDED for claims under ₹{self.small_claim_threshold:,}: court fees and advocate costs typically exceed recovery amount. Consider Lok Adalat instead.]"
+        if route.route_id == "lok_adalat" and self._should_suppress_lok_adalat(claim_value):
+            return f" [NOT RECOMMENDED for claims above ₹{self.large_claim_threshold:,}: Lok Adalat is designed for small, straightforward claims. Consider Civil Court or Consumer Forum instead.]"
         return ""
 
     def analyze(self, request: ROIAnalyzeRequest, document_fees: Optional[dict] = None) -> list[RouteAnalysis]:
@@ -180,6 +185,10 @@ class CostBenefitEngine:
 
         for route in self.routes.values():
             if not self._is_route_applicable(route, request.disputeType):
+                continue
+
+            # Suppress Lok Adalat for claims above large_claim_threshold
+            if route.route_id == "lok_adalat" and self._should_suppress_lok_adalat(request.claimValue):
                 continue
 
             cost_source = CostSource.ESTIMATED
