@@ -2,9 +2,35 @@ import json
 from typing import Optional
 
 import httpx
+from fastapi import HTTPException, status
 from pydantic import BaseModel
 
 from config import settings
+
+
+def _content_from_response(body: dict) -> str:
+    """Extract content from OpenRouter response with proper validation."""
+    try:
+        content = body["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail=f"OpenRouter returned an unexpected response shape: {body}",
+        ) from exc
+    if not isinstance(content, str) or not content.strip():
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="OpenRouter returned an empty model response",
+        )
+    content = content.strip()
+    if content.startswith("```") and content.endswith("```"):
+        content = content.split("\n", 1)[-1].rsplit("```", 1)[0].strip()
+    return content
+
+
+def _normalize_json_keys(data: dict) -> dict:
+    """Normalize JSON keys case-insensitively for LLM structured responses."""
+    return {k.lower(): v for k, v in data.items()}
 
 
 class LLMMessage(BaseModel):
@@ -38,7 +64,10 @@ class OpenRouterClient:
         response_format: Optional[dict] = None,
     ) -> str:
         if not self.api_key:
-            raise ValueError("OPENROUTER_API_KEY not configured")
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="OPENROUTER_API_KEY is not configured",
+            )
 
         payload = {
             "model": self.model,
@@ -56,14 +85,41 @@ class OpenRouterClient:
             "X-Title": "Nyaya360 Court Simulator",
         }
 
-        response = await self._client.post(
-            f"{self.base_url}/chat/completions",
-            json=payload,
-            headers=headers,
-        )
-        response.raise_for_status()
-        data = response.json()
-        return data["choices"][0]["message"]["content"]
+        try:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(self.timeout, connect=15.0)) as client:
+                response = await client.post(
+                    f"{self.base_url}/chat/completions",
+                    json=payload,
+                    headers=headers,
+                )
+        except httpx.TimeoutException as exc:
+            raise HTTPException(
+                status_code=status.HTTP_504_GATEWAY_TIMEOUT,
+                detail="OpenRouter request timed out; please try again",
+            ) from exc
+        except httpx.HTTPError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail="Could not reach OpenRouter",
+            ) from exc
+
+        if response.status_code == status.HTTP_429_TOO_MANY_REQUESTS:
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail="OpenRouter free-tier rate limit reached; please try again later",
+            )
+        if response.status_code in {status.HTTP_401_UNAUTHORIZED, status.HTTP_403_FORBIDDEN}:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="OpenRouter API key was rejected or is unavailable",
+            )
+        if response.status_code >= 400:
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail="OpenRouter could not complete the request",
+            )
+
+        return _content_from_response(response.json())
 
     async def close(self):
         await self._client.aclose()
@@ -376,7 +432,8 @@ async def generate_feedback_report(
         max_tokens=1000,
         response_format={"type": "json_object"},
     )
-    return json.loads(response)
+    parsed = json.loads(response)
+    return _normalize_json_keys(parsed)
 
 
 async def generate_closing_mascot(
