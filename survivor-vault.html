@@ -84,9 +84,11 @@
   </button>
 
   <!-- ================================================================= -->
-  <!-- 1. DECOY HOME SCREEN (Fake Weather & News App) -->
+  <!-- 1. DECOY HOME SCREENS (4 Variants - Randomly Selected) -->
   <!-- ================================================================= -->
-  <div id="decoy-view" class="w-full min-h-screen pb-16 flex flex-col">
+
+  <!-- Variant 1: Weather & News (Original) -->
+  <div id="decoy-weather" class="decoy-variant w-full min-h-screen pb-16 flex flex-col">
     
     <!-- Fake Weather Header Nav -->
     <nav class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between sticky top-0 z-40">
@@ -166,6 +168,283 @@
 
     <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
       <p>National Meteorological Data Service • Auto-refreshed every 15 minutes</p>
+    </footer>
+  </div>
+
+  <!-- Variant 2: Recipe & Cooking Site -->
+  <div id="decoy-recipe" class="decoy-variant w-full min-h-screen pb-16 flex flex-col hidden">
+    
+    <!-- Fake Recipe Header Nav -->
+    <nav class="bg-amber-50 border-b border-amber-200 px-6 py-4 flex items-center justify-between sticky top-0 z-40">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-amber-600 text-2xl">restaurant</span>
+        <span class="font-bold text-amber-900 text-base font-headline">Home Kitchen Daily & Recipe Exchange</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs text-amber-700 font-medium">
+        <span class="hidden sm:inline">Seasonal Harvest • Week 34</span>
+        <span class="bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full text-[10px]">FRESH</span>
+      </div>
+    </nav>
+
+    <!-- Decoy Main Body -->
+    <main class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-8 space-y-6 flex-1">
+      
+      <!-- Featured Recipe Card (Disguised Trigger 1 embedded naturally) -->
+      <div class="bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 text-white rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-100 font-headline">Chef's Special • Vegetarian</span>
+            <h1 class="text-4xl sm:text-5xl font-extrabold mt-1 font-headline">Creamy Coconut Lentil Dal</h1>
+            <p class="text-xs sm:text-sm text-amber-100 mt-1">Prep: 15 min • Cook: 25 min • Serves 4 • 320 cal/serving</p>
+          </div>
+          <span class="material-symbols-outlined text-6xl text-amber-200">soup_kitchen</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 pt-4 border-t border-amber-400/40 text-center text-xs">
+          <div class="text-left"><span class="text-amber-200">Protein</span><strong class="block text-sm mt-0.5">18g</strong></div>
+          <div class="text-left"><span class="text-amber-200">Fiber</span><strong class="block text-sm mt-0.5">12g</strong></div>
+          <div class="text-left"><span class="text-amber-200">Carbs</span><strong class="block text-sm mt-0.5">42g</strong></div>
+          <div class="text-left"><span class="text-amber-200">Fat</span><strong class="block text-sm mt-0.5">8g</strong></div>
+        </div>
+
+        <!-- Disguised Trigger 1: "View step-by-step video & printable recipe card" -->
+        <div class="pt-2">
+          <button onclick="triggerDisguisedUploadFlow()" id="decoy-recipe-btn"
+            class="w-full bg-white/20 hover:bg-white/30 text-white text-xs sm:text-sm font-headline font-bold py-3 px-4 rounded-2xl flex items-center justify-center gap-2 backdrop-blur-sm transition border border-white/30">
+            <span class="material-symbols-outlined text-base">video_library</span>
+            <span>Watch Step-by-Step Video & Save Recipe Card</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Community Tips & Substitutions (Disguised Trigger 2 embedded naturally) -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline font-bold text-amber-900 text-lg">Kitchen Tips & Smart Swaps</h2>
+          <!-- Disguised Trigger 2: "Browse allergen-safe alternatives & pantry staples" -->
+          <button onclick="triggerDisguisedLawyerFlow()" id="decoy-tips-btn"
+            class="text-xs text-amber-700 hover:text-amber-900 font-bold font-headline underline">
+            Browse allergen-safe swaps & pantry staples
+          </button>
+        </div>
+
+        <div class="p-5 bg-white rounded-2xl border border-amber-200 shadow-sm space-y-1 hover:border-amber-300 transition">
+          <span class="text-[10px] font-bold text-amber-700 uppercase tracking-wider font-headline">Gluten-Free</span>
+          <h3 class="font-bold text-slate-800 text-sm">Replace wheat flour with almond & chickpea blend for lighter texture</h3>
+          <p class="text-xs text-slate-500">Ratio 1:1.3 works for most batters. Add xanthan gum for structure in yeast breads.</p>
+        </div>
+
+        <div class="p-5 bg-white rounded-2xl border border-amber-200 shadow-sm space-y-1 hover:border-amber-300 transition">
+          <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider font-headline">Dairy-Free</span>
+          <h3 class="font-bold text-slate-800 text-sm">Silken tofu + nutritional yeast = creamy sauce base without cream</h3>
+          <p class="text-xs text-slate-500">Blend 1:1 with garlic, lemon, and herbs. Freezes well for meal prep batches.</p>
+        </div>
+      </div>
+
+      <!-- Subtle Disguised Entry (Optional stealth tap) -->
+      <div class="text-center pt-6">
+        <button onclick="openIntakeModal()" class="text-[11px] text-amber-400 hover:text-amber-600 font-medium">
+          Home Kitchen Daily v2.1 • Recipe Feedback & Nutritional Info
+        </button>
+      </div>
+
+    </main>
+
+    <footer class="bg-amber-50 border-t border-amber-200 py-4 text-center text-xs text-amber-600">
+      <p>Community Recipe Archive • Updated weekly with seasonal produce guides</p>
+    </footer>
+  </div>
+
+  <!-- Variant 3: Sports Scores & Stats Site -->
+  <div id="decoy-sports" class="decoy-variant w-full min-h-screen pb-16 flex flex-col hidden">
+    
+    <!-- Fake Sports Header Nav -->
+    <nav class="bg-emerald-950 border-b border-emerald-800 px-6 py-4 flex items-center justify-between sticky top-0 z-40">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-emerald-400 text-2xl">sports_soccer</span>
+        <span class="font-bold text-emerald-300 text-base font-headline">Metro League Live Scores & Match Center</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs text-emerald-300 font-medium">
+        <span class="hidden sm:inline">Matchday 18 • Live Now</span>
+        <span class="bg-emerald-600 text-emerald-50 font-bold px-2 py-0.5 rounded-full text-[10px] animate-pulse">LIVE</span>
+      </div>
+    </nav>
+
+    <!-- Decoy Main Body -->
+    <main class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-8 space-y-6 flex-1 bg-emerald-50">
+      
+      <!-- Live Match Card (Disguised Trigger 1 embedded naturally) -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-emerald-200 space-y-5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center">
+              <span class="material-symbols-outlined text-emerald-600 text-xl">sports_cricket</span>
+            </div>
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 font-headline">IPL 2026 • Qualifier 1</span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold mt-1 font-headline text-slate-900">Chennai vs Mumbai</h1>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="material-symbols-outlined text-4xl text-emerald-500">radio_button_checked</span>
+            <span class="text-xs text-emerald-700 font-bold ml-1">14.2 OV</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4 pt-4 border-t border-slate-200 text-center">
+          <div class="bg-emerald-50 rounded-2xl p-4">
+            <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider font-headline block">Chennai</span>
+            <strong class="text-3xl font-extrabold text-slate-900 font-headline block">156</strong>
+            <span class="text-xs text-slate-500">/4 (14.2)</span>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4">
+            <span class="text-[10px] font-bold text-slate-600 uppercase tracking-wider font-headline block">Mumbai</span>
+            <strong class="text-3xl font-extrabold text-slate-900 font-headline block">—</strong>
+            <span class="text-xs text-slate-500">Yet to bat</span>
+          </div>
+          <div class="bg-amber-50 rounded-2xl p-4">
+            <span class="text-[10px] font-bold text-amber-700 uppercase tracking-wider font-headline block">Run Rate</span>
+            <strong class="text-3xl font-extrabold text-slate-900 font-headline block">10.90</strong>
+            <span class="text-xs text-slate-500">Required: 8.45</span>
+          </div>
+          <div class="bg-blue-50 rounded-2xl p-4">
+            <span class="text-[10px] font-bold text-blue-700 uppercase tracking-wider font-headline block">Partnership</span>
+            <strong class="text-3xl font-extrabold text-slate-900 font-headline block">67</strong>
+            <span class="text-xs text-slate-500">off 38 balls</span>
+          </div>
+        </div>
+
+        <!-- Disguised Trigger 1: "Open detailed ball-by-ball commentary & player heatmaps" -->
+        <div class="pt-2">
+          <button onclick="triggerDisguisedUploadFlow()" id="decoy-sports-btn"
+            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-headline font-bold py-3 px-4 rounded-2xl flex items-center justify-center gap-2 transition shadow">
+            <span class="material-symbols-outlined text-base">analytics</span>
+            <span>View Ball-by-Ball Commentary & Player Heatmaps</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Upcoming Fixtures & Standings (Disguised Trigger 2 embedded naturally) -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline font-bold text-slate-900 text-lg">This Week's Fixtures & Table</h2>
+          <!-- Disguised Trigger 2: "Check injury reports & squad rotations" -->
+          <button onclick="triggerDisguisedLawyerFlow()" id="decoy-fixtures-btn"
+            class="text-xs text-emerald-600 hover:text-emerald-800 font-bold font-headline underline">
+            Check injury reports & squad rotations
+          </button>
+        </div>
+
+        <div class="p-5 bg-white rounded-2xl border border-emerald-200 shadow-sm space-y-1 hover:border-emerald-300 transition">
+          <span class="text-[10px] font-bold text-blue-600 uppercase tracking-wider font-headline">Saturday 7:30 PM</span>
+          <h3 class="font-bold text-slate-800 text-sm">Delhi Capitals vs Royal Challengers — Eliminator</h3>
+          <p class="text-xs text-slate-500">Venue: Ahmedabad • Pitch report: batting friendly, dew factor likely</p>
+        </div>
+
+        <div class="p-5 bg-white rounded-2xl border border-emerald-200 shadow-sm space-y-1 hover:border-emerald-300 transition">
+          <span class="text-[10px] font-bold text-rose-600 uppercase tracking-wider font-headline">Standings Update</span>
+          <h3 class="font-bold text-slate-800 text-sm">Top 4 locked: Chennai, Mumbai, Kolkata, Gujarat qualify for playoffs</h3>
+          <p class="text-xs text-slate-500">Net run rate battle intensifies for final seeding positions.</p>
+        </div>
+      </div>
+
+      <!-- Subtle Disguised Entry (Optional stealth tap) -->
+      <div class="text-center pt-6">
+        <button onclick="openIntakeModal()" class="text-[11px] text-emerald-400 hover:text-emerald-600 font-medium">
+          Metro League Live v5.3 • Stats Engine & Data Feed Status
+        </button>
+      </div>
+
+    </main>
+
+    <footer class="bg-emerald-950 border-t border-emerald-800 py-4 text-center text-xs text-emerald-400">
+      <p>Official League Data Partner • Real-time updates via certified feed</p>
+    </footer>
+  </div>
+
+  <!-- Variant 4: Online Shopping / Deals Site -->
+  <div id="decoy-shopping" class="decoy-variant w-full min-h-screen pb-16 flex flex-col hidden">
+    
+    <!-- Fake Shopping Header Nav -->
+    <nav class="bg-fuchsia-600 border-b border-fuchsia-500 px-6 py-4 flex items-center justify-between sticky top-0 z-40">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-fuchsia-100 text-2xl">shopping_bag</span>
+        <span class="font-bold text-fuchsia-100 text-base font-headline">CityMall Deals & Daily Drops</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs text-fuchsia-100 font-medium">
+        <span class="hidden sm:inline">Your City Warehouse • Free Delivery</span>
+        <span class="bg-fuchsia-400 text-fuchsia-950 font-bold px-2 py-0.5 rounded-full text-[10px]">SALE</span>
+      </div>
+    </nav>
+
+    <!-- Decoy Main Body -->
+    <main class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-8 space-y-6 flex-1 bg-fuchsia-50">
+      
+      <!-- Flash Deal Card (Disguised Trigger 1 embedded naturally) -->
+      <div class="bg-gradient-to-r from-fuchsia-600 via-purple-600 to-violet-500 text-white rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-fuchsia-100 font-headline">⚡ Flash Deal • Ends in 3h 22m</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold mt-1 font-headline">Wireless Noise-Cancel Headphones</h1>
+            <p class="text-xs sm:text-sm text-fuchsia-100 mt-1">Orig. ₹14,999 • <strong class="text-lg">₹6,499</strong> • 57% OFF • 4.6★ (2,841 reviews)</p>
+          </div>
+          <span class="material-symbols-outlined text-5xl text-fuchsia-200">headphones</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 pt-4 border-t border-fuchsia-400/40 text-center text-xs">
+          <div><span class="text-fuchsia-200">Battery</span><strong class="block text-sm mt-0.5">45 hrs</strong></div>
+          <div><span class="text-fuchsia-200">Charge</span><strong class="block text-sm mt-0.5">5 min = 1 hr</strong></div>
+          <div><span class="text-fuchsia-200">ANC</span><strong class="block text-sm mt-0.5">45 dB</strong></div>
+          <div><span class="text-fuchsia-200">Colors</span><strong class="block text-sm mt-0.5">4</strong></div>
+        </div>
+
+        <!-- Disguised Trigger 1: "View 360° demo, specs & warranty details" -->
+        <div class="pt-2">
+          <button onclick="triggerDisguisedUploadFlow()" id="decoy-shopping-btn"
+            class="w-full bg-white/20 hover:bg-white/30 text-white text-xs sm:text-sm font-headline font-bold py-3 px-4 rounded-2xl flex items-center justify-center gap-2 backdrop-blur-sm transition border border-white/30">
+            <span class="material-symbols-outlined text-base">360</span>
+            <span>Explore 360° Demo, Full Specs & Warranty</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Trending Categories & Price Alerts (Disguised Trigger 2 embedded naturally) -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline font-bold text-slate-900 text-lg">Trending Now & Price Drop Alerts</h2>
+          <!-- Disguised Trigger 2: "Set price drop alerts & view seller ratings" -->
+          <button onclick="triggerDisguisedLawyerFlow()" id="decoy-trending-btn"
+            class="text-xs text-fuchsia-600 hover:text-fuchsia-800 font-bold font-headline underline">
+            Set price alerts & compare seller ratings
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-5 bg-white rounded-2xl border border-fuchsia-200 shadow-sm space-y-1 hover:border-fuchsia-300 transition">
+            <span class="text-[10px] font-bold text-fuchsia-600 uppercase tracking-wider font-headline">Electronics</span>
+            <h3 class="font-bold text-slate-800 text-sm">Smart Air Purifier — ₹8,999 (was ₹15,999)</h3>
+            <p class="text-xs text-slate-500">HEPA H13, 480 m³/h CADR, app control. Price drop alert: 43% off</p>
+          </div>
+
+          <div class="p-5 bg-white rounded-2xl border border-fuchsia-200 shadow-sm space-y-1 hover:border-fuchsia-300 transition">
+            <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider font-headline">Home Essentials</span>
+            <h3 class="font-bold text-slate-800 text-sm">Orthopedic Memory Foam Mattress — ₹18,499</h3>
+            <p class="text-xs text-slate-500">8-inch, 10-year warranty, free setup. Bundle with pillows: extra 10% off</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Disguised Entry (Optional stealth tap) -->
+      <div class="text-center pt-6">
+        <button onclick="openIntakeModal()" class="text-[11px] text-fuchsia-400 hover:text-fuchsia-600 font-medium">
+          CityMall App v3.7 • Order Tracking & Return Center
+        </button>
+      </div>
+
+    </main>
+
+    <footer class="bg-fuchsia-600 border-t border-fuchsia-500 py-4 text-center text-xs text-fuchsia-100">
+      <p>Secure Checkout • 30-Day Returns • Price Match Guarantee</p>
     </footer>
   </div>
 
@@ -486,6 +765,44 @@
 
     const API_BASE = window.location.origin;
 
+    // Decoy variant randomization
+    const decoyVariants = ['weather', 'recipe', 'sports', 'shopping'];
+    let lastShownDecoy = null;
+
+    function showRandomDecoy() {
+      // Pick a random variant, avoiding the last one shown
+      let available = decoyVariants.filter(v => v !== lastShownDecoy);
+      const selected = available[Math.floor(Math.random() * available.length)];
+      lastShownDecoy = selected;
+
+      // Hide all decoy variants
+      decoyVariants.forEach(v => {
+        const el = document.getElementById('decoy-' + v);
+        if (el) el.classList.add('hidden');
+      });
+
+      // Show selected variant
+      const showEl = document.getElementById('decoy-' + selected);
+      if (showEl) showEl.classList.remove('hidden');
+
+      // Update page title & meta description per variant
+      const titles = {
+        weather: "City Weather & Local News Digest",
+        recipe: "Home Kitchen Daily & Recipe Exchange",
+        sports: "Metro League Live Scores & Match Center",
+        shopping: "CityMall Deals & Daily Drops"
+      };
+      const descriptions = {
+        weather: "Local weather forecast, air quality indices, humidity levels, and daily city news headlines.",
+        recipe: "Seasonal recipes, cooking tips, allergen-safe substitutions, and nutritional guides for home cooks.",
+        sports: "Live cricket scores, ball-by-ball commentary, player stats, fixtures, and league standings.",
+        shopping: "Daily flash deals, price drop alerts, product reviews, and seller comparisons across categories."
+      };
+      document.title = titles[selected] || titles.weather;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', descriptions[selected] || descriptions.weather);
+    }
+
     // 4b. Global Escape-key listener — snaps back to decoy home instantly!
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
@@ -493,22 +810,31 @@
       }
     });
 
+    // Initialize with random decoy on page load
+    showRandomDecoy();
+
     function emergencyExitToDecoy() {
+      const survivorFlow = document.getElementById('survivor-flow');
+      const wasInSurvivorMode = !survivorFlow.classList.contains('hidden');
+
       // Instantly switch back to fake decoy view
       document.getElementById('intake-modal').classList.add('hidden');
       document.getElementById('intake-modal').classList.remove('flex');
       document.getElementById('resolve-modal').classList.add('hidden');
       document.getElementById('resolve-modal').classList.remove('flex');
 
-      document.getElementById('survivor-flow').classList.add('hidden');
-      document.getElementById('decoy-view').classList.remove('hidden');
+      survivorFlow.classList.add('hidden');
+
+      // Only pick a NEW random decoy when exiting FROM the real survivor tools
+      // If already on a decoy (survivor-flow was hidden), stay on current decoy — no shuffling
+      if (wasInSurvivorMode) {
+        showRandomDecoy();
+      }
 
       // Clear any sensitive input fields
       document.getElementById('intake-text-input').value = '';
       clearEvidenceInput();
       clearHealthInput();
-
-      document.title = "City Weather & Local News Digest";
     }
 
     function triggerDisguisedUploadFlow() {
@@ -540,7 +866,11 @@
     }
 
     function openSurvivorHub(initialTab = 'upload') {
-      document.getElementById('decoy-view').classList.add('hidden');
+      // Hide all decoy variants
+      decoyVariants.forEach(v => {
+        const el = document.getElementById('decoy-' + v);
+        if (el) el.classList.add('hidden');
+      });
       document.getElementById('survivor-flow').classList.remove('hidden');
       document.title = "System Diagnostics";
       switchSurvivorTab(initialTab);
