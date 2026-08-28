@@ -16,3 +16,4 @@ sent_case_files/
 server.log
 server_err.log
 audio_cache/
+nyaya360.db
