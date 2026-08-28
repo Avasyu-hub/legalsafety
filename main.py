@@ -70,6 +70,8 @@ app.include_router(case_execution_router)
 app.include_router(case_workflow_router)
 app.include_router(evidence_vault_router)
 app.mount("/audio", StaticFiles(directory="./audio_cache"), name="audio")
+app.mount("/frames", StaticFiles(directory="./frames"), name="frames")
+app.mount("/frames", StaticFiles(directory="./frames"), name="frames")
 app.mount("/court-scenes", StaticFiles(directory="./court-scenes"), name="court-scenes")
 @app.get("/health")
 async def health_check():
