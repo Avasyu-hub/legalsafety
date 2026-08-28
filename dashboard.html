@@ -289,7 +289,7 @@ Digitally Signed & Certified for Portal Transmission.
         <!-- Evidence Summary Card -->
         <div class="bg-surface rounded-3xl border border-outline-variant/40 p-6 space-y-3">
           <h3 class="font-headline-md text-sm font-bold text-primary-container">Evidence Checklist Summary</h3>
-          <div class="space-y-2 text-xs text-secondary">
+          <div id="evidenceChecklistContainer" class="space-y-2 text-xs text-secondary">
             <div class="flex items-center justify-between">
               <span>Security Deposit Proof:</span>
               <strong class="text-emerald-700 font-bold">Verified ✓</strong>
@@ -350,7 +350,7 @@ Digitally Signed & Certified for Portal Transmission.
       btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span><span>Creating Case Record...</span>';
 
       // Retrieve stored /api/case/proceed response
-      const proceedData = JSON.parse(sessionStorage.getItem('juris_case_proceed') || localStorage.getItem('juris_case_proceed') || '{}');
+      const proceedData = JSON.parse(sessionStorage.getItem('juris_case_proceed') || '{}');
       
       if (!proceedData.confirmedCase || !proceedData.rightsAnalysis || !proceedData.justiceRoute) {
         alert('Missing case data. Please complete the previous steps first.');
@@ -375,7 +375,6 @@ Digitally Signed & Certified for Portal Transmission.
         
         // Store caseId
         sessionStorage.setItem('juris_case_id', executeResult.caseId);
-        localStorage.setItem('juris_case_id', executeResult.caseId);
 
         // Fetch initial dashboard
         await fetchDashboard(executeResult.caseId);
@@ -447,7 +446,7 @@ Digitally Signed & Certified for Portal Transmission.
 
       // Update evidence checklist
       if (dashboard.evidenceChecklist) {
-        const checklistContainer = document.querySelector('.bg-surface.rounded-3xl.border-border-outline-variant\/40 .space-y-2');
+        const checklistContainer = document.getElementById('evidenceChecklistContainer');
         if (checklistContainer && dashboard.evidenceChecklist.length > 0) {
           checklistContainer.innerHTML = '';
           dashboard.evidenceChecklist.forEach(item => {
@@ -479,11 +478,11 @@ Digitally Signed & Certified for Portal Transmission.
 
     document.addEventListener('DOMContentLoaded', () => {
       // Check if we already have a caseId (returning user)
-      const existingCaseId = sessionStorage.getItem('juris_case_id') || localStorage.getItem('juris_case_id');
-      const proceedData = JSON.parse(sessionStorage.getItem('juris_case_proceed') || localStorage.getItem('juris_case_proceed') || '{}');
+      const existingCaseId = sessionStorage.getItem('juris_case_id');
+      const proceedData = JSON.parse(sessionStorage.getItem('juris_case_proceed') || '{}');
       
       // Load basic case info from confirmed case
-      const storedCase = localStorage.getItem('juris_confirmed_case') || sessionStorage.getItem('juris_confirmed_case') || localStorage.getItem('juris_temp_case');
+      const storedCase = sessionStorage.getItem('juris_confirmed_case') || sessionStorage.getItem('juris_temp_case');
       if (storedCase) {
         try {
           const c = JSON.parse(storedCase);

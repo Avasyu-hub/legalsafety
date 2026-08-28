@@ -369,7 +369,7 @@
         </button>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <div id="uncertaintyFlagsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         
         <!-- Flag 1 -->
         <div class="p-4 bg-white/80 rounded-2xl border border-amber-200/60 space-y-2">
@@ -494,7 +494,22 @@
     function populateRightsCards(rightsAnalysis) {
       const container = document.getElementById('rightsCardsList');
       if (!rightsAnalysis || !rightsAnalysis.rights || rightsAnalysis.rights.length === 0) {
-        return; // Keep hardcoded fallback
+        container.innerHTML = `
+          <div class="bg-error-container/50 border-2 border-error/30 rounded-2xl p-6 sm:p-8 text-center space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-full bg-error/10 text-error flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl">error_outline</span>
+            </div>
+            <h3 class="font-headline-md text-lg sm:text-xl font-bold text-error">We couldn't complete your rights analysis right now</h3>
+            <p class="text-secondary leading-relaxed max-w-md mx-auto text-sm sm:text-base">
+              This is usually a temporary issue with our AI service. Please try refreshing this page in a moment.
+            </p>
+            <button onclick="window.location.reload()" class="px-6 py-3 rounded-xl bg-error text-on-error font-bold font-label-caps uppercase text-sm hover:bg-error/90 transition-colors inline-flex items-center gap-2 mx-auto">
+              <span class="material-symbols-outlined">refresh</span>
+              <span>Retry</span>
+            </button>
+          </div>
+        `;
+        return;
       }
 
       container.innerHTML = '';
@@ -570,7 +585,7 @@
 
     // Populate uncertainty flags from real data
     function populateUncertaintyFlags(rightsAnalysis) {
-      const container = document.querySelector('.bg-amber-50\/70 .grid');
+      const container = document.getElementById('uncertaintyFlagsGrid');
       if (!container) return;
       
       if (rightsAnalysis && rightsAnalysis.uncertaintyFlags && rightsAnalysis.uncertaintyFlags.length > 0) {
@@ -589,13 +604,25 @@
           `;
           container.appendChild(div);
         });
+      } else {
+        container.innerHTML = `
+          <div class="p-4 bg-white/80 rounded-2xl border border-amber-200/60 space-y-2 sm:col-span-2">
+            <div class="flex items-center gap-1.5 text-amber-900 text-xs font-bold">
+              <span class="material-symbols-outlined text-sm text-amber-600">check_circle</span>
+              <span>No specific ambiguities flagged for this case</span>
+            </div>
+            <p class="text-xs text-secondary leading-relaxed">
+              All key aspects of your case have been clearly addressed by applicable statutes and precedents.
+            </p>
+          </div>
+        `;
       }
     }
 
     // Initialize Page & Call Real API
     document.addEventListener('DOMContentLoaded', async () => {
       // 1. Retrieve confirmed case from storage
-      const storedCase = sessionStorage.getItem('juris_confirmed_case') || localStorage.getItem('juris_confirmed_case');
+      const storedCase = sessionStorage.getItem('juris_confirmed_case');
       
       if (!storedCase) {
         // No confirmed case, redirect to describe-problem
@@ -608,8 +635,12 @@
         confirmedCase = JSON.parse(storedCase);
         
         // Update case recap strip
-        if (confirmedCase.caseId) document.getElementById('stripCaseId').textContent = "CASE " + confirmedCase.caseId;
-        if (confirmedCase.disputeTitle) document.getElementById('stripDisputeTitle').textContent = confirmedCase.disputeTitle;
+        if (confirmedCase.caseId) {
+          document.getElementById('stripCaseId').textContent = "CASE " + confirmedCase.caseId;
+        } else {
+          document.getElementById('stripCaseId').textContent = "Draft Case";
+        }
+        if (confirmedCase.disputeType) document.getElementById('stripDisputeTitle').textContent = confirmedCase.disputeType;
         if (confirmedCase.claimant) document.getElementById('stripClaimant').textContent = confirmedCase.claimant;
         if (confirmedCase.amount) document.getElementById('stripAmount').textContent = confirmedCase.amount;
       } catch(e) {
@@ -642,7 +673,6 @@
         
         // Store full proceed response for next page
         sessionStorage.setItem('juris_case_proceed', JSON.stringify(proceedData));
-        localStorage.setItem('juris_case_proceed', JSON.stringify(proceedData));
 
         // 3. Populate rights cards with real data
         if (proceedData.rightsAnalysis) {
@@ -669,13 +699,18 @@
         }, 250);
 
       } catch (error) {
+        console.log('CATCH BLOCK ENTERED', error);
         console.error('Rights analysis failed:', error);
-        loaderStatus.textContent = "Using cached analysis (offline mode)";
+        
+        // Clear loader and show honest error state
+        populateRightsCards(null);
+        populateUncertaintyFlags(null);
         loaderFill.style.width = '100%';
         setTimeout(() => {
+          console.log('ABOUT TO HIDE LOADER');
           loader.style.opacity = '0';
           setTimeout(() => loader.classList.add('hidden'), 500);
-        }, 1000);
+        }, 500);
       }
     });
   </script>

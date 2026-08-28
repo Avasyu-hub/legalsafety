@@ -505,7 +505,7 @@
     }
 
     function copyGovAutofill() {
-      const storedCase = localStorage.getItem('juris_confirmed_case') || sessionStorage.getItem('juris_confirmed_case') || localStorage.getItem('juris_temp_case');
+      const storedCase = sessionStorage.getItem('juris_confirmed_case') || sessionStorage.getItem('juris_temp_case');
       let c = { caseId: "JP-829104", disputeTitle: "Tenancy Deposit Recovery", amount: "₹20,000", claimant: "Tenant", respondent: "Landlord" };
       if (storedCase) {
         try { c = JSON.parse(storedCase); } catch(e) {}
@@ -545,7 +545,7 @@ DEMAND NOTICE SERVED: 15-Day Statutory Notice Dispatched.${advocateCitation}`;
       const portalLink = document.querySelector('#matchedGovBox a[target="_blank"]');
 
       // Update case reference
-      const proceedData = JSON.parse(sessionStorage.getItem('juris_case_proceed') || localStorage.getItem('juris_case_proceed') || '{}');
+      const proceedData = JSON.parse(sessionStorage.getItem('juris_case_proceed') || '{}');
       if (proceedData.confirmedCase?.caseId) {
         caseRef.textContent = `Case ${proceedData.confirmedCase.caseId} (${proceedData.confirmedCase.disputeTitle || 'Legal Dispute'})`;
       }
@@ -580,12 +580,12 @@ DEMAND NOTICE SERVED: 15-Day Statutory Notice Dispatched.${advocateCitation}`;
 
     document.addEventListener('DOMContentLoaded', () => {
       // 1. Retrieve stored /api/case/proceed response
-      const proceedData = JSON.parse(sessionStorage.getItem('juris_case_proceed') || localStorage.getItem('juris_case_proceed') || '{}');
+      const proceedData = JSON.parse(sessionStorage.getItem('juris_case_proceed') || '{}');
       
       if (!proceedData.justiceRoute) {
         // No justiceRoute data, keep hardcoded fallback
         // Still update case ref from confirmed case if available
-        const confirmedCase = proceedData.confirmedCase || JSON.parse(localStorage.getItem('juris_confirmed_case') || sessionStorage.getItem('juris_confirmed_case') || '{}');
+        const confirmedCase = proceedData.confirmedCase || JSON.parse(sessionStorage.getItem('juris_confirmed_case') || '{}');
         if (confirmedCase.caseId) {
           document.getElementById('matchedCaseRef').textContent = `Case ${confirmedCase.caseId} (${confirmedCase.disputeTitle || 'Legal Dispute'})`;
         }
