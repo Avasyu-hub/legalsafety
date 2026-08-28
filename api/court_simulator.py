@@ -112,6 +112,7 @@ async def start_session(
         dispute_type=request.disputeType,
         difficulty=request.difficulty.value,
         language=request.language,
+        case_summary=request.caseSummary,
         transcript=json.dumps(transcript),
         feedback_report=None,
         created_at=datetime.utcnow(),
@@ -169,7 +170,7 @@ async def respond(
         try:
             feedback = await generate_feedback_report(
                 session.dispute_type,
-                session.case_summary if hasattr(session, 'case_summary') else "",
+                session.case_summary,
                 session.difficulty,
                 session.language,
                 turns,
@@ -223,7 +224,7 @@ async def respond(
     try:
         next_question = await generate_next_question(
             session.dispute_type,
-            session.case_summary if hasattr(session, 'case_summary') else "",
+            session.case_summary,
             session.language,
             session.difficulty,
             turns,

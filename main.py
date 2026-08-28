@@ -7,6 +7,7 @@ from pathlib import Path
 from api.provenance import router as provenance_router
 from api.court_simulator import router as court_simulator_router
 from api.roi_calculator import router as roi_calculator_router
+from api.sos import router as sos_router
 from app.routers.evidence_vault import router as evidence_vault_router
 from legallens import router as legallens_router
 from scamshield import router as scamshield_router
@@ -53,6 +54,7 @@ app.add_middleware(
 app.include_router(provenance_router, prefix="/api/v1")
 app.include_router(court_simulator_router, prefix="/api/v1")
 app.include_router(roi_calculator_router, prefix="/api")
+app.include_router(sos_router, prefix="/api/v1")
 app.include_router(legallens_router, prefix="/legallens", tags=["LegalLens"])
 app.include_router(scamshield_router, prefix="/scamshield", tags=["ScamShield"])
 app.include_router(survivor_router, prefix="/api/v1/survivor", tags=["Survivor"])
@@ -83,7 +85,7 @@ FRONTEND_FILES = [
     "survivor-vault.html", "know-your-rights.html", "legallens.html",
     "scamshield.html", "gov-portals.html", "dashboard.html",
     "describe-problem.html", "court-session.html", "advocate.html",
-    "app.js", "style.css"
+    "app.js", "style.css", "sos-widget.js", "sos-widget.css"
 ]
 
 for fname in FRONTEND_FILES:

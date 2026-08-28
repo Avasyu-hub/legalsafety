@@ -37,6 +37,7 @@
     }
   </script>
   <link rel="stylesheet" href="style.css?v=3.5">
+  <link rel="stylesheet" href="/sos-widget.css">
 
   <style>
     /* ── Court Scene Backgrounds Mapped by courtSceneLabel ── */
@@ -1129,7 +1130,7 @@
         const res = await fetch(`${API_BASE}/${sessionId}/respond`, {
           method:  'POST',
           headers: { 'Content-Type': 'application/json' },
-          body:    JSON.stringify({ userResponse })
+          body:    JSON.stringify({ userResponse, language: document.getElementById('language').value || 'en' })
         });
 
         if (!res.ok) throw new Error(`Server returned ${res.status}`);
@@ -1553,5 +1554,6 @@
       checkPrefillData();
     });
   </script>
+  <script src="/sos-widget.js"></script>
 </body>
 </html>

@@ -1,0 +1,323 @@
+/* ===================================================================
+   NYAYA SOS WIDGET — CONSISTENT WITH JURIS PATH DESIGN SYSTEM
+   =================================================================== */
+
+:root {
+  --sos-red: #c0392b;
+  --sos-red-dark: #a93226;
+  --sos-red-light: #e74c3c;
+  --sos-overlay-bg: rgba(15, 28, 44, 0.92);
+  --sos-card-bg: #ffffff;
+  --sos-text-primary: #0f1c2c;
+  --sos-text-secondary: #47607e;
+  --sos-gold: #cca730;
+  --sos-gold-glow: rgba(204, 167, 48, 0.3);
+  --sos-success: #0d9488;
+  --sos-error: #c0392b;
+  --sos-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+#nyaya-sos-button {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--sos-red) 0%, var(--sos-red-dark) 100%);
+  box-shadow:
+    0 8px 24px rgba(192, 57, 43, 0.35),
+    0 0 0 4px rgba(255, 255, 255, 0.1) inset,
+    0 0 20px rgba(192, 57, 43, 0.2);
+  cursor: pointer;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: var(--sos-font);
+}
+
+#nyaya-sos-button:hover {
+  transform: scale(1.08);
+  box-shadow:
+    0 12px 32px rgba(192, 57, 43, 0.45),
+    0 0 0 4px rgba(255, 255, 255, 0.15) inset,
+    0 0 30px rgba(192, 57, 43, 0.35);
+  background: linear-gradient(135deg, var(--sos-red-light) 0%, var(--sos-red) 100%);
+}
+
+#nyaya-sos-button:active {
+  transform: scale(0.96);
+}
+
+#nyaya-sos-button:focus-visible {
+  outline: 3px solid var(--sos-gold);
+  outline-offset: 3px;
+}
+
+.sos-text {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.sos-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--sos-red);
+  opacity: 0;
+  animation: sos-pulse 2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sos-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+#nyaya-sos-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--sos-overlay-bg);
+  backdrop-filter: blur(8px);
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: sos-fade-in 0.2s ease-out;
+}
+
+@keyframes sos-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.sos-overlay-content {
+  background: var(--sos-card-bg);
+  border-radius: 24px;
+  padding: 48px 64px;
+  text-align: center;
+  box-shadow:
+    0 24px 60px rgba(15, 28, 44, 0.2),
+    0 0 40px rgba(204, 167, 48, 0.15),
+    0 0 0 1px rgba(204, 167, 48, 0.2) inset;
+  max-width: 420px;
+  width: 100%;
+  animation: sos-slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(204, 167, 48, 0.3);
+}
+
+@keyframes sos-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sos-countdown-number {
+  font-size: 120px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--sos-text-primary);
+  font-variant-numeric: tabular-nums;
+  font-family: var(--sos-font);
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--sos-text-primary) 0%, var(--sos-red) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: sos-countdown-pulse 1s ease-in-out infinite;
+}
+
+@keyframes sos-countdown-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.sos-countdown-text {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--sos-text-secondary);
+  margin: 0 0 32px;
+  font-family: var(--sos-font);
+}
+
+.sos-cancel-btn {
+  width: 100%;
+  padding: 16px 32px;
+  border-radius: 14px;
+  border: 2px solid rgba(204, 167, 48, 0.4);
+  background: transparent;
+  color: var(--sos-text-secondary);
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--sos-font);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.sos-cancel-btn:hover {
+  background: rgba(204, 167, 48, 0.1);
+  border-color: var(--sos-gold);
+  color: var(--sos-tertiary);
+}
+
+.sos-cancel-btn:focus-visible {
+  outline: 3px solid var(--sos-gold);
+  outline-offset: 3px;
+}
+
+#nyaya-sos-confirmation {
+  position: fixed;
+  inset: 0;
+  background: var(--sos-overlay-bg);
+  backdrop-filter: blur(8px);
+  z-index: 10002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: sos-fade-in 0.2s ease-out;
+}
+
+.sos-confirmation-content {
+  background: var(--sos-card-bg);
+  border-radius: 24px;
+  padding: 48px 56px;
+  text-align: center;
+  box-shadow:
+    0 24px 60px rgba(15, 28, 44, 0.2),
+    0 0 40px rgba(204, 167, 48, 0.15);
+  max-width: 440px;
+  width: 100%;
+  animation: sos-slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(204, 167, 48, 0.3);
+  position: relative;
+}
+
+.sos-confirmation-content.error {
+  border-color: rgba(192, 57, 43, 0.5);
+  box-shadow:
+    0 24px 60px rgba(15, 28, 44, 0.2),
+    0 0 40px rgba(192, 57, 43, 0.15);
+}
+
+.sos-confirmation-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  margin-bottom: 24px;
+}
+
+.sos-confirmation-content:not(.error) .sos-confirmation-icon {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.15) 0%, rgba(13, 148, 136, 0.05) 100%);
+  border: 2px solid var(--sos-success);
+  color: var(--sos-success);
+}
+
+.sos-confirmation-content.error .sos-confirmation-icon {
+  background: linear-gradient(135deg, rgba(192, 57, 43, 0.15) 0%, rgba(192, 57, 43, 0.05) 100%);
+  border: 2px solid var(--sos-error);
+  color: var(--sos-error);
+}
+
+.sos-confirmation-message {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--sos-text-primary);
+  line-height: 1.6;
+  margin: 0 0 28px;
+  font-family: var(--sos-font);
+}
+
+.sos-dismiss-btn {
+  padding: 14px 40px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, var(--sos-gold) 0%, var(--sos-tertiary) 100%);
+  color: var(--sos-text-primary);
+  font-size: 15px;
+  font-weight: 700;
+  font-family: var(--sos-font);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 16px rgba(204, 167, 48, 0.3);
+}
+
+.sos-dismiss-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(204, 167, 48, 0.4);
+}
+
+.sos-dismiss-btn:active {
+  transform: translateY(0);
+}
+
+.sos-dismiss-btn:focus-visible {
+  outline: 3px solid var(--sos-gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  #nyaya-sos-button {
+    bottom: 16px;
+    left: 16px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .sos-overlay-content,
+  .sos-confirmation-content {
+    padding: 36px 24px;
+    border-radius: 20px;
+  }
+
+  .sos-countdown-number {
+    font-size: 88px;
+  }
+
+  .sos-countdown-text {
+    font-size: 16px;
+  }
+
+  .sos-cancel-btn,
+  .sos-dismiss-btn {
+    padding: 14px 24px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sos-pulse,
+  .sos-countdown-number,
+  #nyaya-sos-overlay,
+  #nyaya-sos-confirmation,
+  .sos-overlay-content,
+  .sos-confirmation-content {
+    animation: none !important;
+    transition: none !important;
+  }
+}

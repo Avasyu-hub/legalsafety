@@ -1,3 +1,4 @@
+import asyncio
 import json
 from typing import Optional
 
@@ -6,6 +7,27 @@ from fastapi import HTTPException, status
 from pydantic import BaseModel
 
 from config import settings
+
+
+LANGUAGE_CODE_TO_NAME = {
+    "en": "English",
+    "hi": "Hindi",
+    "bn": "Bengali",
+    "ta": "Tamil",
+    "te": "Telugu",
+    "kn": "Kannada",
+    "ml": "Malayalam",
+    "gu": "Gujarati",
+    "mr": "Marathi",
+    "pa": "Punjabi",
+    "or": "Odia",
+    "as": "Assamese",
+}
+
+
+def get_language_name(language_code: str) -> str:
+    """Convert language code to full language name for LLM prompts."""
+    return LANGUAGE_CODE_TO_NAME.get(language_code.lower(), "English")
 
 
 def _content_from_response(body: dict) -> str:
@@ -85,41 +107,67 @@ class OpenRouterClient:
             "X-Title": "Nyaya360 Court Simulator",
         }
 
-        try:
-            async with httpx.AsyncClient(timeout=httpx.Timeout(self.timeout, connect=15.0)) as client:
-                response = await client.post(
-                    f"{self.base_url}/chat/completions",
-                    json=payload,
-                    headers=headers,
+        _RETRY_DELAYS = [1.5, 3.0, 4.5]
+        _RETRYABLE_STATUS_CODES = {404, 502, 503}
+        last_exc: Exception | None = None
+
+        for attempt, delay in enumerate(_RETRY_DELAYS):
+            try:
+                async with httpx.AsyncClient(timeout=httpx.Timeout(self.timeout, connect=15.0)) as client:
+                    response = await client.post(
+                        f"{self.base_url}/chat/completions",
+                        json=payload,
+                        headers=headers,
+                    )
+            except httpx.TimeoutException as exc:
+                last_exc = HTTPException(
+                    status_code=status.HTTP_504_GATEWAY_TIMEOUT,
+                    detail="OpenRouter request timed out; please try again",
                 )
-        except httpx.TimeoutException as exc:
-            raise HTTPException(
-                status_code=status.HTTP_504_GATEWAY_TIMEOUT,
-                detail="OpenRouter request timed out; please try again",
-            ) from exc
-        except httpx.HTTPError as exc:
-            raise HTTPException(
-                status_code=status.HTTP_502_BAD_GATEWAY,
-                detail="Could not reach OpenRouter",
-            ) from exc
+                if attempt < len(_RETRY_DELAYS) - 1:
+                    await asyncio.sleep(delay)
+                continue
+            except httpx.HTTPError as exc:
+                last_exc = HTTPException(
+                    status_code=status.HTTP_502_BAD_GATEWAY,
+                    detail="Could not reach OpenRouter",
+                )
+                if attempt < len(_RETRY_DELAYS) - 1:
+                    await asyncio.sleep(delay)
+                continue
 
-        if response.status_code == status.HTTP_429_TOO_MANY_REQUESTS:
-            raise HTTPException(
-                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-                detail="OpenRouter free-tier rate limit reached; please try again later",
-            )
-        if response.status_code in {status.HTTP_401_UNAUTHORIZED, status.HTTP_403_FORBIDDEN}:
-            raise HTTPException(
-                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail="OpenRouter API key was rejected or is unavailable",
-            )
-        if response.status_code >= 400:
-            raise HTTPException(
-                status_code=status.HTTP_502_BAD_GATEWAY,
-                detail="OpenRouter could not complete the request",
-            )
+            # Immediate-raise statuses — no retry
+            if response.status_code == status.HTTP_429_TOO_MANY_REQUESTS:
+                raise HTTPException(
+                    status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                    detail="OpenRouter free-tier rate limit reached; please try again later",
+                )
+            if response.status_code in {status.HTTP_401_UNAUTHORIZED, status.HTTP_403_FORBIDDEN}:
+                raise HTTPException(
+                    status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                    detail="OpenRouter API key was rejected or is unavailable",
+                )
 
-        return _content_from_response(response.json())
+            # Retryable HTTP status codes
+            if response.status_code in _RETRYABLE_STATUS_CODES:
+                last_exc = HTTPException(
+                    status_code=status.HTTP_502_BAD_GATEWAY,
+                    detail="OpenRouter could not complete the request",
+                )
+                if attempt < len(_RETRY_DELAYS) - 1:
+                    await asyncio.sleep(delay)
+                continue
+
+            # Other 4xx/5xx errors — raise immediately, not retryable
+            if response.status_code >= 400:
+                raise HTTPException(
+                    status_code=status.HTTP_502_BAD_GATEWAY,
+                    detail="OpenRouter could not complete the request",
+                )
+
+            return _content_from_response(response.json())
+
+        raise last_exc
 
     async def close(self):
         await self._client.aclose()
@@ -176,10 +224,12 @@ def build_mascot_intro_prompt(
         "realistic": "professional but approachable. Set realistic expectations about courtroom formality.",
     }.get(difficulty, "neutral and helpful.")
 
+    language_name = get_language_name(language)
+
     system_prompt = f"""You are Nyaya, a friendly legal guide mascot for a court simulation practice tool.
 Your role: Welcome the user, explain the simulation format briefly, and put them at ease.
 Tone: {tone_instruction}
-Language: Respond ONLY in {language}.
+Language: Respond ONLY in {language_name}.
 Keep it concise (2-3 sentences max). Mention this is practice, not real court."""
 
     user_prompt = f"""Case type: {dispute_type}
@@ -212,10 +262,12 @@ def build_opening_question_prompt(
         "lawyer": "You are the opposing lawyer. Ask a challenging question to test the user's case.",
     }[first_speaker]
 
+    language_name = get_language_name(language)
+
     system_prompt = f"""You are a {speaker_role} in a {dispute_type} court simulation.
 {speaker_instruction}
 Tone: {tone_instruction}
-Language: Respond ONLY in {language}.
+Language: Respond ONLY in {language_name}.
 Output ONLY the spoken dialogue line. No narration, no speaker labels, no markdown."""
 
     user_prompt = f"""Case type: {dispute_type}
@@ -255,10 +307,12 @@ def build_next_question_prompt(
         f"{turn['speaker']}: {turn['text']}" for turn in conversation_history
     ])
 
+    language_name = get_language_name(language)
+
     system_prompt = f"""You are a {speaker_role} in a {dispute_type} court simulation.
 {speaker_instruction}
 Tone: {tone_instruction}
-Language: Respond ONLY in {language}.
+Language: Respond ONLY in {language_name}.
 Output ONLY the spoken dialogue line. No narration, no speaker labels, no markdown.
 This is turn {turn_number + 1} of max 10 turns (5 exchanges)."""
 
@@ -287,10 +341,12 @@ def build_term_explanation_prompt(
         "realistic": "Explain clearly with legal context. Be concise but accurate.",
     }.get(difficulty, "Explain clearly.")
 
+    language_name = get_language_name(language)
+
     system_prompt = f"""You are Nyaya, a friendly legal guide mascot.
 Explain the legal term "{term}" in plain language.
 Tone: {tone_instruction}
-Language: Respond ONLY in {language}.
+Language: Respond ONLY in {language_name}.
 Keep it to 2-3 sentences. Start with "Nyaya: " or similar mascot identifier."""
 
     user_prompt = f"Explain the term: {term}"
@@ -309,6 +365,8 @@ def build_feedback_prompt(
     conversation_history: list[dict],
     user_responses: list[str],
 ) -> list[LLMMessage]:
+    language_name = get_language_name(language)
+
     system_prompt = f"""You are an expert legal coach analyzing a user's performance in a {dispute_type} court simulation.
 Generate a structured feedback report in JSON format.
 
@@ -319,7 +377,7 @@ Analyze the user's actual responses for:
 4. Responsiveness - Did they actually answer the questions asked?
 5. Consistency - Were their answers consistent across the session?
 
-Language: {language}
+Language: {language_name}
 Difficulty: {difficulty}
 
 Output ONLY valid JSON matching this exact schema:
@@ -357,9 +415,11 @@ def build_closing_mascot_prompt(
     language: str,
     feedback_report: dict,
 ) -> list[LLMMessage]:
+    language_name = get_language_name(language)
+
     system_prompt = f"""You are Nyaya, a friendly legal guide mascot.
 Deliver the closing encouragement from the feedback report in a warm, spoken format.
-Language: Respond ONLY in {language}.
+Language: Respond ONLY in {language_name}.
 Output ONLY the spoken dialogue line. Start with "Nyaya: " or similar."""
 
     user_prompt = f"Feedback encouragement: {feedback_report.get('overallEncouragement', '')}"

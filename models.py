@@ -2,7 +2,7 @@ from datetime import datetime
 from enum import Enum
 from typing import Optional
 from pydantic import BaseModel, Field
-from sqlalchemy import Column, String, Text, DateTime, Integer
+from sqlalchemy import Column, String, Text, DateTime, Integer, Float
 from sqlalchemy.orm import declarative_base
 
 Base = declarative_base()
@@ -27,6 +27,7 @@ class CourtSimSessionModel(Base):
     dispute_type = Column(String, nullable=False)
     difficulty = Column(String, nullable=False)
     language = Column(String, nullable=False)
+    case_summary = Column(Text, nullable=True)
     transcript = Column(Text, nullable=False)  # JSON string
     feedback_report = Column(Text, nullable=True)  # JSON string
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
@@ -83,3 +84,55 @@ class SessionHistoryItem(BaseModel):
 
 class SessionHistoryResponse(BaseModel):
     sessions: list[SessionHistoryItem]
+
+
+class EmergencyContact(Base):
+    __tablename__ = "emergency_contacts"
+
+    id = Column(String, primary_key=True)
+    user_id = Column(String, index=True, nullable=False)
+    name = Column(String, nullable=False)
+    phone = Column(String, nullable=False)
+    email = Column(String, nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+
+class SosEvent(Base):
+    __tablename__ = "sos_events"
+
+    id = Column(String, primary_key=True)
+    user_id = Column(String, index=True, nullable=False)
+    latitude = Column(Float, nullable=True)
+    longitude = Column(Float, nullable=True)
+    triggered_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    delivery_status = Column(Text, nullable=True)
+
+
+class EmergencyContactCreate(BaseModel):
+    name: str
+    phone: str
+    email: str
+    userId: str
+
+
+class EmergencyContactResponse(BaseModel):
+    id: str
+    userId: str
+    name: str
+    phone: str
+    email: str
+    createdAt: str
+
+    class Config:
+        from_attributes = True
+
+
+class SosTriggerRequest(BaseModel):
+    userId: str
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
+
+
+class SosTriggerResponse(BaseModel):
+    eventId: str
+    contacts: list[EmergencyContactResponse]

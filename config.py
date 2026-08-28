@@ -12,6 +12,9 @@ class Settings(BaseSettings):
     openrouter_api_key: str = ""
     sarvam_api_key: str = ""
 
+    sendgrid_api_key: str = ""
+    sendgrid_from_email: str = ""
+
     host: str = "0.0.0.0"
     port: int = 8000
 
