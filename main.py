@@ -85,7 +85,9 @@ FRONTEND_FILES = [
     "survivor-vault.html", "know-your-rights.html", "legallens.html",
     "scamshield.html", "gov-portals.html", "dashboard.html",
     "describe-problem.html", "court-session.html", "advocate.html",
-    "app.js", "style.css", "sos-widget.js", "sos-widget.css"
+    "sos.html", "manifest.json",
+    "app.js", "style.css", "sos-widget.js", "sos-widget.css",
+    "sos-icon-192.png", "sos-icon-512.png"
 ]
 
 for fname in FRONTEND_FILES:
