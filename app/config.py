@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     secret_key: str = ""
     data_dir: str = "./var"
     database_url: str = ""
-    trust_proxy: bool = False
+    client_ip_header: str = ""  # set only when your own proxy always overwrites this header
 
     admin_email: str = ""
     admin_password: str = ""
@@ -100,5 +100,10 @@ def _resolve_secret(settings: Settings) -> str:
 @lru_cache
 def get_settings() -> Settings:
     settings = Settings()
+    if os.getenv("RAILWAY_ENVIRONMENT") and not settings.client_ip_header:
+        settings.client_ip_header = "x-real-ip"  # written by Railway's edge proxy
+    if domain := os.getenv("RAILWAY_PUBLIC_DOMAIN"):
+        if "localhost" in settings.app_url:
+            settings.app_url = f"https://{domain}"
     settings.secret_key = _resolve_secret(settings)
     return settings

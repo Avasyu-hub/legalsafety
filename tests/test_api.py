@@ -413,3 +413,15 @@ def test_translate(client, monkeypatch):
                                                ("Will I win?", "Nobody can"), ("Which papers do I need?", "Add these"), ("Tell me about the moon", "do not have a written answer")])
 def test_common_questions_are_answered_without_ai(client, case, question, expected):
     assert expected in client.post(f"/api/cases/{case['id']}/ask", json={"question": question}).json()["answer"]
+
+
+def test_visitor_address_comes_only_from_a_trusted_header(monkeypatch):
+    from starlette.requests import Request
+
+    from app.config import get_settings
+    from app.deps import client_ip
+    request = Request({"type": "http", "headers": [(b"x-real-ip", b"203.0.113.9"), (b"x-forwarded-for", b"6.6.6.6, 203.0.113.9")], "client": ("10.0.0.1", 1)})
+    assert client_ip(request) == "10.0.0.1"  # anyone can send these headers, so they are ignored by default
+    for name in ("x-real-ip", "x-forwarded-for"):
+        monkeypatch.setattr(get_settings(), "client_ip_header", name)
+        assert client_ip(request) == "203.0.113.9"

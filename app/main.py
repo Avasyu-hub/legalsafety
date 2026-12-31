@@ -34,6 +34,10 @@ async def lifespan(_app: FastAPI):
     log.info("JurisPath is ready (%s). Optional services on: %s", "production" if settings.is_production else "development", ", ".join(on) or "none")
     if settings.is_production and settings.resolved_database_url.startswith("sqlite"):
         log.warning("Using SQLite in production. Data will be lost on redeploy unless DATA_DIR is on a persistent volume. Set DATABASE_URL to use Postgres.")
+    if settings.is_production and not settings.support_email:
+        log.warning("SUPPORT_EMAIL is not set. Indian data protection law expects a contact address on the privacy page.")
+    if settings.is_production and "localhost" in settings.app_url:
+        log.warning("APP_URL still points to localhost. Links in emails and shared cases will not work.")
     yield
     stop.set()
 

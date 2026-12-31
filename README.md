@@ -1,112 +1,91 @@
-# Nyaya360 Legal DNA API
+# JurisPath
 
-Backend-only FastAPI module that turns an unstructured legal story (text or voice)
-into a structured Legal DNA summary using NVIDIA Nemotron 3 Ultra through OpenRouter's
-free tier. Voice uses Sarvam's Saaras v3 REST speech-to-text API; its synchronous endpoint
-is intended for clips up to 30 seconds.
+**Beyond answers. Towards resolution.**
 
-## Setup and run
+JurisPath helps people in India act on a legal problem. You say what happened in your own words, in English, Hindi or Bengali. It works out the facts, shows your rights with the law named, compares the places you can go, drafts the papers, organises your proof and warns you before each deadline.
 
-1. Use Python 3.11+ and install dependencies:
+It gives legal information, not legal advice.
 
-```bash
-   python -m pip install -r requirements.txt
-```
+## What it does
 
-2. Keep `OPENROUTER_API_KEY=...` (and `SARVAM_API_KEY=...` for voice) in the existing `.env` file. It is ignored by Git.
+| Area | Features |
+|---|---|
+| **Case workspace** | Facts you can correct, rights that apply or depend on more facts, routes compared by cost, speed, effort and power, steps to tick off, readiness score, when to get an advocate |
+| **Evidence** | Encrypted uploads, text reading for photos and scans, SHA-256 fingerprints, ClaimCheck (which claims have proof), conflicts between files, provenance certificate |
+| **Papers** | Demand notice, consumer complaint, police complaint, bank letter, RTI, electronic evidence certificate and more, as editable drafts and PDFs, plus one complete case file |
+| **Dates** | Time limits worked out from the facts, reminders by email, calendar export, documents and warranties |
+| **Tools** | ScamShield, LegalLens (contract check), Is it worth it? (cost and recovery), Court Simulator with voice, Provenance Pack, government portals |
+| **People** | Share a case with a trusted person, directory of advocates with checked enrolment, SOS alerts |
+| **Private safe space** | A vault for people facing abuse, at `/daily`. It looks like an everyday page and opens with a code and PIN |
 
-   The selected free model is `nvidia/nemotron-3-ultra-550b-a55b:free`. Free-tier capacity
-   is rate-limited and should not receive confidential personal data; see OpenRouter's model page.
+Everything works without any paid service. With an OpenRouter key, AI also helps read stories and documents, answer questions and translate. Rights, routes and deadlines always come from the written guide in `app/services/kb.py`, never from AI.
 
-3. Start the server from the repository root:
+## Run it on your computer
 
-```bash
-   uvicorn app.main:app --reload
-```
-
-Interactive API documentation is at `http://127.0.0.1:8000/docs`.
-
-## Test text extraction
+You need Python 3.11 or newer.
 
 ```bash
-curl -X POST http://127.0.0.1:8000/api/legal-dna/text \
-  -H "Content-Type: application/json" \
-  -d '{"userStory":"I am Anita Sharma. On 12/05/2025 I bought a defective phone for Rs. 15000. Currently the seller refuses my refund.","language":"en"}'
+pip install -r requirements-dev.txt
 ```
-
-## Test voice extraction
-
-Sarvam's REST STT accepts supported audio formats such as WAV, MP3, M4A and WebM.
-Keep the clip at or below 30 seconds.
 
 ```bash
-curl -X POST http://127.0.0.1:8000/api/legal-dna/voice \
-  -F "audio=@sample.mp3" \
-  -F "language=hinglish"
+uvicorn app.main:app --reload
 ```
 
-## Confirm extracted Legal DNA
+Open http://localhost:8000. No settings are needed: a SQLite database and a secret key are created in `var/`. To read text in photos, also install [Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html) with the `hin` and `ben` languages.
 
-`POST /api/legal-dna/confirm` accepts the full JSON returned by `/text` or `/voice`,
-plus an `answers` object keyed by the questions in `missingData`. It intelligently merges
-answers into the structured fields, removes resolved questions from `missingData`, and
-returns the same Legal DNA fields with `confirmed: true`. This confirmed payload is the
-handoff contract for the Rights Radar module.
+## Put it online with Railway
 
-Request body:
+1. In Railway, create a project from this GitHub repository. It finds the `Dockerfile` and `railway.json` by itself.
+2. Add a **PostgreSQL** database to the same project. In the app service, open **Variables** and add `DATABASE_URL` with the value `${{Postgres.DATABASE_URL}}`. Without this, all data is lost at each deploy.
+3. Add these variables:
 
-```json
-{
-  "disputeType": "consumer complaint",
-  "disputeTypeConfidence": "high",
-  "claimant": "Anita Sharma",
-  "claimantConfidence": "high",
-  "respondent": "Unknown",
-  "respondentConfidence": "low",
-  "amount": null,
-  "amountConfidence": "low",
-  "keyEvents": [],
-  "currentStatus": "Case status is not clearly stated.",
-  "currentStatusConfidence": "low",
-  "missingData": ["Respondent's identity", "Monetary amount or relief sought"],
-  "detectedLanguage": "en",
-  "transcribedText": null,
-  "answers": {
-    "Respondent's identity": "the seller's Instagram handle is @xyzshop",
-    "Monetary amount or relief sought": "Rs. 15,000 refund"
-  }
-}
+   | Name | Value |
+   |---|---|
+   | `SECRET_KEY` | Output of `python -c "import secrets; print(secrets.token_hex(32))"` |
+   | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Your admin sign-in |
+   | `SUPPORT_EMAIL` | The contact address shown on the site |
+
+4. In **Settings > Networking**, create a domain, then deploy again so the app learns its address. If you use your own domain, set `APP_URL` to it.
+5. Open `/health`. It should say `ok`.
+
+**Keep a copy of `SECRET_KEY` somewhere safe.** If you lose or change it, saved evidence cannot be opened. Turn on database backups in Railway.
+
+If the app does not start, open **Deploy logs**. A missing setting is named there in plain words.
+
+The optional services (AI, voice, email) are listed in [`.env.example`](.env.example). Run one instance only: rate limits and reminders live in that process.
+
+## Before you launch to the public
+
+- Have an Indian advocate review `app/services/kb.py` and `app/services/documents.py`, and note the date in `REVIEWED_ON`. Review them again when laws change.
+- Fill in `SUPPORT_EMAIL`, and have the privacy page and terms checked for your business.
+- The advocate directory shows only checked enrolment details. Bar Council rules restrict advertising, ratings and paid leads, so take legal advice before you add any of these. `ADVOCATE_DIRECTORY_ENABLED=false` hides it.
+- Turn on email and test SOS with real contacts.
+
+## How the code is laid out
+
+```
+app/
+  main.py        start-up, security headers, error pages
+  config.py      settings from the environment
+  models.py      database tables        db.py, crypto.py   encryption
+  routers/       one file per API area; pages.py serves the HTML
+  services/      the thinking: kb.py is the legal guide, insights.py applies it,
+                 documents.py and pdf.py make papers, scam.py, lens.py, roi.py,
+                 court.py, reminders.py, ai.py (optional AI, redacts first)
+  templates/     page shells            static/   styles, scripts, images
+tests/           API, legal logic and page tests
+docs/            pitch decks and concept papers
 ```
 
-Response body:
+## Check your changes
 
-```json
-{
-  "disputeType": "consumer complaint",
-  "disputeTypeConfidence": "high",
-  "claimant": "Anita Sharma",
-  "claimantConfidence": "high",
-  "respondent": "@xyzshop",
-  "respondentConfidence": "high",
-  "amount": 15000.0,
-  "amountConfidence": "high",
-  "keyEvents": [],
-  "currentStatus": "Case status is not clearly stated.",
-  "currentStatusConfidence": "low",
-  "missingData": [],
-  "detectedLanguage": "en",
-  "transcribedText": null,
-  "confirmed": true
-}
+```bash
+ruff check . && pytest -q
 ```
 
-Run the live OpenRouter integration tests with `pytest`. They require a valid API key and can
-be rate-limited by OpenRouter's free daily request cap.
+To test against Postgres, set `TEST_DATABASE_URL` to an **empty scratch database**. The tests wipe it.
 
-## Automatically proceed to Rights Radar
+## Licences
 
-`POST /api/case/proceed` is the automatic frontend path after the user clicks
-**Go Ahead**. Send it the exact same body as `/api/legal-dna/confirm`. It first
-confirms and merges the case, then evaluates Rights Radar with that confirmed case.
-The response contains both `confirmedCase` and `rightsAnalysis` (`rights` and
-`uncertaintyFlags`). If confirmation fails, Rights Radar is not run.
+Icons: [Lucide](https://lucide.dev) (ISC). Fonts: Inter, Plus Jakarta Sans, Noto Sans (SIL Open Font License).

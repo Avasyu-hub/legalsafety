@@ -114,8 +114,8 @@ _hits_lock = threading.Lock()
 
 
 def client_ip(request: Request) -> str:
-    if get_settings().trust_proxy and (chain := request.headers.get("x-forwarded-for")):
-        return chain.split(",")[-1].strip()
+    if (name := get_settings().client_ip_header) and (value := request.headers.get(name)):
+        return value.split(",")[-1].strip()  # the last entry is the one our own proxy added
     return request.client.host if request.client else "unknown"
 
 
