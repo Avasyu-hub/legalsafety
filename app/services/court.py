@@ -100,6 +100,7 @@ def feedback(kind: str, language: str, summary: str, turns: list[dict]) -> dict:
     text = " ".join(answers)
     words = [len(a.split()) for a in answers] or [0]
     average = sum(words) / len(words)
+    repeats = len(answers) - len({" ".join(re.findall(r"\w+", a.lower())) for a in answers})
     evidence_hits = len(set(m.group(0).lower() for m in re.finditer(_EVIDENCE, text, re.I)))
     marks = [
         {"label": "Clear dates", "score": min(10, 3 + 3 * len(find_dates(text))), "note": "You gave dates the court can note." if find_dates(text) else "Add exact dates. Judges write them down first."},
@@ -107,7 +108,10 @@ def feedback(kind: str, language: str, summary: str, turns: list[dict]) -> dict:
         {"label": "Exact request", "score": min(10, (6 if re.search(_ORDER, text, re.I) else 2) + (3 if find_amounts(text) else 0)), "note": "You said what you want." if re.search(_ORDER, text, re.I) else "Ask for one exact order: an amount, a date or an action."},
         {"label": "Short answers", "score": 9 if 8 <= average <= 60 else 6 if average <= 100 else 3, "note": f"About {average:.0f} words per answer." + (" Try to keep it under 60." if average > 60 else " Add a little more detail." if average < 8 else " That is a good length.")},
         {"label": "Calm tone", "score": 3 if re.search(_HEAT, text, re.I) else 9, "note": "Avoid insults. Let the facts speak." if re.search(_HEAT, text, re.I) else "You stayed respectful."}]
-    result = {"marks": marks, "overall": round(sum(m["score"] for m in marks) * 2), "strengths": [m["note"] for m in marks if m["score"] >= 7], "improve": [m["note"] for m in marks if m["score"] < 7], "opening": "", "method": "rules"}
+    if repeats:
+        # The same words again do not answer a new question, so they cannot earn a good score.
+        marks.insert(0, {"label": "Answered each question", "score": max(1, 9 - 8 * repeats // max(1, len(answers) - 1)), "note": f"You gave the same answer {repeats + 1} times. Listen to each question and answer that one."})
+    result = {"marks": marks, "overall": round(sum(m["score"] for m in marks) * 10 / len(marks) * (1 - 0.5 * repeats / len(answers)) if answers else 0), "strengths": [m["note"] for m in marks if m["score"] >= 7], "improve": [m["note"] for m in marks if m["score"] < 7], "opening": "", "method": "rules"}
     try:
         reply = ai.ask_json(f"Coach a person after a practice court hearing in India. Be kind, specific and honest. Write in {ai.LANGUAGES.get(language, 'English')}. "
                             'JSON: {"strengths": ["max 3"], "improve": ["max 4, each quoting or naming the answer to fix"], "opening": "a 60-90 word opening statement they can practise, using only facts given"}',

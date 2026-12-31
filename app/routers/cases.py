@@ -482,8 +482,10 @@ def ask(body: Question, access: CaseAccess = Depends(case_access), db: Session =
                         f"LEGAL GUIDE\n{guide}\n\nROUTES\n{routes}\n\nCASE FACTS\n{ {k: case.facts.get(k) for k in ('summary', 'respondent', 'amount', 'state', 'incident_date', 'answers')} }\n\nQUESTION\n{body.question}", max_tokens=900)
         return {"answer": answer, "source": "ai", "rights": []}
     except ai.AIUnavailable:
+        if answer := insights.quick_answer(body.question, case, step):
+            return {"answer": answer, "source": "guide", "rights": []}
         words = {w for w in body.question.lower().split() if len(w) > 3}
         ranked = sorted(rights, key=lambda r: -sum(w.strip("?.,") in (r["title"] + r["text"]).lower() for w in words))[:2]
-        return {"answer": f"The assistant is not available right now, so here is what our legal guide says. Your next step: {step['title']}. {step['detail']}", "source": "guide", "rights": ranked}
+        return {"answer": f"We do not have a written answer to that exact question. These parts of our legal guide may help. For a personal answer, call free legal aid on 15100. Your next step: {step['title']}. {step['detail']}", "source": "guide", "rights": ranked}
 
 

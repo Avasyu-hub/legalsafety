@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="wrap narrow page">
+  <div class="page-head"><h1>Terms of use</h1><p>By using JurisPath you agree to these terms.</p></div>
+  <h2>Information, not advice</h2><p>JurisPath gives general legal information about India and prepares drafts from what you enter. It is not a law firm, does not represent you, and creates no advocate-client relationship. Laws differ by state and change. Check important steps with an advocate or your District Legal Services Authority.</p>
+  <h2>Check before you send</h2><p>You are responsible for the facts you enter and for reading every draft before you use it. A false complaint can be an offence. Deadlines we show are worked out from the dates you give; confirm them yourself.</p>
+  <h2>Fair use</h2><p>Do not upload material you have no right to hold, use the service to harass anyone, or try to break or overload it. We may suspend accounts that do.</p>
+  <h2>Advocates</h2><p>We check enrolment details before listing an advocate. We do not recommend, rank or rate advocates, take a share of their fees, or promise any result. Your agreement is with the advocate.</p>
+  <h2>Emergencies</h2><p>JurisPath is not an emergency service. SOS depends on your phone, network and email working. In danger, call 112.</p>
+  <h2>Availability and liability</h2><p>We work to keep the service running and your data safe, but it is provided as it is, to the extent the law allows. Nothing here limits rights you have under consumer law. Keep your own copies of important evidence.</p>
+  <h2>Law</h2><p>These terms are governed by the laws of India.{% if settings.support_email %} Contact: <a href="mailto:{{ settings.support_email }}">{{ settings.support_email }}</a>.{% endif %}</p>
+</div>
+{% endblock %}

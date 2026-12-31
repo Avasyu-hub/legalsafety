@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% set script = "home" %}
+{% block main %}
+<div class="wrap narrow page">
+  <div class="page-head"><h1>Tell us what happened</h1><p>Write it like you would tell a friend. Say who, when, where and how much money, if you know.</p></div>
+  <div id="intake"><div class="loading"></div></div>
+  <div class="grid two mt">
+    <div class="card sunk"><h3>What helps</h3><ul><li>Dates, even rough ones</li><li>Names of people or companies</li><li>Amounts in rupees</li><li>What you have already tried</li></ul></div>
+    <div class="card sunk"><h3>Leave out</h3><ul><li>Passwords, PINs and OTPs</li><li>Aadhaar, PAN and card numbers</li></ul><p class="small">If you are not safe, call <a href="tel:112">112</a> or <a href="tel:181">181</a> first.</p></div>
+  </div>
+</div>
+{% endblock %}

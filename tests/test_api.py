@@ -204,6 +204,7 @@ def test_cross_site_posts_are_blocked(client):
 def test_data_is_encrypted_at_rest(client, case):
     upload(client, case["id"], "secret.txt", b"needle-in-file")
     from sqlalchemy import text
+
     from app.db import engine
     with engine.connect() as c:
         story = bytes(c.execute(text("select story from cases")).scalar())
@@ -243,17 +244,24 @@ def test_reminder_emails_once_a_day(client, monkeypatch):
     assert len(client.get("/api/memory").json()["dates"]) == 2
 
 
-def test_court_session(client, case):
-    s = client.post("/api/court/sessions", json={"case_id": case["id"], "language": "en"}).json()
+def _hearing(client, case_id, answers):
+    s = client.post("/api/court/sessions", json={"case_id": case_id, "language": "en"}).json()
     assert s["kind"] == "tenancy" and s["turns"][0]["who"] == "judge"
-    for _ in range(7):
-        r = client.post(f"/api/court/sessions/{s['id']}/answer", json={"text": "I paid Rs 50,000 on 5 June 2026. Here is the receipt. Please order a refund."})
+    for text in answers:
+        r = client.post(f"/api/court/sessions/{s['id']}/answer", json={"text": text})
         if r.json()["ended"]:
             break
     assert r.json()["ended"] and client.post(f"/api/court/sessions/{s['id']}/answer", json={"text": "x"}).status_code == 409
-    done = client.post(f"/api/court/sessions/{s['id']}/feedback").json()
-    assert done["feedback"]["overall"] > 60
-    assert client.get("/api/court/sessions").json()["sessions"][0]["overall"] == done["feedback"]["overall"]
+    return client.post(f"/api/court/sessions/{s['id']}/feedback").json()["feedback"]
+
+
+def test_court_session(client, case):
+    good = _hearing(client, case["id"], ["I paid Rs 50,000 on 5 June 2026 to the respondent as deposit.", "Here is the receipt and the bank statement for that payment.", "I moved out on 1 May 2026 and gave back the keys that day.",
+                                         "The photos show that the flat was clean and nothing was broken.", "I sent a notice on 10 May 2026 and have the postal receipt.", "Please order a full refund with interest and costs.", "Thank you."])
+    assert good["overall"] > 75
+    assert client.get("/api/court/sessions").json()["sessions"][0]["overall"] == good["overall"]
+    parrot = _hearing(client, case["id"], ["I paid Rs 50,000 on 5 June 2026. Here is the receipt. Please order a refund."] * 7)
+    assert parrot["overall"] < 50 and "same answer" in parrot["improve"][0]
 
 
 def test_advocate_flow(client, make_client, case):
@@ -307,6 +315,7 @@ def test_private_space(client, make_client):
     r = client.post("/api/space/notes", json={"title": "Diary", "text": "On Monday he hit me"}, headers=h).json()
     assert len(r["items"]) == 2
     from sqlalchemy import text
+
     from app.db import engine
     with engine.connect() as c:
         assert all(b"kitchen" not in bytes(row[0]) and b"Monday" not in bytes(row[1]) for row in c.execute(text("select meta, data from safe_items")))
@@ -388,3 +397,19 @@ def test_ai_request_shape_and_model_fallback(monkeypatch):
     monkeypatch.setattr(httpx.Client, "post", reply)
     assert ai.ask_json("sys", "call 9876543210") == {"a": "9876543210"}
     assert calls[0]["model"] != calls[1]["model"] and "9876543210" not in str(calls)
+
+
+def test_translate(client, monkeypatch):
+    from app.services import ai
+    body = {"items": ["Return of your deposit", "Call 15100"], "language": "hi"}
+    assert client.post("/api/tools/translate", json=body).status_code == 503
+    monkeypatch.setattr(ai, "ask_json", lambda *a, **k: {"items": ["जमा राशि की वापसी", "15100 पर कॉल करें"]})
+    assert client.post("/api/tools/translate", json=body).json()["items"][1].startswith("15100")
+    monkeypatch.setattr(ai, "ask_json", lambda *a, **k: {"items": ["one"]})
+    assert client.post("/api/tools/translate", json=body).status_code == 502
+
+
+@pytest.mark.parametrize("question,expected", [("What if he ignores my notice?", "Silence"), ("How much will it cost?", "Usual costs"), ("How long will it take?", "Usual times"), ("Do I need a lawyer?", "15100"),
+                                               ("Will I win?", "Nobody can"), ("Which papers do I need?", "Add these"), ("Tell me about the moon", "do not have a written answer")])
+def test_common_questions_are_answered_without_ai(client, case, question, expected):
+    assert expected in client.post(f"/api/cases/{case['id']}/ask", json={"question": question}).json()["answer"]

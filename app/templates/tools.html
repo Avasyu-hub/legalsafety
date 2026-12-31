@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="wrap page">
+  <div class="page-head"><h1>All tools</h1><p>Use any of these on its own. When you have a case open, they connect to it.</p></div>
+  {% for heading, items in (
+    ("Sort out a problem", (("/start", "file-text", "Start a case", "Your facts, rights, routes, papers and dates in one place."), ("/cases", "folder-open", "My cases", "See your next step and how ready you are."), ("/roi", "calculator", "Is it worth it?", "Cost, time and likely recovery for each route."), ("/portals", "landmark", "Government portals", "Official sites and helplines, and when to use each."))),
+    ("Protect yourself", (("/scamshield", "shield-alert", "ScamShield", "Check a message, link or screenshot for scam signs."), ("/legallens", "file-search", "LegalLens", "Rent, job, loan, freelance, NDA and founder agreements explained."), ("/memory", "calendar", "Documents and dates", "Get told before a warranty, lease or notice period ends."), ("/provenance", "fingerprint", "Provenance Pack", "Show that a photo or file has not been changed."))),
+    ("Get ready and get support", (("/court", "gavel", "Court Simulator", "Practise with a judge, a lawyer and Nyaya the coach."), ("/advocates", "scale", "Get a human", "Free legal aid, and advocates with checked enrolment."), ("/sos", "siren", "SOS", "Alert people you trust with your location."), ("/daily", "lock", "Private safe space", "A hidden vault for people facing abuse. It opens as an everyday weather or recipe page. Press Esc to hide it."))),
+  ) %}
+  <h2 class="mt">{{ heading }}</h2>
+  <div class="grid four mb">
+    {% for path, ico, name, text in items %}
+    <a class="card" href="{{ path }}"><span class="ico">{{ icon(ico) }}</span><h3 class="mt">{{ name }}</h3><p class="muted small">{{ text }}</p></a>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

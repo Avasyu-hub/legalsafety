@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 from app.config import get_settings
 from app.deps import DOCUMENT_TYPES, file_response, limit, read_upload
 from app.models import now
-from app.services import extract, lens, pdf, provenance, roi, scam
+from app.services import ai, extract, lens, pdf, provenance, roi, scam
 from app.services.kb import CATEGORIES, EVIDENCE_KINDS, HELPLINES, PORTALS, STATES
 
 log = logging.getLogger("jurispath.voice")
@@ -95,6 +95,27 @@ class SealCheck(BaseModel):
 @router.post("/tools/provenance/check", dependencies=[limit("sealcheck", 60, 3600)])
 def check_seal(body: SealCheck):
     return provenance.check(body.sha256, body.seal)
+
+
+class Translate(BaseModel):
+    items: list[str] = Field(min_length=1, max_length=40)
+    language: Literal["hi", "bn", "hinglish"]
+
+
+@router.post("/tools/translate", dependencies=[limit("translate", 40, 3600)])
+def translate(body: Translate):
+    source = [i[:1200] for i in body.items]
+    if sum(map(len, source)) > 12_000:
+        raise HTTPException(422, "That is too much text to translate at once.")
+    try:
+        reply = ai.ask_json(f"Translate each item into simple everyday {ai.LANGUAGES[body.language]}. Keep Act names, section numbers, amounts, phone numbers and names unchanged. "
+                            'Same number of items, same order. JSON: {"items": ["..."]}', "\n".join(f"{i}. {t}" for i, t in enumerate(source, 1)), max_tokens=6000)
+    except ai.AIUnavailable as exc:
+        raise HTTPException(503, "Translation is not available right now.") from exc
+    items = reply.get("items")
+    if not isinstance(items, list) or len(items) != len(source):
+        raise HTTPException(502, "Translation did not work this time. Please try again.")
+    return {"items": [ai.clean(i, 3000) for i in items]}
 
 
 # --- Voice (Sarvam). The browser's own speech engine is the fallback. ----------------------------

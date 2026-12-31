@@ -1,6 +1,7 @@
 """Rights Radar, Justice Router, ClaimCheck, readiness and next best action. Pure functions."""
 from __future__ import annotations
 
+import re
 from datetime import date
 
 from app.services import facts as facts_service
@@ -162,6 +163,38 @@ def next_action(case, facts: dict, check: dict, deadlines: list) -> dict:
     if pending:
         return {"title": pending.title, "detail": pending.detail, "link": pending.link, "action": pending.action, "tab": "route"}
     return {"title": "Record the outcome", "detail": "You have finished every step on this route. Mark the case resolved, or choose another route.", "tab": "overview"}
+
+
+def quick_answer(question: str, case, step: dict) -> str:
+    """Plain answers to the most common questions, for when no AI service is available."""
+    options = routes(case.facts)
+    current = next((r for r in options if r["id"] == case.route_id), options[0])
+    stronger = max((r for r in options if r["id"] != current["id"]), key=lambda r: r["scores"]["power"], default=None)
+    q = question.lower()
+
+    def asks(pattern: str) -> bool:
+        return re.search(pattern, q) is not None
+    if asks(r"\b(ignor\w*|no reply|not reply\w*|does ?n.t (reply|respond|answer)|not respond\w*|refus\w*|jawab nahi)\b"):
+        text = "Silence does not end your case. Keep proof that your notice was sent and delivered, and wait until the date you gave has passed."
+        if stronger:
+            text += f" Then move up: {stronger['name']}. {stronger['about']} Cost: {stronger['cost_note']} Time: {stronger['time_note']}"
+        return text + " You can switch in the Route and steps tab."
+    if asks(r"\b(how long|how many (days|months)|when will|time (does|will)|kitna (time|samay))\b"):
+        return "Usual times: " + "; ".join(f"{r['name']}: {r['time_note']}" for r in options) + ". These are typical, not promised. Your own deadlines are in the Dates and history tab."
+    if asks(r"\b(cost|fees?|expens\w*|how much (will|do|does)|free|kharch\w*|paisa lagega)\b"):
+        return "Usual costs: " + "; ".join(f"{r['name']}: {r['cost_note']}" for r in options) + ". An advocate's fee is extra. Free legal aid may be open to you: call 15100. To compare cost with what you may recover, use “Is it worth it?”."
+    if asks(r"\b(lawyer|advocate|vakil|wakil|represent\w*)\b"):
+        level = confidence(case.facts, claimcheck(case.facts, case.evidence), [])
+        return f"{level['title']}. {' '.join(level['reasons'])} You may speak for yourself in most consumer commissions and at Lok Adalat. For a free advocate, call 15100 or open the Advocates page."
+    if asks(r"\b(win|chances?|lose|strong)\b"):
+        missing = claimcheck(case.facts, case.evidence)["missing"][:3]
+        return "Nobody can honestly promise a result. What you control is your proof." + (f" Most useful to add next: {'; '.join(m['label'] for m in missing)}." if missing else " Your main points already have some proof.") + " See the Evidence tab."
+    if asks(r"\b(proof|evidence|documents?|papers?|saboot|sabut)\b"):
+        missing = claimcheck(case.facts, case.evidence)["missing"][:5]
+        return ("Add these next: " + "; ".join(f"{m['label']} (shows {m['for'][:1].lower()}{m['for'][1:]})" for m in missing) + "." if missing else "Each main point has some proof.") + " Keep the original phone and files."
+    if asks(r"\b(what (should|do|can) i do|next step|now what|kya kar\w*|start)\b"):
+        return f"{step['title']}. {step['detail']}"
+    return ""
 
 
 def evidence_kind_guess(filename: str, text: str) -> str:

@@ -1,5 +1,5 @@
-"""Inline Lucide icons (ISC licence), read from one small bundled file."""
-import json
+"""Lucide icons (ISC licence) from one bundled sprite, app/static/icons.svg."""
+import re
 from functools import lru_cache
 
 from markupsafe import Markup
@@ -8,10 +8,11 @@ from app.config import BASE_DIR
 
 
 @lru_cache
-def _all() -> dict[str, str]:
-    return json.loads((BASE_DIR / "static" / "icons.json").read_text())
+def names() -> frozenset[str]:
+    return frozenset(re.findall(r'<symbol id="([^"]+)"', (BASE_DIR / "static" / "icons.svg").read_text()))
 
 
 def icon(name: str, css: str = "") -> Markup:
-    body = _all()[name]  # a typo should fail loudly in tests
-    return Markup(f'<svg class="icon {css}" viewBox="0 0 24 24" aria-hidden="true">{body}</svg>')
+    if name not in names():
+        raise KeyError(f"Icon '{name}' is not in the sprite")
+    return Markup(f'<svg class="icon {css}" aria-hidden="true"><use href="/static/icons.svg#{name}"></use></svg>')
