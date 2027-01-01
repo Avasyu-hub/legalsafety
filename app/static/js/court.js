@@ -51,25 +51,34 @@ async function openFilm(s) {
 }
 function picture(s) {
   const scene = $("#scene").content.cloneNode(true).firstElementChild;
-  return { el: h("div", { class: `court-stage scene-${{ consumer: "consumer", criminal: "criminal", civil: "property" }[s.room] || "civil"}-court` }, scene), speaking: (who) => { for (const x of ["judge", "lawyer"]) $(`#${x}`, scene).classList.toggle("talking", x === who); } };
+  return { el: h("div", { class: `court-stage scene-${{ consumer: "consumer", criminal: "criminal", civil: "property" }[s.room] || "civil"}-court` }, scene), speaking: (who) => { for (const x of ["judge", "lawyer", "nyaya"]) $(`#${x}`, scene).classList.toggle("talking", x === who); } };
 }
 
 async function play(s, fresh = false) {
   $("#intro").hidden = true; current = s;
-  const last = s.turns.at(-1), f = s.feedback, names = { judge: "Judge", lawyer: s.lawyer, you: "You" }, woman = s.room === "closed";
+  const last = s.turns.at(-1), f = s.feedback, names = { judge: "Judge", lawyer: s.lawyer, you: "You", nyaya: "Nyaya, your helper" }, woman = s.room === "closed";
   if (f) endFilm(); else if (!flat && !film) fill(app, h("div", { class: "court3d waiting" }, h("p", {}, "Opening the courtroom")));
   const moving = f ? null : await openFilm(s), view = f ? null : moving || picture(s);
+  // The judge or the lawyer speaks, then Nyaya gives a tip, then it is your turn. Typing or the microphone stops them.
+  let round = 0, busyTalking = false;
+  const caption = (who, text) => fill(line, h("b", {}, names[who]), h("span", {}, text));
   const say = async () => {
     if (last.who === "you") return;
-    hush(); view.speaking(last.who);
-    const voice = woman ? { judge: "lawyer", lawyer: "judge" }[last.who] : last.who; // the voice fits the person on screen
-    const began = Date.now();
-    if (sound) await speak(last.text, s.language, voice);
-    if (Date.now() - began < 900) await new Promise((r) => { setTimeout(r, Math.min(7000, 1200 + last.text.length * 45)); }); // no voice: time to read
-    if (film === moving && turnId === now) view.speaking("");
+    const mine = ++round, live = () => mine === round && turnId === now && film === moving;
+    busyTalking = true;
+    for (const [who, text] of [[last.who, last.text], ...(last.tip && !s.ended ? [["nyaya", last.tip]] : [])]) {
+      hush(); caption(who, text); view.speaking(who);
+      const voice = who === "nyaya" ? "mascot" : woman ? { judge: "lawyer", lawyer: "judge" }[who] : who, began = Date.now(); // the voice fits the one on screen
+      if (sound) await speak(text, s.language, voice);
+      if (live() && Date.now() - began < 900) await new Promise((r) => { setTimeout(r, Math.min(7000, 1200 + text.length * 45)); }); // no voice: time to read
+      if (!live()) return;
+    }
+    yourTurn();
   };
+  const yourTurn = () => { round += 1; busyTalking = false; caption(last.who, last.text); view.speaking(""); };
+  const interrupt = () => { if (busyTalking) { hush(); yourTurn(); } };
   const now = ++turnId;
-  const area = h("textarea", { rows: 2, maxLength: 2000, "aria-label": "Your answer", lang: s.language, placeholder: "Type or speak your answer" });
+  const area = h("textarea", { oninput: interrupt, rows: 2, maxLength: 2000, "aria-label": "Your answer", lang: s.language, placeholder: "Type or speak your answer" });
   const send = h("button", { class: "btn gold", type: "submit" }, icon("send"), "Answer"), tools = h("div", { class: "row" });
   const finish = h("button", { type: "button", class: "btn line", onclick: (e) => busy(e.currentTarget, async () => play(await api(`/api/court/sessions/${s.id}/feedback`, { method: "POST" }))) }, "End and get feedback");
   const form = h("form", { class: "card answer", onsubmit: (e) => { e.preventDefault(); if (!area.value.trim()) return; hush(); busy(send, async () => play(await api(`/api/court/sessions/${s.id}/answer`, { body: { text: area.value } }), true)); } }, area, h("div", { class: "row between mt" }, tools, h("div", { class: "row" }, s.answered > 0 && finish, send)));
@@ -90,7 +99,7 @@ async function play(s, fresh = false) {
   } else fill(app, h("div", { class: "court-head" }, head), f ? h("div", { class: "grid side" }, feedback(f, s), chat) : theatre, !f && h("div", { class: "grid side mt court-more" }, side, chat));
   const log = $(".chat", app); if (!f) log.scrollTop = log.scrollHeight;
   if (f) { scrollTo({ top: 0 }); return; }
-  if (!s.ended) { const mic = await micButton({ language: () => s.language, ontext: (t) => { area.value = `${area.value} ${t}`.trim(); } }); if (mic) add(tools, mic); if (!wasFull && matchMedia("(pointer: fine)").matches) area.focus({ preventScroll: true }); }
+  if (!s.ended) { const mic = await micButton({ language: () => s.language, ontext: (t) => { area.value = `${area.value} ${t}`.trim(); } }); if (mic) { mic.addEventListener("click", interrupt, true); add(tools, mic); } if (!wasFull && matchMedia("(pointer: fine)").matches) area.focus({ preventScroll: true }); }
   if (moving && !moving.opened) {
     moving.opened = true;
     if (fresh) {

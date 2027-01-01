@@ -86,10 +86,10 @@ export class Stage {
   // --- Who is speaking -------------------------------------------------------------------------------
   speaking(who) {
     if (!this.room) return;
-    const { judge, lawyer, face } = this.room;
-    judge.talking = who === "judge"; lawyer.talking = who === "lawyer";
+    const { judge, lawyer, coach, face } = this.room;
+    coach.talking = who === "nyaya"; judge.talking = who === "judge"; lawyer.talking = who === "lawyer";
     judge.target = who === "lawyer" ? face.lawyer : face.you; lawyer.target = who === "lawyer" ? face.you : face.judge;
-    this.cut(who === "judge" || who === "lawyer" ? who : "you");
+    this.cut(["judge", "lawyer", "nyaya"].includes(who) ? who : "you");
   }
 
   // --- Drawing -------------------------------------------------------------------------------------------
@@ -114,7 +114,7 @@ export class Stage {
     });
   }
   still(name, outside = false) { // one finished frame, used to check the scenes
-    if (!outside && ["judge", "lawyer"].includes(name)) this.speaking(name); this.cut(name, outside ? this.city.shots : this.room.shots); this.shotAt = this.shot.time * 0.8; for (const p of [this.room, this.city]) for (let i = 0; i < 30; i += 1) for (const q of p?.people || []) q.tick(this.time + i * 0.05, 0.05); this.frame(0.02); return this.canvas.toDataURL("image/jpeg", 0.86);
+    if (!outside && ["judge", "lawyer", "nyaya"].includes(name)) this.speaking(name); this.cut(name, outside ? this.city.shots : this.room.shots); this.shotAt = this.shot.time * 0.8; for (const p of [this.room, this.city]) for (let i = 0; i < 30; i += 1) for (const q of p?.people || []) q.tick(this.time + i * 0.05, 0.05); this.frame(0.02); return this.canvas.toDataURL("image/jpeg", 0.86);
   }
   preview() { this.city = buildCity(this.spec); this.scene = new T.Scene(); this.scene.add(this.city.group); this.scene.fog = this.city.fog; this.scene.environment = this.env; this.scene.environmentIntensity = 0.5; }
   end() {

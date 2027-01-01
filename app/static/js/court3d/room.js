@@ -13,6 +13,7 @@ const BACK = -6;
 
 export function buildRoom({ look, room: kind, accused, title, city, seed }) {
   const plan = PLAN[kind] || PLAN.civil, { W, D, H, rise } = plan, r = dice(`${seed}${kind}`), g = new T.Group(), people = [], fans = [];
+  const coach = owl();
   const wood = surface("wood", plan.wood, 0.5), dark = surface("wood", kind === "consumer" ? "#7d5430" : "#3f2211", 0.5), gold = mat("#d3a93c", 0.32, { metalness: 0.75 }), front = BACK + D, mid = BACK + D / 2;
   const closed = kind === "closed", inside = look.inside;
   const wall = surface("plaster", closed ? "#eadfd2" : inside.wall, 0.95, [3, 2]), dado = plan.panel ? wood : mat(kind === "labour" ? "#7f9a86" : closed ? "#b7a08e" : inside.dado, 0.85);
@@ -110,22 +111,22 @@ export function buildRoom({ look, room: kind, accused, title, city, seed }) {
     }
     if (kind === "criminal" && accused) { add({ outfit: "police", hair: "short", moustache: true, skin: pick() }, you.x - 1.15, 0, you.z + 0.75, 2.5); stand(g, wood, dark, new T.Vector3(W / 2 - 2.1, 0.16, -1.6), false); }
   }
-  const avatar = add({ outfit: "kurta", color: accused ? "#8a97a0" : "#3c6e8f", hair: "short", skin: SKIN[0], face: false, seated: closed }, you.x, you.y, you.z, Math.PI + (accused ? -0.5 : 0.15));
+  const avatar = add({ outfit: "kurta", color: accused ? "#8a97a0" : "#3c6e8f", hair: "short", skin: SKIN[0], seated: closed }, you.x, you.y, you.z, Math.PI + (accused ? -0.5 : 0.15));
   const lawyer = add(closed ? { speaks: true, outfit: "advocate", hair: "short", skin: SKIN[1], moustache: true } : { speaks: true, outfit: "advocate", woman: true, hair: "bun", hairColor: "#1b120e", skin: SKIN[2] }, foe.x, 0, foe.z, accused ? -1.9 : 1.9);
 
   // Advocates' table, railing, and people waiting
   if (!closed) {
     const tz = 0.55; desk(g, wood, dark, 0, tz, 3.4, 0.85); files(g, r, -1.2, 0.78, tz); files(g, r, 0.9, 0.78, tz + 0.1); files(g, r, 0.2, 0.78, tz - 0.1);
-    for (const [x, woman] of [[-0.8, false], [0.55, true]]) { chair(x, 0, tz + 0.72, Math.PI, 1, "#3e4650"); add({ outfit: "advocate", woman, hair: woman ? "long" : "short", skin: pick(), seated: true, face: false }, x, 0.02, tz + 0.68, Math.PI); }
+    for (const [x, woman] of [[-0.8, false], [0.55, true]]) { chair(x, 0, tz + 0.72, Math.PI, 1, "#3e4650"); add({ outfit: "advocate", woman, hair: woman ? "long" : "short", skin: pick(), seated: true }, x, 0.02, tz + 0.68, Math.PI); }
     const rail = 2.05; for (const s of [-1, 1]) { const len = W / 2 - 0.9; box(g, len, 0.07, 0.1, dark, s * (0.8 + len / 2), 0.92, rail); copies(g, new T.CylinderGeometry(0.025, 0.03, 0.88, 8), wood, Array.from({ length: Math.floor(len / 0.19) }, (_, i) => [s * (0.9 + i * 0.19), 0.44, rail])); }
     const rows = Math.max(1, Math.floor((front - rail - 1) / 1.15)), cloths = ["#b04a3c", "#386a82", "#d9c089", "#5d7a54", "#8b5b83", "#e6e1d4", "#c9772e", "#46566a"];
     for (let row = 0; row < rows; row += 1) for (const s of [-1, 1]) {
       const z = rail + 1 + row * 1.15, x = s * (W / 4 + 0.35), bw = W / 2 - 1.3; box(g, bw, 0.05, 0.42, wood, x, 0.45, z); box(g, bw, 0.42, 0.05, wood, x, 0.78, z + 0.24, { rx: 0.1 }); for (const e of [-1, 1]) box(g, 0.06, 0.95, 0.5, dark, x + (e * bw) / 2, 0.47, z + 0.05);
-      const seats = Math.floor(bw / 0.75); for (let i = 0; i < seats; i += 1) if (r() > 0.45 && people.length < 24) { const woman = r() > 0.55; add({ outfit: woman ? (r() > 0.6 ? "kurta" : "sari") : r() > 0.5 ? "shirt" : "kurta", woman, color: cloths[Math.floor(r() * cloths.length)], hair: woman ? ["bun", "long", "scarf"][Math.floor(r() * 3)] : r() > 0.85 ? "bald" : "short", hairColor: r() > 0.7 ? "#9a958e" : "#17110e", skin: pick(), seated: true, face: false }, x - bw / 2 + 0.45 + i * 0.75, 0.02, z - 0.02, Math.PI + (r() - 0.5) * 0.3); }
+      const seats = Math.floor(bw / 0.75); for (let i = 0; i < seats; i += 1) if (r() > 0.45 && people.length < 24) { const woman = r() > 0.55; add({ outfit: woman ? (r() > 0.6 ? "kurta" : "sari") : r() > 0.5 ? "shirt" : "kurta", woman, color: cloths[Math.floor(r() * cloths.length)], hair: woman ? ["bun", "long", "scarf"][Math.floor(r() * 3)] : r() > 0.85 ? "bald" : "short", hairColor: r() > 0.7 ? "#9a958e" : "#17110e", skin: pick(), seated: true }, x - bw / 2 + 0.45 + i * 0.75, 0.02, z - 0.02, Math.PI + (r() - 0.5) * 0.3); }
     }
     if (kind !== "consumer") shelves(g, r, dark, W / 2 - 0.22, BACK + 1.1, Math.min(2.6, H - 1.2));
-    const coach = owl(); coach.position.set(accused ? 1.25 : -0.25, 0.78, tz - 0.12); coach.rotation.y = accused ? -2.1 : 2.2; coach.scale.setScalar(0.85); g.add(coach);
-  } else { const coach = owl(); desk(g, wood, dark, you.x + 0.1, you.z - 1.05, 1.2, 0.5); coach.position.set(you.x + 0.45, 0.78, you.z - 1.05); coach.rotation.y = -0.1; coach.scale.setScalar(0.8); g.add(coach); tube(g, 0.032, 0.026, 0.1, new T.MeshStandardMaterial({ color: "#e8f4f8", roughness: 0.1, transparent: true, opacity: 0.55 }), you.x - 0.25, 0.83, you.z - 1); }
+    coach.position.set(accused ? 1.25 : -0.25, 0.78, tz - 0.12); coach.rotation.y = accused ? -2.1 : 2.2; coach.scale.setScalar(0.85); g.add(coach);
+  } else { desk(g, wood, dark, you.x + 0.1, you.z - 1.05, 1.2, 0.5); coach.position.set(you.x + 0.45, 0.78, you.z - 1.05); coach.rotation.y = -0.1; coach.scale.setScalar(0.8); g.add(coach); tube(g, 0.032, 0.026, 0.1, new T.MeshStandardMaterial({ color: "#e8f4f8", roughness: 0.1, transparent: true, opacity: 0.55 }), you.x - 0.25, 0.83, you.z - 1); }
 
   if (!closed) for (const [x, z] of kind === "criminal" ? [[-2.6, -1.4], [2.6, -1.4], [0, 3.6]] : [[-2.2, -0.9], [2.2, 2.6]]) { // ceiling fans
     const drop = H > 4.4 ? 1.1 : 0.5, fan = new T.Group(); fan.position.set(x, H - drop, z); g.add(fan); tube(g, 0.015, 0.015, drop, mat("#6c6a64", 0.5), x, H - drop / 2, z, { cast: false }); fan.userData.live = true; tube(fan, 0.1, 0.12, 0.13, mat("#e8e2d2", 0.5), 0, 0, 0, { cast: false });
@@ -147,15 +148,17 @@ export function buildRoom({ look, room: kind, accused, title, city, seed }) {
   const v = (x, y, z) => new T.Vector3(x, y, z), face = { judge: v(0, rise + 0.06 + 1.19, seat + 0.05), lawyer: v(foe.x, 1.6, foe.z), you: v(you.x, you.y + (closed ? 1.2 : 1.6), you.z) };
   const toward = (from, to, d) => from.clone().add(to.clone().sub(from).setY(0).normalize().multiplyScalar(d));
   const eyes = face.you.clone().add(v(0, 0.02, closed ? 0.1 : 0.72)), near = toward(face.lawyer, face.you, closed ? 1.5 : 1.75);
+  const perch = (far, up) => coach.position.clone().add(v(Math.sin(coach.rotation.y) * far, up, Math.cos(coach.rotation.y) * far)); // in front of Nyaya
   const shots = {
     wide: { from: v(W * 0.27, H * 0.56, Math.min(front - 0.6, closed ? 2.2 : 5.6)), to: v(W * 0.19, H * 0.5, closed ? 1.5 : 3.4), at: v(-0.2, rise + 0.85, -3.4), fov: closed ? 64 : 56, you: true, time: 7 },
     judge: { from: v(accused ? -0.8 : 0.8, rise + 1.3, -2.1), to: v(accused ? -0.55 : 0.55, rise + 1.28, -2.45), at: face.judge.clone().add(v(accused ? 0.1 : -0.1, -0.16, 0)), fov: 30, time: 16 },
     lawyer: { from: near.clone().add(v(0.1, 0.02, 0.2)), to: near.clone().add(v(-0.05, 0, 0.1)), at: face.lawyer.clone().add(v(0, -0.16, 0)), fov: 32, time: 16 },
     you: { from: eyes, to: eyes.clone().add(v(0, 0, -0.12)), at: face.judge.clone().lerp(face.lawyer, 0.34).add(v(0, -0.2, 0)), fov: 56, time: 9, hand: true },
+    nyaya: { from: perch(0.95, 0.42), to: perch(0.85, 0.38), at: perch(0, 0.2), fov: 34, time: 10 },
   };
   bake(g);
   judge.target = face.you; lawyer.target = face.judge;
-  return { group: g, people, judge, lawyer, avatar, face, shots, tick(t, dt) { for (const f of fans) f.rotation.y += dt * 3.2; if (dust) { dust.rotation.y = Math.sin(t * 0.05) * 0.02; dust.position.y = Math.sin(t * 0.2) * 0.08; } } };
+  return { group: g, people, judge, lawyer, coach, avatar, face, shots, tick(t, dt) { coach.tick(t, dt); for (const f of fans) f.rotation.y += dt * 3.2; if (dust) { dust.rotation.y = Math.sin(t * 0.05) * 0.02; dust.position.y = Math.sin(t * 0.2) * 0.08; } } };
 }
 
 const folds = (w, h) => { const g = new T.PlaneGeometry(w, h, 30, 1), p = g.attributes.position; for (let i = 0; i < p.count; i += 1) p.setZ(i, Math.sin((p.getX(i) / w) * 32) * 0.028); g.computeVertexNormals(); return g; };

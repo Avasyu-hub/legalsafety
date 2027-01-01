@@ -48,14 +48,18 @@ export async function micButton({ language, ontext, label = "Speak" }) {
 }
 
 let playing = null;
-export function hush() { playing?.pause(); playing = null; window.speechSynthesis?.cancel(); }
+let asked = 0;
+export function hush() { asked += 1; playing?.pause(); playing = null; window.speechSynthesis?.cancel(); }
 
 export async function speak(text, language = "en", speaker = "mascot") {
   hush();
+  const mine = asked; // if someone stops the voice while it is still loading, it must not start late
   const { features } = await me();
+  if (mine !== asked) return;
   if (features.voice) {
     try {
       const res = await api("/api/voice/speak", { body: { text: text.slice(0, 1000), language, speaker }, raw: true });
+      if (mine !== asked) return;
       const audio = new Audio(URL.createObjectURL(await res.blob()));
       playing = audio;
       await audio.play();
@@ -63,7 +67,7 @@ export async function speak(text, language = "en", speaker = "mascot") {
       return;
     } catch { /* use the browser voice */ }
   }
-  if (!window.speechSynthesis) return;
+  if (!window.speechSynthesis || mine !== asked) return;
   const u = new SpeechSynthesisUtterance(text);
   u.lang = CODES[language] || "en-IN";
   u.rate = 0.96;

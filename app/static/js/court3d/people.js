@@ -184,6 +184,10 @@ export function owl() {
     put(g, new T.ConeGeometry(0.025, 0.06, 10), teal, s * 0.065, 0.385, 0, { rz: s * -0.35 }); blob(g, mat("#085049", 0.7), s * 0.1, 0.16, 0, 0.022, 0.09, 0.06); blob(g, gold, s * 0.035, 0.01, 0.06, 0.026, 0.012, 0.035);
   }
   put(g, new T.ConeGeometry(0.014, 0.035, 10), gold, 0, 0.285, 0.1, { rx: 2.5 });
+  const beak = put(g, new T.ConeGeometry(0.01, 0.026, 8), mat("#c99a2a", 0.5), 0, 0.272, 0.093, { rx: 2.7 }); beak.userData.live = true;
   tube(g, 0.062, 0.068, 0.045, dark, 0, 0.39, -0.005); box(g, 0.19, 0.01, 0.19, dark, 0, 0.416, -0.005, { ry: Math.PI / 4 }); box(g, 0.004, 0.07, 0.004, gold, 0.11, 0.385, 0.0);
+  bake(g); g.userData.live = true; g.talking = false;
+  let lively = 0, turn = null; // she bobs and opens her beak while she gives a tip
+  g.tick = (t, dt) => { turn ??= g.rotation.y; lively += ((g.talking ? 1 : 0) - lively) * Math.min(1, dt * 6); g.rotation.y = turn + Math.sin(t * 1.7) * 0.09 * lively; g.rotation.z = Math.sin(t * 2.3) * 0.045 * lively; beak.position.y = 0.272 - Math.abs(Math.sin(t * 9) * Math.sin(t * 3.7)) * 0.014 * lively; };
   return g;
 }

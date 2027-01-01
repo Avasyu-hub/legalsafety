@@ -108,14 +108,20 @@ CLOSE = ("judge", "I have heard enough for today. In one or two sentences, what 
 DONE = {"en": "Thank you. The matter is reserved for orders. You may see your feedback now.", "hi": "धन्यवाद। आदेश सुरक्षित रखा जाता है। अब आप अपना फ़ीडबैक देख सकते हैं।", "bn": "ধন্যবাদ। আদেশ সংরক্ষিত রইল। এখন আপনার ফিডব্যাক দেখতে পারেন।"}
 
 
+OPEN_TIP = {"en": "I am Nyaya. I will help you after each question. Say what happened first, then what you want.", "hi": "मैं न्याया हूँ। हर सवाल के बाद मैं आपकी मदद करूँगी। पहले बताइए क्या हुआ, फिर बताइए आप क्या चाहते हैं।",
+            "bn": "আমি ন্যায়া। প্রতিটি প্রশ্নের পরে আমি আপনাকে সাহায্য করব। আগে বলুন কী হয়েছে, তারপর বলুন আপনি কী চান।"}
+OPEN_TIP_ACCUSED = {"en": "I am Nyaya. I will help you after each question. You have the right to a lawyer. If you cannot pay, ask the court for free legal aid.", "hi": "मैं न्याया हूँ। हर सवाल के बाद मैं आपकी मदद करूँगी। वकील पाना आपका अधिकार है। पैसे न हों तो अदालत से मुफ़्त कानूनी सहायता माँगिए।",
+                    "bn": "আমি ন্যায়া। প্রতিটি প্রশ্নের পরে আমি আপনাকে সাহায্য করব। উকিল পাওয়া আপনার অধিকার। টাকা না থাকলে আদালতের কাছে বিনা খরচে আইনি সহায়তা চান।"}
+
+
 def _lang(language: str) -> int:
     return {"hi": 2, "bn": 3}.get(language, 1)
 
 
 def opening(language: str, kind: str = "money", city: str = "") -> dict:
     """The first line. The city is kept with it, because the session has no field of its own for it."""
-    lines = OPEN_ACCUSED if kind == "accused" else OPEN
-    return {"who": "judge", "text": lines.get(language, lines["en"]), "tip": "", "city": city}
+    lines, tips = (OPEN_ACCUSED, OPEN_TIP_ACCUSED) if kind == "accused" else (OPEN, OPEN_TIP)
+    return {"who": "judge", "text": lines.get(language, lines["en"]), "tip": tips.get(language, tips["en"]), "city": city}
 
 
 def _script(kind: str) -> list[tuple] | tuple[tuple, ...]:

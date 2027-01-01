@@ -447,3 +447,9 @@ def test_visitor_address_comes_only_from_a_trusted_header(monkeypatch):
     for name in ("x-real-ip", "x-forwarded-for"):
         monkeypatch.setattr(get_settings(), "client_ip_header", name)
         assert client_ip(request) == "203.0.113.9"
+
+
+def test_nyaya_helps_from_the_first_question(client):
+    for language in ("en", "hi", "bn"):
+        for kind in ("consumer", "accused"):
+            assert _open(client, kind=kind, language=language)["turns"][0]["tip"]
