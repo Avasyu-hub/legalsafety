@@ -12,7 +12,7 @@ from app.crypto import hash_token, new_token, sha256
 from app.db import get_db
 from app.deps import MEDIA_TYPES, CaseAccess, case_access, current_user, file_response, limit, optional_user, read_upload
 from app.models import Case, CaseShare, Deadline, Document, Evidence, Step, User, now
-from app.services import ai, documents, extract, facts, insights, pdf, provenance, store
+from app.services import ai, documents, extract, facts, insights, pdf, provenance, saath, store
 from app.services import deadlines as deadline_service
 from app.services.kb import CATEGORIES, EVIDENCE_KINDS, STATES, parse_iso
 from app.services.textparse import find_amounts, find_dates
@@ -51,7 +51,7 @@ def summary_view(db: Session, case: Case) -> dict:
             "summary": case.facts.get("summary") or case.story[:160], "respondent": case.facts.get("respondent"), "amount": case.facts.get("amount"),
             "readiness": ready["percent"], "steps_done": done, "steps_total": len(case.steps), "next_deadline": deadline_view(upcoming) if upcoming else None,
             "next_action": insights.next_action(case, case.facts, check, dates), "updated_at": case.updated_at.isoformat() + "Z", "created_at": case.created_at.isoformat() + "Z",
-            "quiet_days": (now() - case.updated_at).days}
+            "quiet_days": (now() - case.updated_at).days, "saath_ok": get_settings().saath_enabled and saath.allowed(case)}
 
 
 def full_view(db: Session, access: CaseAccess, preference: str = "balanced") -> dict:
@@ -61,7 +61,7 @@ def full_view(db: Session, access: CaseAccess, preference: str = "balanced") -> 
     route = next((f for f in cat.forums if f.id == case.route_id), None)
     data = summary_view(db, case)
     data.update({
-        "role": access.role, "actor": access.actor, "story": case.story, "facts": case.facts, "language": case.language, "sensitive": cat.sensitive,
+        "role": access.role, "actor": access.actor, "saath": saath.badge(db, case) if access.role == "owner" else None, "story": case.story, "facts": case.facts, "language": case.language, "sensitive": cat.sensitive,
         "completeness": facts.completeness(case.facts), "rights": insights.rights(case.facts), "routes": insights.routes(case.facts, preference),
         "route_id": case.route_id, "route_name": route.name if route else None,
         "steps": [{"id": s.id, "title": s.title, "detail": s.detail, "duration": s.duration, "link": s.link, "action": s.action, "done": s.done_at is not None, "done_at": s.done_at.isoformat() + "Z" if s.done_at else None} for s in case.steps],
@@ -110,7 +110,7 @@ def list_cases(user: User | None = Depends(optional_user), db: Session = Depends
     if user is None:
         return {"cases": []}
     rows = db.query(Case).filter_by(user_id=user.id).order_by(Case.updated_at.desc()).all()
-    return {"cases": [summary_view(db, c) for c in rows]}
+    return {"cases": [{**summary_view(db, c), "saath": saath.badge(db, c)} for c in rows]}
 
 
 @router.get("/{case_id}")
@@ -149,6 +149,8 @@ def update_facts(body: FactsUpdate, access: CaseAccess = Depends(case_access), d
         case.steps.clear()
         found["answers"] = facts.implied_answers(category, case.story)
         store.log_event(db, case, "system", f"Category changed to {CATEGORIES[category].label}")
+        if CATEGORIES[category].sensitive:
+            saath.leave(db, case.id)  # not used where the other side may be dangerous
     if "state" in given and given["state"] and given["state"] not in STATES:
         raise HTTPException(422, "Please choose a state from the list.")
     if given.get("incident_date") and not parse_iso(given["incident_date"]):

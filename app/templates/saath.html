@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% set script = "saath-page" %}
+{% block main %}
+<div class="wrap page">
+  <div class="page-head"><h1>You may not be the only one</h1><p>A landlord keeps ₹20,000 from ten tenants. Each one gives up, because ₹20,000 is not worth a court case. Together it is ₹2 lakh and a clear pattern. Saath, which means together, helps those ten people find each other.</p></div>
+  <div class="grid side">
+    <div class="stack">
+      <div id="app"><div class="loading"></div></div>
+      <section class="card">
+        <h2>How it works</h2>
+        <ol class="flow">
+          <li><h3>You give one detail</h3><p>The other side's phone number, UPI ID or GST number, from inside your case.</p></li>
+          <li><h3>We check quietly</h3><p>If someone else reported the same one, you both see only “1 other person”.</p></li>
+          <li><h3>You both agree</h3><p>Names and contacts open only between two people who both said yes.</p></li>
+          <li><h3>You act together</h3><p>Compare dates, share proof, and prepare one joint notice or complaint.</p></li>
+        </ol>
+      </section>
+    </div>
+    <aside class="stack">
+      <section class="card sunk"><h3>What we never do</h3><ul class="small"><li>Show a public list of names or numbers.</li><li>Let anyone search for a person.</li><li>Tell others your name, city, amount or story without your yes.</li><li>Say that someone is guilty. A match is not proof.</li></ul></section>
+      <section class="card sunk"><h3>Can people really complain together?</h3><p class="small">Often, yes. Consumers with the same grievance can file one joint complaint. Workers of one establishment can file a single wage claim. Police can register one FIR when one conspiracy cheated many people. For rent and loans, a joint notice adds weight, and an advocate can tell you if a joint case fits.</p></section>
+      <div class="note amber">{{ icon("triangle-alert") }}<div>Saath is not used for domestic violence or harassment, because the other person could join to find out who spoke up. Use the <a href="/daily">private safe space</a> instead.</div></div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

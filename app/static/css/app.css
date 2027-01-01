@@ -142,3 +142,15 @@ dialog { border: 0; border-radius: 18px; padding: 0; width: min(540px, calc(100v
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } html { scroll-behavior: auto; } }
 @media print { .top, .foot, .sos-fab, .tabs, .btn { display: none !important; } }
 @media (max-width: 699px) { .stats { grid-template-columns: 1fr 1fr; } #toasts { bottom: 5.6rem !important; } }
+
+/* Saath */
+.tabs .count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; margin-left: .4rem; border-radius: 99px; background: var(--teal); color: #fff; font-size: .75rem; }
+.saath-card.found { border-color: var(--teal); background: linear-gradient(90deg, var(--teal-soft), #fff 70%); }
+.match { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding: 1.5rem; border-radius: var(--radius); background: var(--sunk); } .match h2 { margin-bottom: .2rem; } .match .grow { min-width: 230px; }
+.match.found { background: var(--navy); color: #dfe6ee; } .match.found h2 { color: #fff; font-size: clamp(1.6rem, 4.5vw, 2.3rem); font-weight: 800; } .match.found p { font-size: 1.08rem; }
+.faces { display: flex; padding-left: 12px; } .faces span { width: 58px; height: 58px; margin-left: -12px; border-radius: 50%; display: grid; place-items: center; background: #dcd3ba; color: var(--navy); border: 3px solid var(--sunk); font: 800 .95rem var(--head); } .faces .me { background: var(--gold-bright); z-index: 1; }
+.match.found .faces span { border-color: var(--navy); } .match.found .faces span:not(.me) { background: #a9dcd5; } .match.found .faces .open { background: #fff !important; font-size: 1.3rem; } .faces .wait { background: transparent; border: 3px dashed var(--line-strong) !important; margin-left: 8px; color: var(--muted); animation: breathe 2.4s ease-in-out infinite; }
+.match.pop { animation: pop .5s ease-out; } .match.pop .faces span:not(.me) { animation: arrive .7s cubic-bezier(.2, 1.4, .4, 1) backwards .15s; }
+@keyframes breathe { 50% { opacity: .35; } } @keyframes pop { from { transform: scale(.97); opacity: .4; } } @keyframes arrive { from { transform: translateX(90px) scale(.3); opacity: 0; } }
+.chat.scroll { max-height: 380px; overflow-y: auto; } .bubble .when { opacity: .7; margin-top: .2rem; }
+.saath-band { background: var(--navy); color: #dfe6ee; } .saath-band .wrap { align-items: center; gap: 2rem; } .saath-band h2 { color: #fff; font-size: clamp(1.5rem, 3.4vw, 2.1rem); } .saath-band .match { background: var(--navy-2); } .saath-band .match h3 { color: #fff; font-size: 1.4rem; margin: 0 0 .2rem; } .saath-band .match .faces span { border-color: var(--navy-2); }

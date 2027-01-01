@@ -339,6 +339,166 @@ I am a citizen of India. I enclose the fee of ₹10 [or: I am exempt as a Below 
     return title, body
 
 
+_JOINT_DEMAND = {
+    "tenancy": ("return of our security deposits and other dues", "Each of us paid you a refundable deposit or is owed dues under our tenancy. Withholding them without proven, lawful deductions is a breach of the tenancy terms and of the Indian Contract Act, 1872, and of the tenancy law in force in the state."),
+    "money_recovery": ("payment of the amounts you owe us", "Your failure to pay each of us is a breach of our agreements. We are entitled to recover the amounts with interest and damages under section 73 of the Indian Contract Act, 1872."),
+    "property": ("performance of your obligations to us", "Your acts are in breach of our agreements. We reserve our rights to possession, refund with interest and damages, including under the Real Estate (Regulation and Development) Act, 2016 where it applies."),
+    "other": ("resolution of our grievances", "Your acts have caused loss to each of us, for which we hold you responsible."),
+}
+
+
+def joint(category: str, facts: dict, people: list[dict]) -> tuple[str, str]:
+    """One paper for several people who agreed to share their details. Each person signs for their own facts."""
+    them, place, today = _gap(facts.get("respondent"), "name of the other side"), GAP.format("place"), nice(date.today())
+    amounts = [p.get("amount") or 0 for p in people]
+    total = inr(sum(amounts)) if any(amounts) else GAP.format("total amount")
+    when = {p["name"]: parse_iso(p.get("date")) for p in people}
+
+    def person(i: int, p: dict) -> str:
+        lines = [f"{i}. {p['name']}" + (f", {p['place']}" if p.get("place") else ""), f"   Contact: {p['contact']}", f"   Address: {GAP.format('full address of ' + p['name'])}"]
+        lines += [f"   Amount: {inr(p['amount'])}"] if p.get("amount") else []
+        return "\n".join(lines)
+
+    who = "\n\n".join(person(i, p) for i, p in enumerate(people, 1))
+    accounts = "\n\n".join(f"{i}. {p['name']}" + (f" ({nice(d)})" if (d := parse_iso(p.get("date"))) else "") + f"\n{p['text']}" for i, p in enumerate(people, 1))
+    dated = sorted((d, name) for name, d in when.items() if d)
+    timeline = "\n".join(f"{nice(d)}: {name}" for d, name in dated) if len(dated) > 1 else ""
+    proof = "\n".join(f"{p['name']}: {', '.join(p['files']) if p.get('files') else '[List the copies you attach]'}" for p in people)
+    sign = f"\n\nPlace: {place}\nDate: {today}\n" + "".join(f"\n\n______________________\n{p['name']}" for p in people)
+    facts_part = f"THE PEOPLE\n\n{who}\n\nWHAT HAPPENED TO EACH OF US\n\n{accounts}" + (f"\n\nTHE PATTERN, IN DATE ORDER\n\n{timeline}" if timeline else "")
+    own = "Each of us confirms only the facts stated under our own name, which are true to our knowledge and belief."
+
+    if category == "consumer":
+        return "Joint consumer complaint", f"""BEFORE THE [Fill in: DISTRICT or STATE] CONSUMER DISPUTES REDRESSAL COMMISSION, {place}
+Consumer Complaint No. ________ of {date.today().year}
+(Joint complaint under section 35(1)(a) of the Consumer Protection Act, 2019)
+
+{chr(10).join(f"{i}. {p['name']}" for i, p in enumerate(people, 1))}
+... Complainants
+
+Versus
+
+{them}
+[Fill in: their full address]
+... Opposite Party
+
+{facts_part}
+
+WHY WE COMPLAIN TOGETHER
+
+We have the same grievance against the same Opposite Party. In Brigade Enterprises Ltd. v. Anil Kumar Virmani (17 December 2021), the Supreme Court held that consumers with a common grievance may join in one complaint, and need not file it in a representative capacity under section 35(1)(c). We complain only for ourselves.
+
+LEGAL GROUNDS
+
+Each of us is a consumer under section 2(7). The acts of the Opposite Party amount to a defect in goods and/or deficiency in service and/or an unfair trade practice under sections 2(10), 2(11) and 2(47). Each complaint is within the two years allowed by section 69. [Correct this if it is not so for anyone.]
+
+RELIEF SOUGHT
+
+(a) Refund to each complainant of the amount shown against their name, {total} in all, with interest;
+(b) Compensation of [Fill in: amount] to each complainant;
+(c) Costs of this complaint;
+(d) Any other relief the Commission finds fit.
+
+DOCUMENTS
+
+{proof}
+
+VERIFICATION
+
+{own} None of us has filed another complaint on the same subject.{sign}
+
+Before you file: every complainant signs and gives an affidavit. Ask the Commission or an advocate whether your payments are added together to decide between the District and State Commission."""
+    if category == "employment":
+        return "Joint wage claim", f"""To,
+The Authority under section 45 of the Code on Wages, 2019
+{place}
+
+Subject: Single application for several employees of {them}, under section 45(5) of the Code on Wages, 2019
+
+Sir/Madam,
+
+We are or were employed in the same establishment:
+
+Employer: {them}
+Establishment and address: [Fill in]
+
+{facts_part}
+
+AMOUNT DUE
+
+Total claimed for all of us: {total}
+[Fill in: month-wise break-up for each person]
+
+Section 45(5) allows a single application for any number of employees of an establishment. We request you to call the employer, direct payment of each person's dues, and award compensation under section 45.
+
+DOCUMENTS
+
+{proof}
+
+{own}{sign}
+
+Before you file: ask the labour office for the form your state uses for a group claim."""
+    if category == "online_fraud":
+        return "Joint police complaint", f"""To,
+The Officer in Charge
+Cyber Crime Police Station, {place}
+
+Subject: Several people cheated by the same person or group: request for registration of an FIR under section 173 of the Bharatiya Nagarik Suraksha Sanhita, 2023
+
+Sir/Madam,
+
+We were cheated separately and later found that the same details were used against each of us.
+
+Accused: {them}
+Phone, UPI ID, account or GST number used against all of us: [Fill in]
+
+{facts_part}
+
+Total lost by all of us: {total}
+
+Transaction IDs (UTR) and cybercrime complaint numbers:
+{chr(10).join(f"{p['name']}: [Fill in]" for p in people)}
+
+These facts appear to disclose cheating (BNS s.318(4)), cheating by personation (BNS s.319(2)), criminal conspiracy (BNS s.61) and offences under sections 66C and 66D of the Information Technology Act, 2000. Please apply the correct sections.
+
+In State (NCT of Delhi) v. Khimji Bhai Jadeja, 2026 INSC 25, the Supreme Court held that a single FIR may be registered where one conspiracy cheated many people. We request that our complaints be looked at together, and that the banks concerned be alerted so that any money left can be held.
+
+We attach copies of:
+{proof}
+
+{own}{sign}
+
+Important: this does not replace your own report. Each person should also call 1930 and file at cybercrime.gov.in, so that the bank can act on their own transaction."""
+    subject, law = _JOINT_DEMAND.get(category, _JOINT_DEMAND["other"])
+    cheque = "\n\nImportant: for a bounced cheque, each person must also send their own notice under section 138 of the Negotiable Instruments Act, 1881 within 30 days of the bank's memo. This joint notice does not replace it." if category == "cheque_bounce" else ""
+    return "Joint demand notice", f"""JOINT DEMAND NOTICE
+By Speed Post with acknowledgement, and by email
+
+Date: {today}
+
+To,
+{them}
+[Fill in: their full address]
+
+Subject: Notice for {subject}
+
+Sir/Madam,
+
+We write together because each of us has the same problem with you.
+
+{facts_part}
+
+{law}
+
+DEMAND
+
+We call upon you to settle with each of us, {total} in all, within 15 days of receiving this notice.
+
+If you do not, each of us will start legal proceedings before the appropriate forum, and will support the others with evidence, at your risk as to costs and consequences. We remain open to a fair written settlement within this period.
+
+{own} This notice is without prejudice to the other rights of each of us.{sign}{cheque}"""
+
+
 def _certificate(me: str, address: str, place: str, today: str, evidence: list) -> str:
     rows = "\n".join(f"{i}. {e.filename}\n   SHA-256: {e.sha256}" for i, e in enumerate(evidence, 1)) or "[Upload your files first, so their hash values appear here]"
     return f"""CERTIFICATE UNDER SECTION 63(4) OF THE BHARATIYA SAKSHYA ADHINIYAM, 2023

@@ -4,7 +4,7 @@ from __future__ import annotations
 import uuid
 from datetime import UTC, date, datetime
 
-from sqlalchemy import Boolean, Date, DateTime, Float, ForeignKey, Integer, LargeBinary, String, Text
+from sqlalchemy import Boolean, Date, DateTime, Float, ForeignKey, Integer, LargeBinary, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base, EncryptedJSON, EncryptedText
@@ -206,6 +206,77 @@ class HelpRequest(Base):
     contact: Mapped[str] = mapped_column(EncryptedText)
     status: Mapped[str] = mapped_column(String(12), default="pending")  # pending|accepted|declined|closed
     reply: Mapped[str] = mapped_column(EncryptedText, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
+# --- Saath: people with a problem with the same person or company --------------------------------
+
+class SaathGroup(Base):
+    __tablename__ = "saath_groups"
+    id: Mapped[str] = pk()
+    last_number: Mapped[int] = mapped_column(Integer, default=0)  # "Person 3" is never given to someone else
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
+class SaathEntry(Base):
+    """One case taking part. `card` holds what its owner chose to show people they agree to."""
+    __tablename__ = "saath_entries"
+    id: Mapped[str] = pk()
+    case_id: Mapped[str] = mapped_column(String(32), ForeignKey("cases.id", ondelete="CASCADE"), unique=True)
+    group_id: Mapped[str] = owner("saath_groups.id")
+    number: Mapped[int] = mapped_column(Integer)
+    card: Mapped[dict | None] = mapped_column(EncryptedJSON, nullable=True)
+    read_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
+class SaathKey(Base):
+    """Only a keyed fingerprint of the phone, UPI ID or GST number is kept, plus a masked hint for its owner."""
+    __tablename__ = "saath_keys"
+    id: Mapped[str] = pk()
+    entry_id: Mapped[str] = owner("saath_entries.id")
+    kind: Mapped[str] = mapped_column(String(10))  # phone | upi | gst
+    code: Mapped[str] = mapped_column(String(64), index=True)
+    hint: Mapped[str] = mapped_column(EncryptedText, default="")  # empty when worked out from another detail
+
+
+class SaathConsent(Base):
+    """`from_id` agrees that `to_id` may see their card. It opens only when both have agreed."""
+    __tablename__ = "saath_consents"
+    __table_args__ = (UniqueConstraint("from_id", "to_id"),)
+    id: Mapped[str] = pk()
+    from_id: Mapped[str] = owner("saath_entries.id")
+    to_id: Mapped[str] = owner("saath_entries.id")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
+class SaathMessage(Base):
+    __tablename__ = "saath_messages"
+    id: Mapped[str] = pk()
+    group_id: Mapped[str] = owner("saath_groups.id")
+    entry_id: Mapped[str] = owner("saath_entries.id")
+    text: Mapped[str] = mapped_column(EncryptedText)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
+class SaathReport(Base):
+    __tablename__ = "saath_reports"
+    id: Mapped[str] = pk()
+    user_id: Mapped[str] = owner("users.id")  # the person reported
+    reporter_id: Mapped[str] = owner("users.id")
+    reason: Mapped[str] = mapped_column(EncryptedText)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
+class SaathBlock(Base):
+    __tablename__ = "saath_blocks"
+    user_id: Mapped[str] = mapped_column(String(32), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
+class ConfirmedEmail(Base):
+    __tablename__ = "confirmed_emails"
+    user_id: Mapped[str] = mapped_column(String(32), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
 
 

@@ -15,8 +15,8 @@ from app.config import get_settings
 from app.crypto import hash_password, seal, unseal, verify_password
 from app.db import get_db
 from app.deps import client_ip, current_user, end_session, file_response, hit, limit, optional_user, signed_in_user, start_session
-from app.models import AdvocateProfile, Case, CourtSession, Deadline, EmergencyContact, LoginSession, MemoryItem, User
-from app.services import mailer, store
+from app.models import AdvocateProfile, Case, CourtSession, Deadline, EmergencyContact, LoginSession, MemoryItem, SaathKey, SaathMessage, User
+from app.services import mailer, saath, store
 
 router = APIRouter(prefix="/api/auth", tags=["account"])
 
@@ -145,9 +145,35 @@ def reset(body: Reset, response: Response, db: Session = Depends(get_db)):
     if user is None or data["fp"] != _fingerprint(user):
         raise HTTPException(400, "This reset link has expired or was already used. Please ask for a new one.")
     user.password_hash = hash_password(body.password)
+    store.confirm_email(db, user)
     db.query(LoginSession).filter_by(user_id=user.id).delete()
     start_session(db, response, user)
     return view(user)
+
+
+@router.post("/confirm/send", dependencies=[limit("confirm", 5, 3600)])
+def send_confirmation(tasks: BackgroundTasks, user: User = Depends(signed_in_user)):
+    if not get_settings().email_enabled:
+        raise HTTPException(503, "Email is not switched on for this site yet.")
+    token = seal({"uid": user.id, "email": user.email}, "confirm-email", 86400)
+    tasks.add_task(mailer.send, user.email, "Confirm your email for JurisPath",
+                   f"Open this link within one day to confirm your email:\n\n{get_settings().app_url.rstrip('/')}/account#confirm={token}\n\nIf you did not ask for this, ignore this email.")
+    return {"message": f"We sent a link to {user.email}. Open it, then come back here."}
+
+
+class Confirm(BaseModel):
+    token: str = Field(max_length=2000)
+
+
+@router.post("/confirm", dependencies=[limit("confirm-use", 20, 3600)])
+def confirm(body: Confirm, db: Session = Depends(get_db)):
+    data = unseal(body.token, "confirm-email")
+    user = db.get(User, data["uid"]) if data else None
+    if user is None or user.email != data["email"]:
+        raise HTTPException(400, "This link has expired. Please ask for a new one.")
+    store.confirm_email(db, user)
+    db.commit()
+    return {"ok": True}
 
 
 @router.get("/export", dependencies=[limit("export", 6, 3600)])
@@ -162,6 +188,9 @@ def export(user: User = Depends(current_user), db: Session = Depends(get_db)):
             out["cases"].append({"id": case.id, "category": case.category, "status": case.status, "outcome": case.outcome, "story": case.story, "facts": case.facts, "created_at": case.created_at,
                                  "steps": rows(case.steps, "title", "detail", "done_at"), "events": rows(case.events, "kind", "text", "created_at"),
                                  "evidence": rows(case.evidence, "filename", "kind", "note", "sha256", "created_at", "latitude", "longitude"), "documents": rows(case.documents, "title", "body", "updated_at")})
+            if entry := saath.entry_for(db, case.id):
+                out["cases"][-1]["saath"] = {"shown_to_people_i_agreed_to": entry.card, "details": [k.hint for k in db.query(SaathKey).filter_by(entry_id=entry.id) if k.hint],
+                                             "my_messages": rows(db.query(SaathMessage).filter_by(entry_id=entry.id), "text", "created_at")}
             for i, e in enumerate(case.evidence, 1):
                 zf.writestr(f"files/case-{case.id[:8]}/{i:02d}-{e.filename}", store.load_blob(db, e.blob_id))
         memory = db.query(MemoryItem).filter_by(user_id=user.id).all()

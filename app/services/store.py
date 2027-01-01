@@ -6,7 +6,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.crypto import decrypt, encrypt
-from app.models import Blob, Case, CourtSession, Deadline, EmergencyContact, Event, Evidence, HelpRequest, MemoryItem, SosEvent, User
+from app.models import Blob, Case, ConfirmedEmail, CourtSession, Deadline, EmergencyContact, Event, Evidence, HelpRequest, MemoryItem, SosEvent, User
 from app.services import deadlines
 
 GUEST_STORAGE, MEMBER_STORAGE = 60 * 1024**2, 400 * 1024**2
@@ -62,6 +62,8 @@ def sync_deadlines(db: Session, case: Case) -> None:
 
 
 def delete_case(db: Session, case: Case) -> None:
+    from app.services import saath  # saath uses this module
+    saath.leave(db, case.id)
     drop_blobs(db, [e.blob_id for e in case.evidence])
     db.delete(case)
 
@@ -72,6 +74,12 @@ def delete_user(db: Session, user: User) -> None:
     drop_blobs(db, [m.blob_id for m in db.query(MemoryItem).filter_by(user_id=user.id)])
     db.flush()
     db.delete(user)
+
+
+def confirm_email(db: Session, user: User) -> None:
+    """The person opened a link we sent to their address."""
+    if db.get(ConfirmedEmail, user.id) is None:
+        db.add(ConfirmedEmail(user_id=user.id))
 
 
 def move_guest_data(db: Session, guest: User, member: User) -> None:

@@ -9,6 +9,7 @@ function card(c) {
     h("div", { class: "row between" }, h("span", { class: "row strong" }, icon(c.icon), c.label), h("span", { class: `tag ${tone}` }, label)),
     h("p", { class: "mt" }, c.summary.length > 170 ? `${c.summary.slice(0, 167)}...` : c.summary),
     h("p", { class: "small muted" }, [c.respondent && `Against ${c.respondent}`, c.amount && inr(c.amount), `Updated ${day(c.updated_at)}`].filter(Boolean).join(" · ")),
+    c.saath?.others > 0 && h("p", { class: "row" }, h("span", { class: "tag teal" }, icon("users"), c.saath.others === 1 ? "1 other person matched" : `${c.saath.others} others matched`), (c.saath.unread > 0 || c.saath.asking > 0) && h("span", { class: "tag gold" }, "Something new")),
     c.status !== "resolved" && h("div", { class: "stack-s" },
       h("div", { class: "note" }, icon("arrow-right"), h("div", {}, h("strong", {}, "Next: "), act.title)),
       d && h("p", { class: "small row" }, icon("calendar"), h("span", { class: d.days_left <= 7 ? "error-text" : "" }, `${d.title}: ${daysLeft(d.days_left).toLowerCase()}`)),

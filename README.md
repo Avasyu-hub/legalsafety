@@ -11,6 +11,7 @@ It gives legal information, not legal advice.
 | Area | Features |
 |---|---|
 | **Case workspace** | Facts you can correct, rights that apply or depend on more facts, routes compared by cost, speed, effort and power, steps to tick off, readiness score, when to get an advocate |
+| **Saath** (together) | Quietly finds other people who reported the same phone number, UPI ID or GST number. Each sees only “1 other person” until both agree. Then they can share proof and prepare one joint paper |
 | **Evidence** | Encrypted uploads, text reading for photos and scans, SHA-256 fingerprints, ClaimCheck (which claims have proof), conflicts between files, provenance certificate |
 | **Papers** | Demand notice, consumer complaint, police complaint, bank letter, RTI, electronic evidence certificate and more, as editable drafts and PDFs, plus one complete case file |
 | **Dates** | Time limits worked out from the facts, reminders by email, calendar export, documents and warranties |
@@ -61,6 +62,8 @@ The optional services (AI, voice, email) are listed in [`.env.example`](.env.exa
 - Fill in `SUPPORT_EMAIL`, and have the privacy page and terms checked for your business.
 - The advocate directory shows only checked enrolment details. Bar Council rules restrict advertising, ratings and paid leads, so take legal advice before you add any of these. `ADVOCATE_DIRECTORY_ENABLED=false` hides it.
 - Turn on email and test SOS with real contacts.
+- **Saath needs email on first.** Without it, nobody's address is checked, so one person can pose as many. `SAATH_ENABLED=false` hides it until you are ready.
+- Saath lets users send each other messages and make claims about others. Ask an advocate about your duties under the IT Rules (such as a grievance officer) and about defamation, and check `/admin` for reports every day.
 
 ## How the code is laid out
 
@@ -71,7 +74,7 @@ app/
   models.py      database tables        db.py, crypto.py   encryption
   routers/       one file per API area; pages.py serves the HTML
   services/      the thinking: kb.py is the legal guide, insights.py applies it,
-                 documents.py and pdf.py make papers, scam.py, lens.py, roi.py,
+                 documents.py and pdf.py make papers, saath.py matches people, scam.py, lens.py, roi.py,
                  court.py, reminders.py, ai.py (optional AI, redacts first)
   templates/     page shells            static/   styles, scripts, images
 tests/           API, legal logic and page tests

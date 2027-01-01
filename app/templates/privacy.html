@@ -7,6 +7,7 @@
     <li><strong>Your case:</strong> your story, facts, evidence files, drafts and dates. We need these to give you the service.</li>
     <li><strong>Your account:</strong> email, name if you give it, and a scrambled (hashed) password. Guests have none of these.</li>
     <li><strong>SOS:</strong> your contacts, and a record of alerts for 30 days.</li>
+    {% if settings.saath_enabled %}<li><strong>Saath, only if you join:</strong> a coded fingerprint of the phone number, UPI ID or GST number you enter (we do not store the number in Saath), your messages there, and the details you choose to share.</li>{% endif %}
     <li><strong>One cookie</strong> to keep you signed in. There are no ads, trackers or analytics.</li>
   </ul>
   <h2>How it is protected</h2>
@@ -16,7 +17,8 @@
     {% if settings.openrouter_api_key %}<li><strong>AI services (through OpenRouter):</strong> your story and document text, after phone numbers, emails, Aadhaar, PAN, card and account numbers are removed. Names and other details in your text are not removed. Pictures are sent only when you tick the box that allows it. Nothing from the private safe space is ever sent.</li>{% else %}<li><strong>AI services:</strong> switched off on this site.</li>{% endif %}
     {% if settings.sarvam_api_key %}<li><strong>Voice (Sarvam AI):</strong> recordings, when you press the microphone, and text read aloud to you.</li>{% else %}<li><strong>Voice:</strong> uses your browser. Some browsers, such as Chrome, send the sound to their maker to turn it into text.</li>{% endif %}
     {% if settings.email_enabled %}<li><strong>Email (SendGrid):</strong> your address, for reminders, password resets and SOS alerts.</li>{% endif %}
-    <li><strong>People you choose:</strong> trusted persons with your link, and advocates who accept your request.</li>
+    <li><strong>People you choose:</strong> trusted persons with your link, advocates who accept your request, and people in Saath where you both agreed.</li>
+    {% if settings.saath_enabled %}<li><strong>Others who match you in Saath:</strong> before you agree, they see only a number such as “Person 2”, which detail matched, whether you added proof and confirmed your email, and any messages you write.</li>{% endif %}
   </ul>
   <p>We do not sell data. We may have to give information if a court or law orders it.</p>
   <h2>Your choices</h2>

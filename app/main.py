@@ -15,7 +15,7 @@ from starlette.exceptions import HTTPException
 
 from app.config import BASE_DIR, get_settings
 from app.db import SessionLocal, init_db
-from app.routers import admin, advocates, auth, cases, court, memory, pages, sos, space, tools
+from app.routers import admin, advocates, auth, cases, court, memory, pages, saath, sos, space, tools
 from app.services import reminders
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -36,6 +36,8 @@ async def lifespan(_app: FastAPI):
         log.warning("Using SQLite in production. Data will be lost on redeploy unless DATA_DIR is on a persistent volume. Set DATABASE_URL to use Postgres.")
     if settings.is_production and not settings.support_email:
         log.warning("SUPPORT_EMAIL is not set. Indian data protection law expects a contact address on the privacy page.")
+    if settings.is_production and settings.saath_enabled and not settings.email_enabled:
+        log.warning("Saath is on but email is off, so nobody's address is checked before they are matched. Set up email, or set SAATH_ENABLED=false.")
     if settings.is_production and "localhost" in settings.app_url:
         log.warning("APP_URL still points to localhost. Links in emails and shared cases will not work.")
     yield
@@ -107,6 +109,6 @@ def healthcheck():
     return {"status": "ok"}
 
 
-for module in (auth, cases, tools, memory, court, advocates, sos, space, admin, pages):
+for module in (auth, cases, saath, tools, memory, court, advocates, sos, space, admin, pages):
     app.include_router(module.router)
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")

@@ -44,6 +44,11 @@ def hash_token(token: str) -> str:
     return hmac.new(_derive("token-hash"), token.encode(), hashlib.sha256).hexdigest()
 
 
+def match_code(value: str) -> str:
+    """Keyed fingerprint: equal values match, but nobody can turn it back without SECRET_KEY."""
+    return hmac.new(_derive("saath-match"), value.encode(), hashlib.sha256).hexdigest()
+
+
 def new_token(nbytes: int = 32) -> str:
     return secrets.token_urlsafe(nbytes)
 

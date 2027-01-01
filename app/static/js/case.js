@@ -1,4 +1,5 @@
 import { $, add, api, bar, busy, confirmBox, copyText, day, daysLeft, dialog, empty, fileDrop, fill, h, hashFile, icon, inr, link, loading, me, meta, note, openFile, options, plural, position, ring, segment, setShareToken, size, stamp, toast, translator } from "./lib.js";
+import { saathPanel, stopSaath } from "./saath.js";
 import { speakButton } from "./voice.js";
 
 const app = $("#app");
@@ -11,7 +12,7 @@ let c, info, user, tab = "overview", preference = "balanced";
 const owner = () => c.role === "owner";
 const canHelp = () => c.role !== "view";
 
-const TABS = [["overview", "Overview"], ["facts", "Facts"], ["rights", "Rights"], ["route", "Route and steps"], ["evidence", "Evidence"], ["timeline", "Dates and history"], ["documents", "Documents"], ["share", "Share"]];
+const TABS = [["overview", "Overview"], ["facts", "Facts"], ["rights", "Rights"], ["route", "Route and steps"], ["evidence", "Evidence"], ["timeline", "Dates and history"], ["documents", "Documents"], ["saath", "Saath"], ["share", "Share"]];
 
 function go(name) {
   tab = name;
@@ -24,10 +25,12 @@ const formValues = (form) => Object.fromEntries(new FormData(form));
 
 // --- Shell --------------------------------------------------------------------------------------
 function render() {
-  const visible = TABS.filter(([key]) => key !== "share" || owner());
+  const visible = TABS.filter(([key]) => (key !== "share" || owner()) && (key !== "saath" || (owner() && c.saath_ok)));
+  if (!visible.some(([key]) => key === tab)) tab = "overview";
+  stopSaath();
   const tabBar = h("div", { class: "tabs", role: "tablist", "aria-label": "Case sections" }, visible.map(([key, label]) =>
     h("button", { role: "tab", id: `tab-${key}`, "aria-selected": String(key === tab), "aria-controls": "panel", tabIndex: key === tab ? 0 : -1, onclick: () => go(key),
-      onkeydown: (e) => { const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!move) return; const next = visible[(visible.findIndex(([k]) => k === key) + move + visible.length) % visible.length][0]; go(next); $(`#tab-${next}`).focus(); } }, label)));
+      onkeydown: (e) => { const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!move) return; const next = visible[(visible.findIndex(([k]) => k === key) + move + visible.length) % visible.length][0]; go(next); $(`#tab-${next}`).focus(); } }, label, key === "saath" && c.saath?.others > 0 && h("span", { class: "count" }, String(c.saath.others)))));
   const [tone, label] = { active: ["gold", "Active"], waiting: ["amber", "Waiting"], resolved: ["green", "Resolved"] }[c.status];
   document.title = `${c.label} | JurisPath`;
   fill(app,
@@ -57,6 +60,7 @@ function overview() {
       h("section", { class: "card" }, h("div", { class: "row between" }, h("h2", {}, "Summary"), speakButton(() => `${c.summary} ${a.title}. ${a.detail}`, c.language === "hinglish" ? "hi" : c.language)), h("p", {}, c.summary),
         h("p", { class: "small muted" }, [c.facts.amount && inr(c.facts.amount), [c.facts.city, c.facts.state].filter(Boolean).join(", "), c.route_name && `Route: ${c.route_name}`].filter(Boolean).join(" · ")),
         h("details", {}, h("summary", {}, "Read your full account"), h("p", { class: "pre" }, c.story))),
+      owner() && c.saath_ok && c.status !== "resolved" && saathCard(),
       owner() && askBox(),
       owner() && h("section", { class: "card" }, h("h2", {}, "Where things stand"), h("div", { class: "row" },
         c.status !== "waiting" && c.status !== "resolved" && h("button", { class: "btn line", onclick: (e) => busy(e.currentTarget, () => save("/status", { method: "PATCH", body: { status: "waiting" } }, "Marked as waiting")) }, icon("clock"), "Waiting for a reply"),
@@ -69,6 +73,14 @@ function overview() {
       h("section", { class: "card" }, h("h3", {}, conf.title), h("ul", { class: "small" }, conf.reasons.map((r) => h("li", {}, r))), h("span", { class: `tag ${tone}` }, { self: "Self-help is fine", check: "Check first", advocate: "Advocate suggested", urgent: "Urgent" }[conf.level]), conf.level !== "self" && owner() && h("p", { class: "mt" }, h("a", { href: `/advocates?case=${id}` }, "Get a human"))),
       c.sensitive && h("section", { class: "card sunk" }, h("h3", {}, "Does someone check your phone?"), h("p", { class: "small" }, "Keep photos and notes in the private safe space instead. It looks like a weather page and has its own PIN."), h("a", { class: "btn sm line", href: "/daily" }, "Open it")),
       owner() && h("section", { class: "card sunk" }, h("h3", {}, "Going to a hearing?"), h("p", { class: "small" }, "Practise with the facts of this case."), h("a", { class: "btn sm line", href: `/court?case=${id}` }, icon("gavel"), "Practise in court"))));
+}
+
+function saathCard() {
+  const s = c.saath;
+  const [title, text, label] = !s ? ["Are you the only one?", "The same person or company may have done this to others. Saath checks quietly, without showing your name.", "Look for others"]
+    : !s.others ? ["Looking for others", "Nobody else has reported the same details yet. We keep checking.", "Open Saath"]
+      : ["You are not alone", s.asking ? `${s.asking === 1 ? "1 person wants" : `${s.asking} people want`} to share names with you.` : s.unread ? `You have ${plural(s.unread, "new message")}.` : `${s.others === 1 ? "1 other person" : `${s.others} other people`} reported the same person or company.`, "Open Saath"];
+  return h("section", { class: `card row saath-card${s?.others ? " found" : ""}` }, h("span", { class: "ico teal" }, icon("users")), h("div", { class: "grow", vars: { "min-width": "210px" } }, h("h3", {}, title), h("p", { class: "small" }, text)), h("button", { class: "btn line sm", onclick: () => go("saath") }, label));
 }
 
 function askBox() {
@@ -311,7 +323,9 @@ function sharePanel() {
   return h("div", { class: "grid side" }, h("section", { class: "card" }, h("h2", {}, "Share with someone you trust"), h("p", { class: "muted" }, "A family member, friend, NGO worker or your advocate. They do not need an account, and can never delete your case or see your other cases."), form), h("section", { class: "card" }, h("h2", {}, "Who has access"), list));
 }
 
-const PANELS = { overview, facts: factsPanel, rights: rightsPanel, route: routePanel, evidence: evidencePanel, timeline: timelinePanel, documents: documentsPanel, share: sharePanel };
+const saathTab = () => saathPanel({ id, c, user, onjoined: (counts) => { c.saath = counts; }, ondraft: (r) => { c = r.case; go("documents"); editDocument(r.added); }, onchange: async () => { c = await api(base); render(); } });
+
+const PANELS = { overview, facts: factsPanel, rights: rightsPanel, route: routePanel, evidence: evidencePanel, timeline: timelinePanel, documents: documentsPanel, saath: saathTab, share: sharePanel };
 
 async function start() {
   if (location.pathname === "/shared" && !shared) { fill(app, note("amber", "link", "This link is not complete. Ask the person to send it again.")); return; }
@@ -319,7 +333,6 @@ async function start() {
     [c, info, user] = await Promise.all([api(base), meta(), me()]);
     const wanted = location.hash.slice(1);
     if (!shared && TABS.some(([k]) => k === wanted)) tab = wanted;
-    if (tab === "share" && !owner()) tab = "overview";
     render();
   } catch (e) {
     fill(app, h("div", { class: "card" }, empty("folder", e.status === 404 ? "We could not open this case" : "Something went wrong", e.status === 404 && shared ? "The link may have ended. Ask the person to share it again." : e.message, h("a", { class: "btn", href: "/cases" }, "Go to my cases"))));

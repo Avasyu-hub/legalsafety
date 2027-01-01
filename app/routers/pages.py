@@ -23,6 +23,7 @@ PAGES = {  # path: (template, title, description)
     "/scamshield": ("scam", "ScamShield: check a message", "Check a message, link or screenshot for scam signs."),
     "/roi": ("roi", "Is it worth it? Legal ROI Calculator", "Compare the cost, time and likely recovery of each legal route."),
     "/court": ("court", "Court Simulator", "Practise answering a judge and the other side's lawyer."),
+    "/saath": ("saath", "Saath: you may not be the only one", "Find others with a problem with the same person or company, privately, and act together."),
     "/portals": ("portals", "Government portals", "Official portals and helplines, with what each one is for."),
     "/memory": ("memory", "Law Memory", "Keep agreements and warranties, and never miss a date."),
     "/provenance": ("provenance", "Provenance Pack", "Prove that a photo or file has not been changed."),
@@ -48,6 +49,8 @@ def render(request: Request, template: str, title: str, about: str, status: int 
 
 def _page(path: str):
     def view(request: Request):
+        if path == "/saath" and not get_settings().saath_enabled:
+            return RedirectResponse("/tools")
         return render(request, *PAGES[path])
     return view
 

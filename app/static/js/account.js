@@ -22,4 +22,9 @@ async function start() {
     h("section", { class: "card" }, h("h2", {}, "Your data"), h("p", {}, "Download everything we hold about you, including your files."), h("button", { class: "btn line", onclick: (e) => busy(e.currentTarget, () => openFile("/api/auth/export", { download: "jurispath-my-data.zip" })) }, icon("download"), "Download my data")),
     h("section", { class: "card" }, h("h2", {}, "Leave"), h("div", { class: "row" }, user.signed_in && h("button", { class: "btn line", onclick: (e) => busy(e.currentTarget, async () => { await api("/api/auth/logout", { method: "POST" }); location.href = "/"; }) }, icon("log-out"), "Sign out"), h("button", { class: "btn red-line", onclick: () => erase(user) }, icon("trash-2"), "Delete all my data")))));
 }
+const link = location.hash.startsWith("#confirm=") ? location.hash.slice(9) : "";
+if (link) {
+  history.replaceState(null, "", "/account");
+  api("/api/auth/confirm", { body: { token: link } }).then(() => toast("Your email is confirmed. You can go back to your case.")).catch((e) => toast(e.message, true));
+}
 start().catch((e) => fill(app, note("red", "circle-alert", e.message)));

@@ -42,6 +42,7 @@ class Settings(BaseSettings):
     sendgrid_from_email: str = ""
 
     advocate_directory_enabled: bool = True
+    saath_enabled: bool = True  # matching people who report the same person or company
     support_email: str = ""
     max_upload_mb: int = 15
 

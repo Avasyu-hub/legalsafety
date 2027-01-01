@@ -24,6 +24,15 @@
   </div>
 </section>
 
+{% if settings.saath_enabled %}
+<section class="section saath-band">
+  <div class="wrap grid two">
+    <div><h2>Cheated for ₹20,000? You may not be the only one.</h2><p>Saath quietly checks if others have a problem with the same person or company. Names open only when you both agree. Then you act together.</p><p><a class="btn gold" href="/saath">See how Saath works</a></p></div>
+    <div class="match found"><div class="faces" aria-hidden="true"><span class="me">You</span><span>{{ icon("user") }}</span><span>{{ icon("user") }}</span></div><div class="grow"><h3>You are not alone</h3><p>What you see when others report the same phone number, UPI ID or GST number.</p></div></div>
+  </div>
+</section>
+{% endif %}
+
 <section class="section alt">
   <div class="wrap">
     <div class="section-head"><h2>Common problems we help with</h2></div>
