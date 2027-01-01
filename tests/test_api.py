@@ -264,6 +264,28 @@ def test_court_session(client, case):
     assert parrot["overall"] < 50 and "same answer" in parrot["improve"][0]
 
 
+def _open(client, **body):
+    r = client.post("/api/court/sessions", json={"summary": "My phone was snatched near the market on 5 May 2026.", **body})
+    assert r.status_code == 201, r.text
+    return r.json()
+
+
+def test_court_changes_with_case_and_city(client, case):
+    for kind, room, lawyer in (("consumer", "consumer", None), ("criminal", "criminal", "Defence lawyer"), ("accused", "criminal", "Public Prosecutor"), ("employment", "labour", None), ("sensitive", "closed", None), ("cheque", "criminal", None)):
+        s = _open(client, kind=kind, city="Kolkata")
+        assert s["room"] == room and s["place"] == {"city": "Kolkata", "state": "West Bengal", "look": "calcutta"}, kind
+        assert lawyer is None or s["lawyer"] == lawyer
+        assert all("city" not in t for t in s["turns"])
+        assert client.get(f"/api/court/sessions/{s['id']}").json()["place"]["look"] == "calcutta"  # kept after leaving
+    assert "advocate" in _open(client, kind="accused")["note"]
+    assert _open(client, kind="criminal", city="Smallville <b>")["place"]["look"] == "general"
+    assert _open(client, kind="criminal", language="hi")["turns"][0]["text"] != _open(client, kind="criminal")["turns"][0]["text"]
+    mine = _open(client, case_id=case["id"], kind="")
+    assert mine["kind"] == "tenancy" and mine["room"] == "civil"
+    assert _open(client, case_id=case["id"], kind="", city="Jaipur")["place"]["look"] == "rajput"
+    assert client.post("/api/court/sessions", json={"summary": "A long enough summary of it.", "kind": "moon"}).status_code == 422
+
+
 def test_advocate_flow(client, make_client, case):
     lawyer, admin = make_client(), make_client()
     register(lawyer, "adv@example.com", name="Adv Mehta")

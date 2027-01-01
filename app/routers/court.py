@@ -17,12 +17,14 @@ router = APIRouter(prefix="/api/court", tags=["court"])
 
 
 def _view(s: CourtSession) -> dict:
-    return {"id": s.id, "kind": s.category, "label": court.TYPES[s.category][0], "scene": court.TYPES[s.category][1], "difficulty": s.difficulty, "language": s.language, "turns": s.turns,
+    return {"id": s.id, "kind": s.category, "label": court.TYPES[s.category][0], "room": court.TYPES[s.category][1], "court": court.COURTS[s.category],
+            "place": court.place(s.turns[0].get("city", "") if s.turns else ""), "lawyer": court.LAWYERS.get(s.category, "Other side's lawyer"), "note": court.NOTES.get(s.category, ""), "difficulty": s.difficulty, "language": s.language, "turns": [{k: v for k, v in t.items() if k != "city"} for t in s.turns],
             "feedback": s.feedback, "ended": bool(s.turns and s.turns[-1].get("end")) or s.feedback is not None, "answered": sum(t["who"] == "you" for t in s.turns), "rounds": court.ROUNDS, "created_at": s.created_at.isoformat() + "Z"}
 
 
 class NewSession(BaseModel):
-    kind: Literal["consumer", "tenancy", "employment", "money", "sensitive"] = "consumer"
+    kind: Literal["", "consumer", "tenancy", "employment", "money", "cheque", "criminal", "accused", "sensitive"] = ""  # empty: choose from the case
+    city: str = Field(default="", max_length=60)
     difficulty: Literal["gentle", "standard", "tough"] = "gentle"
     language: Literal["en", "hi", "bn"] = "en"
     summary: str = Field(default="", max_length=3000)
@@ -31,17 +33,17 @@ class NewSession(BaseModel):
 
 @router.post("/sessions", status_code=201, dependencies=[limit("court", 20, 3600)])
 def start(body: NewSession, user: User = Depends(current_user), db: Session = Depends(get_db)):
-    kind, summary = body.kind, body.summary.strip()
+    kind, summary, city = body.kind or "consumer", body.summary.strip(), body.city
     if body.case_id:
         case = db.get(Case, body.case_id)
         if case is None or case.user_id != user.id:
             raise HTTPException(404, "Case not found.")
         f = case.facts
-        kind = court.type_for(case.category)
+        kind, city = body.kind or court.type_for(case.category), city or f.get("city") or f.get("state") or ""
         summary = f"{f.get('summary') or case.story[:800]} Other side: {f.get('respondent') or 'not named'}. Amount: {inr(f['amount']) if f.get('amount') else 'not stated'}. Date: {f.get('incident_date') or 'not stated'}. Files: {', '.join(e.filename for e in case.evidence[:10]) or 'none'}."
     if len(summary) < 10:
         raise HTTPException(422, "Describe your case in a sentence or two, or choose a saved case.")
-    session = CourtSession(user_id=user.id, category=kind, difficulty=body.difficulty, language=body.language, summary=summary, turns=[court.opening(body.language)])
+    session = CourtSession(user_id=user.id, category=kind, difficulty=body.difficulty, language=body.language, summary=summary, turns=[court.opening(body.language, kind, court.place(city)["city"])])
     db.add(session)
     db.commit()
     return _view(session)
