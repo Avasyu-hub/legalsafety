@@ -453,3 +453,17 @@ def test_nyaya_helps_from_the_first_question(client):
     for language in ("en", "hi", "bn"):
         for kind in ("consumer", "accused"):
             assert _open(client, kind=kind, language=language)["turns"][0]["tip"]
+
+
+def test_court_reacts_and_remembers_how_nervous(client):
+    s = _open(client, kind="consumer", nervous=5)
+    assert s["nervous"] == {"before": 5, "after": None} and "nervous" not in s["turns"][0]
+    url = f"/api/court/sessions/{s['id']}"
+    say = lambda text: client.post(f"{url}/answer", json={"text": text}).json()["turns"][-1]["text"]  # noqa: E731
+    assert "5 May 2026" in say("I bought it on 5 May 2026 from the shop.")
+    assert "₹32,000" in say("I paid Rs 32,000 in cash that day.")
+    assert client.post(f"{url}/nervous", json={"level": 2}).status_code == 409  # only after the hearing
+    client.post(f"{url}/feedback")
+    assert client.post(f"{url}/nervous", json={"level": 9}).status_code == 422
+    assert client.post(f"{url}/nervous", json={"level": 2}).json()["nervous"] == {"before": 5, "after": 2}
+    assert client.get(url).json()["feedback"]["overall"] is not None

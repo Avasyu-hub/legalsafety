@@ -89,7 +89,7 @@ export class Stage {
     const { judge, lawyer, coach, face } = this.room;
     coach.talking = who === "nyaya"; judge.talking = who === "judge"; lawyer.talking = who === "lawyer";
     judge.target = who === "lawyer" ? face.lawyer : face.you; lawyer.target = who === "lawyer" ? face.you : face.judge;
-    this.cut(["judge", "lawyer", "nyaya"].includes(who) ? who : "you");
+    this.cut(who && this.room.shots[who] ? who : "you");
   }
 
   // --- Drawing -------------------------------------------------------------------------------------------

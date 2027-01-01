@@ -15,7 +15,7 @@ It gives legal information, not legal advice.
 | **Evidence** | Encrypted uploads, text reading for photos and scans, SHA-256 fingerprints, ClaimCheck (which claims have proof), conflicts between files, provenance certificate |
 | **Papers** | Demand notice, consumer complaint, police complaint, bank letter, RTI, electronic evidence certificate and more, as editable drafts and PDFs, plus one complete case file |
 | **Dates** | Time limits worked out from the facts, reminders by email, calendar export, documents and warranties |
-| **Tools** | ScamShield, LegalLens (contract check), Is it worth it? (cost and recovery), Court Simulator with voice, in a 3D courtroom that changes with the case and the city, Provenance Pack, government portals |
+| **Tools** | ScamShield, LegalLens (contract check), Is it worth it? (cost and recovery), Court Simulator with voice, in a 3D courtroom that changes with the case and the city, with a tour, hands-free talking and a pause for breathing, Provenance Pack, government portals |
 | **People** | Share a case with a trusted person, directory of advocates with checked enrolment, SOS alerts |
 | **Private safe space** | A vault for people facing abuse, at `/daily`. It looks like an everyday page and opens with a code and PIN |
 

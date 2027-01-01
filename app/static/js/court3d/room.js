@@ -13,7 +13,7 @@ const BACK = -6;
 
 export function buildRoom({ look, room: kind, accused, title, city, seed }) {
   const plan = PLAN[kind] || PLAN.civil, { W, D, H, rise } = plan, r = dice(`${seed}${kind}`), g = new T.Group(), people = [], fans = [];
-  const coach = owl();
+  const coach = owl(); let desk3 = null, cage = null; // the court staff's desk and the dock, where there are any
   const wood = surface("wood", plan.wood, 0.5), dark = surface("wood", kind === "consumer" ? "#7d5430" : "#3f2211", 0.5), gold = mat("#d3a93c", 0.32, { metalness: 0.75 }), front = BACK + D, mid = BACK + D / 2;
   const closed = kind === "closed", inside = look.inside;
   const wall = surface("plaster", closed ? "#eadfd2" : inside.wall, 0.95, [3, 2]), dado = plan.panel ? wood : mat(kind === "labour" ? "#7f9a86" : closed ? "#b7a08e" : inside.dado, 0.85);
@@ -92,6 +92,7 @@ export function buildRoom({ look, room: kind, accused, title, city, seed }) {
   // --- Court staff below the bench ------------------------------------------------------------------
   if (!closed) {
     const side = accused ? 1 : -1;
+    desk3 = { x: side * 1.5, s: side };
     desk(g, wood, dark, side * 1.5, -2.95, 1.7, 0.7); chair(side * 1.5, 0, -3.42, 0, 1, "#3e4650"); add({ outfit: "shirt", color: "#e7ecef", hair: "short", glasses: true, moustache: true, skin: pick(), seated: true }, side * 1.5, 0.02, -3.38);
     screen(g, side * 1.25, 0.78, -2.95, Math.PI + 0.4); files(g, r, side * 2, 0.78, -2.95);
   }
@@ -106,7 +107,7 @@ export function buildRoom({ look, room: kind, accused, title, city, seed }) {
   } else {
     stand(g, wood, dark, you, accused);
     if (kind === "criminal" && !accused) { // the accused in the dock, with a constable
-      const dock = new T.Vector3(-W / 2 + 1.5, 0.16, 0.1); stand(g, wood, dark, dock, true); add({ outfit: "shirt", color: "#8b9aa3", hair: "short", skin: pick() }, dock.x, 0.16, dock.z, 2.3);
+      const dock = new T.Vector3(-W / 2 + 1.5, 0.16, 0.1); cage = dock; stand(g, wood, dark, dock, true); add({ outfit: "shirt", color: "#8b9aa3", hair: "short", skin: pick() }, dock.x, 0.16, dock.z, 2.3);
       add({ outfit: "police", hair: "short", moustache: true, skin: pick() }, -W / 2 + 0.75, 0, 1.1, 2.2);
     }
     if (kind === "criminal" && accused) { add({ outfit: "police", hair: "short", moustache: true, skin: pick() }, you.x - 1.15, 0, you.z + 0.75, 2.5); stand(g, wood, dark, new T.Vector3(W / 2 - 2.1, 0.16, -1.6), false); }
@@ -154,6 +155,8 @@ export function buildRoom({ look, room: kind, accused, title, city, seed }) {
     judge: { from: v(accused ? -0.8 : 0.8, rise + 1.3, -2.1), to: v(accused ? -0.55 : 0.55, rise + 1.28, -2.45), at: face.judge.clone().add(v(accused ? 0.1 : -0.1, -0.16, 0)), fov: 30, time: 16 },
     lawyer: { from: near.clone().add(v(0.1, 0.02, 0.2)), to: near.clone().add(v(-0.05, 0, 0.1)), at: face.lawyer.clone().add(v(0, -0.16, 0)), fov: 32, time: 16 },
     you: { from: eyes, to: eyes.clone().add(v(0, 0, -0.12)), at: face.judge.clone().lerp(face.lawyer, 0.34).add(v(0, -0.2, 0)), fov: 56, time: 9, hand: true },
+    clerk: desk3 && { from: v(desk3.x + desk3.s * -0.75, 1.75, -1.75), to: v(desk3.x + desk3.s * -0.55, 1.7, -1.95), at: v(desk3.x, 1.02, -3.35), fov: 36, time: 10 },
+    dock: cage && { from: v(cage.x + 2.3, 1.95, cage.z - 1.9), to: v(cage.x + 2.1, 1.9, cage.z - 1.75), at: v(cage.x - 0.2, 1.25, cage.z + 0.15), fov: 40, time: 10 },
     nyaya: { from: perch(0.95, 0.42), to: perch(0.85, 0.38), at: perch(0, 0.2), fov: 34, time: 10 },
   };
   bake(g);

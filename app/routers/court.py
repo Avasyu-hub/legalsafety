@@ -18,8 +18,8 @@ router = APIRouter(prefix="/api/court", tags=["court"])
 
 def _view(s: CourtSession) -> dict:
     return {"id": s.id, "kind": s.category, "label": court.TYPES[s.category][0], "room": court.TYPES[s.category][1], "court": court.COURTS[s.category],
-            "place": court.place(s.turns[0].get("city", "") if s.turns else ""), "lawyer": court.LAWYERS.get(s.category, "Other side's lawyer"), "note": court.NOTES.get(s.category, ""), "difficulty": s.difficulty, "language": s.language, "turns": [{k: v for k, v in t.items() if k != "city"} for t in s.turns],
-            "feedback": s.feedback, "ended": bool(s.turns and s.turns[-1].get("end")) or s.feedback is not None, "answered": sum(t["who"] == "you" for t in s.turns), "rounds": court.ROUNDS, "created_at": s.created_at.isoformat() + "Z"}
+            "place": court.place(s.turns[0].get("city", "") if s.turns else ""), "lawyer": court.LAWYERS.get(s.category, "Other side's lawyer"), "note": court.NOTES.get(s.category, ""), "difficulty": s.difficulty, "language": s.language, "turns": [{k: v for k, v in t.items() if k not in ("city", "nervous")} for t in s.turns],
+            "feedback": s.feedback, "nervous": {"before": s.turns[0].get("nervous") if s.turns else None, "after": (s.feedback or {}).get("nervous")}, "ended": bool(s.turns and s.turns[-1].get("end")) or s.feedback is not None, "answered": sum(t["who"] == "you" for t in s.turns), "rounds": court.ROUNDS, "created_at": s.created_at.isoformat() + "Z"}
 
 
 class NewSession(BaseModel):
@@ -29,6 +29,7 @@ class NewSession(BaseModel):
     language: Literal["en", "hi", "bn"] = "en"
     summary: str = Field(default="", max_length=3000)
     case_id: str | None = Field(default=None, max_length=32)
+    nervous: int | None = Field(default=None, ge=1, le=5)  # how the person feels about court, before practising
 
 
 @router.post("/sessions", status_code=201, dependencies=[limit("court", 20, 3600)])
@@ -43,7 +44,7 @@ def start(body: NewSession, user: User = Depends(current_user), db: Session = De
         summary = f"{f.get('summary') or case.story[:800]} Other side: {f.get('respondent') or 'not named'}. Amount: {inr(f['amount']) if f.get('amount') else 'not stated'}. Date: {f.get('incident_date') or 'not stated'}. Files: {', '.join(e.filename for e in case.evidence[:10]) or 'none'}."
     if len(summary) < 10:
         raise HTTPException(422, "Describe your case in a sentence or two, or choose a saved case.")
-    session = CourtSession(user_id=user.id, category=kind, difficulty=body.difficulty, language=body.language, summary=summary, turns=[court.opening(body.language, kind, court.place(city)["city"])])
+    session = CourtSession(user_id=user.id, category=kind, difficulty=body.difficulty, language=body.language, summary=summary, turns=[court.opening(body.language, kind, court.place(city)["city"], body.nervous)])
     db.add(session)
     db.commit()
     return _view(session)
@@ -88,6 +89,20 @@ def feedback(session: CourtSession = Depends(_own), db: Session = Depends(get_db
     if session.feedback is None:
         session.feedback = court.feedback(session.category, session.language, session.summary, session.turns)
         db.commit()
+    return _view(session)
+
+
+class Feeling(BaseModel):
+    level: int = Field(ge=1, le=5)
+
+
+@router.post("/sessions/{session_id}/nervous")
+def nervous(body: Feeling, session: CourtSession = Depends(_own), db: Session = Depends(get_db)):
+    """How the person feels after the hearing."""
+    if session.feedback is None:
+        raise HTTPException(409, "Finish the hearing first.")
+    session.feedback = {**session.feedback, "nervous": body.level}
+    db.commit()
     return _view(session)
 
 

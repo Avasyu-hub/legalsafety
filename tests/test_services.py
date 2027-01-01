@@ -184,3 +184,18 @@ def test_every_place_has_a_courtroom():
     used = {n for f in (js / "court3d").glob("*.js") for n in re.findall(r"\bT\.([A-Z]\w+)", f.read_text())}
     exported = vendor[vendor.rindex("export{"):]
     assert not [n for n in used if not re.search(rf"\b{n}\b", exported)]
+
+
+@pytest.mark.parametrize("kind,who,language,answers,part", [
+    ("money", "judge", "en", ["You are a liar"], "respect"), ("money", "lawyer", "en", ["I do not remember the day"], "do not remember"), ("accused", "lawyer", "en", ["I want to stay silent"], "your right"),
+    ("money", "judge", "en", ["He took my money away.", "he took my money away"], "already"), ("money", "judge", "hi", ["मैंने 5 मई 2026 को पैसे दिए"], "5 May 2026"), ("money", "judge", "bn", ["আমার কাছে রসিদ আছে স্যার"], "প্রমাণ"),
+    ("money", "lawyer", "en", ["Yes"], "short"), ("sensitive", "lawyer", "en", ["Yes"], "All right"), ("money", "judge", "en", ["He said he would come back to me"], "All right")])
+def test_court_reaction(kind, who, language, answers, part):
+    from app.services import court
+    assert part in court.reaction(kind, who, language, answers)
+
+
+def test_accused_is_not_marked_down_for_silence():
+    from app.services import court
+    result = court.feedback("accused", "en", "", [{"who": "judge", "text": "Where were you?"}, {"who": "you", "text": "I want to stay silent and ask for my advocate."}])
+    assert result["overall"] >= 80 and not {"Clear dates", "Evidence"} & {m["label"] for m in result["marks"]}

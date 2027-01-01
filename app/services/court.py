@@ -5,7 +5,7 @@ import re
 
 from app.services import ai
 from app.services.kb import CITY_STATE, STATES
-from app.services.textparse import find_amounts, find_dates
+from app.services.textparse import find_amounts, find_dates, inr, nice
 
 ROUNDS = 6
 LEVELS = ("gentle", "standard", "tough")
@@ -118,10 +118,10 @@ def _lang(language: str) -> int:
     return {"hi": 2, "bn": 3}.get(language, 1)
 
 
-def opening(language: str, kind: str = "money", city: str = "") -> dict:
-    """The first line. The city is kept with it, because the session has no field of its own for it."""
+def opening(language: str, kind: str = "money", city: str = "", nervous: int | None = None) -> dict:
+    """The first line. The city and the nervous level are kept with it, because the session has no fields of its own for them."""
     lines, tips = (OPEN_ACCUSED, OPEN_TIP_ACCUSED) if kind == "accused" else (OPEN, OPEN_TIP)
-    return {"who": "judge", "text": lines.get(language, lines["en"]), "tip": tips.get(language, tips["en"]), "city": city}
+    return {"who": "judge", "text": lines.get(language, lines["en"]), "tip": tips.get(language, tips["en"]), "city": city, "nervous": nervous}
 
 
 def _script(kind: str) -> list[tuple] | tuple[tuple, ...]:
@@ -131,6 +131,50 @@ def _script(kind: str) -> list[tuple] | tuple[tuple, ...]:
     return [COMMON[0], special[0], COMMON[1], special[1], COMMON[2], CLOSE]
 
 
+# What the judge or the lawyer says about the last answer, before the next question. Works without AI.
+# key: (judge, lawyer) in english, hindi, bengali. {} is the date or the amount that the person gave.
+REACTIONS = {
+    "heat": (("Please speak with respect in this court.", "कृपया अदालत में सम्मान से बोलिए।", "দয়া করে আদালতে সম্মান রেখে কথা বলুন।"), ("Please answer without anger.", "कृपया बिना गुस्से के जवाब दीजिए।", "দয়া করে রাগ না করে উত্তর দিন।")),
+    "silent": (("You may stay silent. That is your right.", "आप चुप रह सकते हैं। यह आपका अधिकार है।", "আপনি চুপ থাকতে পারেন। এটা আপনার অধিকার।"), ("You may stay silent. That is your right.", "आप चुप रह सकते हैं। यह आपका अधिकार है।", "আপনি চুপ থাকতে পারেন। এটা আপনার অধিকার।")),
+    "forgot": (("That is all right. It is honest to say you do not remember.", "ठीक है। याद न हो तो यह कह देना ईमानदारी है।", "ঠিক আছে। মনে না থাকলে সেটা বলাই সৎ উত্তর।"), ("So you do not remember.", "तो आपको याद नहीं है।", "তাহলে আপনার মনে নেই।")),
+    "repeat": (("You have said that already. Please listen to this question.", "यह आप पहले कह चुके हैं। कृपया यह सवाल सुनिए।", "এটা আপনি আগেই বলেছেন। দয়া করে এই প্রশ্নটা শুনুন।"), ("You have said that already.", "यह आप पहले कह चुके हैं।", "এটা আপনি আগেই বলেছেন।")),
+    "long": (("Please keep your answers short.", "कृपया जवाब छोटा रखिए।", "দয়া করে উত্তর ছোট রাখুন।"), ("That was a long answer.", "यह बहुत लंबा जवाब था।", "এটা অনেক লম্বা উত্তর হল।")),
+    "date": (("I have noted the date, {}.", "मैंने तारीख नोट कर ली है, {}।", "আমি তারিখটা লিখে নিয়েছি, {}।"), ("You say the date is {}.", "आप कहते हैं कि तारीख {} है।", "আপনি বলছেন তারিখটা {}।")),
+    "amount": (("I have noted the amount, {}.", "मैंने राशि नोट कर ली है, {}।", "আমি টাকার অঙ্কটা লিখে নিয়েছি, {}।"), ("You say the amount is {}.", "आप कहते हैं कि राशि {} है।", "আপনি বলছেন টাকার অঙ্কটা {}।")),
+    "proof": (("Keep that proof ready for the court.", "वह सबूत अदालत के लिए तैयार रखिए।", "ওই প্রমাণটা আদালতের জন্য তৈরি রাখুন।"), ("You say you have proof.", "आप कहते हैं कि आपके पास सबूत है।", "আপনি বলছেন আপনার কাছে প্রমাণ আছে।")),
+    "short": (("Please answer in a full sentence.", "कृपया पूरे वाक्य में जवाब दीजिए।", "দয়া করে পুরো বাক্যে উত্তর দিন।"), ("That is a very short answer.", "यह बहुत छोटा जवाब है।", "এটা খুব ছোট উত্তর।")),
+    "plain": (("All right.", "ठीक है।", "ঠিক আছে।"), ("I have heard your answer.", "मैंने आपका जवाब सुन लिया।", "আমি আপনার উত্তর শুনলাম।"))}
+_FORGOT = r"(do not|don'?t|cannot|can'?t) (remember|recall)|not sure|याद नहीं|মনে নেই|মনে পড়ছে না"
+_SILENT = r"\b(silent|silence|no answer|not (want to )?answer)\b|चुप|जवाब नहीं|চুপ|উত্তর দেব না|উত্তর দিতে চাই না"
+
+
+def reaction(kind: str, who: str, language: str, answers: list[str]) -> str:
+    """One short sentence that shows the person they were heard."""
+    said, found = answers[-1], ""
+    words, plain = len(said.split()), [" ".join(re.findall(r"\w+", a.lower())) for a in answers]
+    if re.search(_HEAT, said, re.I):
+        key = "heat"
+    elif kind == "accused" and re.search(_SILENT, said, re.I):
+        key = "silent"
+    elif re.search(_FORGOT, said, re.I):
+        key = "forgot"
+    elif plain[-1] in plain[:-1]:
+        key = "repeat"
+    elif words > 90:
+        key = "long"
+    elif dates := find_dates(said):
+        key, found = "date", nice(dates[0][1])
+    elif amounts := find_amounts(said):
+        key, found = "amount", inr(amounts[0])
+    elif re.search(_EVIDENCE, said, re.I):
+        key = "proof"
+    else:
+        key = "short" if words < 4 else "plain"
+    if kind == "sensitive" and key not in ("date", "amount", "forgot", "proof"):
+        key, who = "plain", "judge"  # never press a person who was hurt
+    return REACTIONS[key][0 if who == "judge" else 1][_lang(language) - 1].format(found)
+
+
 def next_turn(kind: str, level: str, language: str, summary: str, turns: list[dict]) -> dict:
     """The next line in court. AI when available, a written script otherwise."""
     answered = sum(t["who"] == "you" for t in turns)
@@ -138,8 +182,9 @@ def next_turn(kind: str, level: str, language: str, summary: str, turns: list[di
         return {"who": "judge", "text": DONE.get(language, DONE["en"]), "tip": "", "end": True}
     row = _script(kind)[answered - 1]
     scripted = {"who": row[0], "text": row[_lang(language)], "tip": row[_lang(language) + 3]}
+    heard = {**scripted, "text": f"{reaction(kind, row[0], language, [t['text'] for t in turns if t['who'] == 'you'])} {scripted['text']}"}
     if answered == ROUNDS:
-        return scripted  # always end on "what order do you want"
+        return heard  # always end on "what order do you want"
     mood = {"gentle": "Be patient and kind; ask simple questions.", "standard": "Be fair and businesslike.",
             "tough": "The lawyer presses hard on gaps and contradictions. The judge is brisk."}["gentle" if kind == "sensitive" else level]
     if kind == "accused":
@@ -157,7 +202,7 @@ def next_turn(kind: str, level: str, language: str, summary: str, turns: list[di
             return {"who": scripted["who"], "text": text, "tip": ai.clean(reply.get("tip"), 300) or scripted["tip"]}
     except ai.AIUnavailable:
         pass
-    return scripted
+    return heard
 
 
 _EVIDENCE = r"receipt|bill|invoice|agreement|contract|photo|video|screenshot|message|whatsapp|email|statement|letter|notice|report|witness|document|रसीद|बिल|एग्रीमेंट|फ़ोटो|फोटो|मैसेज|नोटिस|गवाह|दस्तावेज़|সাক্ষী|রসিদ|বিল|চুক্তি|ছবি|মেসেজ|নোটিস|নথি"
@@ -178,6 +223,10 @@ def feedback(kind: str, language: str, summary: str, turns: list[dict]) -> dict:
         {"label": "Exact request", "score": min(10, (6 if re.search(_ORDER, text, re.I) else 2) + (3 if find_amounts(text) else 0)), "note": ("You said what you want." if find_amounts(text) else "You said what you want. If money is due, say the exact amount too.") if re.search(_ORDER, text, re.I) else "Ask for one exact order: an amount, a date or an action."},
         {"label": "Short answers", "score": 9 if 8 <= average <= 60 else 6 if average <= 100 else 3, "note": f"About {average:.0f} words per answer." + (" Try to keep it under 60." if average > 60 else " Add a little more detail." if average < 8 else " That is a good length.")},
         {"label": "Calm tone", "score": 3 if re.search(_HEAT, text, re.I) else 9, "note": "Avoid insults. Let the facts speak." if re.search(_HEAT, text, re.I) else "You stayed respectful."}]
+    if kind == "accused":  # never teach an accused person that they must give dates and proof
+        rights = bool(re.search(_SILENT + r"|lawyer|advocate|legal aid|वकील|कानूनी सहायता|উকিল|আইনি সহায়তা", text, re.I))
+        marks = [{"label": "Your rights", "score": 9 if rights else 5, "note": "You used your right to stay silent or to have an advocate." if rights else "You may stay silent, and you may ask for your advocate before you answer."},
+                 *[m for m in marks if m["label"] in ("Calm tone", "Short answers") and (m["label"] != "Short answers" or average > 60)]]
     if repeats:
         # The same words again do not answer a new question, so they cannot earn a good score.
         marks.insert(0, {"label": "Answered each question", "score": max(1, 9 - 8 * repeats // max(1, len(answers) - 1)), "note": f"You gave the same answer {repeats + 1} times. Listen to each question and answer that one."})

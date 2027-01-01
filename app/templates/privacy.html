@@ -15,7 +15,7 @@
   <h2>Who else handles data</h2>
   <ul>
     {% if settings.openrouter_api_key %}<li><strong>AI services (through OpenRouter):</strong> your story and document text, after phone numbers, emails, Aadhaar, PAN, card and account numbers are removed. Names and other details in your text are not removed. Pictures are sent only when you tick the box that allows it. Nothing from the private safe space is ever sent.</li>{% else %}<li><strong>AI services:</strong> switched off on this site.</li>{% endif %}
-    {% if settings.sarvam_api_key %}<li><strong>Voice (Sarvam AI):</strong> recordings, when you press the microphone, and text read aloud to you.</li>{% else %}<li><strong>Voice:</strong> uses your browser. Some browsers, such as Chrome, send the sound to their maker to turn it into text.</li>{% endif %}
+    {% if settings.sarvam_api_key %}<li><strong>Voice (Sarvam AI):</strong> recordings, when you press the microphone or turn on hands-free in the Court Simulator, and text read aloud to you.</li>{% else %}<li><strong>Voice:</strong> uses your browser. Some browsers, such as Chrome, send the sound to their maker to turn it into text.</li>{% endif %}
     {% if settings.email_enabled %}<li><strong>Email (SendGrid):</strong> your address, for reminders, password resets and SOS alerts.</li>{% endif %}
     <li><strong>People you choose:</strong> trusted persons with your link, advocates who accept your request, and people in Saath where you both agreed.</li>
     {% if settings.saath_enabled %}<li><strong>Others who match you in Saath:</strong> before you agree, they see only a number such as “Person 2”, which detail matched, whether you added proof and confirmed your email, and any messages you write.</li>{% endif %}
