@@ -162,3 +162,40 @@ def test_ai_quotes_must_exist_in_contract(monkeypatch):
     monkeypatch.setattr(ai, "ask_json", lambda *a, **k: {"summary": "ok", "risks": [{"quote": "the tenant must paint the roof every single week", "title": "Fake"}, {"quote": "Tenant shall repaint the flat every six months", "title": "Repaint", "severity": 9}]})
     r = lens.analyse("Rent agreement with landlord. The Tenant shall repaint the flat every six months at own cost. " * 2)
     assert [f["title"] for f in r["findings"] if f["source"] == "ai"] == ["Repaint"]
+
+
+def test_every_place_has_a_courtroom():
+    """Each state has a look, each look is drawn, and each city offered on the page is known."""
+    import re
+    from pathlib import Path
+
+    from app.services import court
+    from app.services.kb import STATES
+    js = Path("app/static/js")
+    drawn = set(re.findall(r"^  (\w+): \{ about", (js / "court3d/looks.js").read_text(), re.M))
+    assert set(court.LOOKS) | {"general"} == drawn
+    assert {s for states in court.LOOKS.values() for s in states} <= set(STATES)
+    assert court.place("Shimla")["look"] == "hills" and court.place("  noida ")["look"] == "delhi" and court.place("")["look"] == "general"
+    offered = re.findall(r'"([^"]+)"', re.search(r"const CITIES = \[(.*?)\]", (js / "court.js").read_text()).group(1))
+    assert len(offered) > 40 and not [c for c in offered if not court.place(c)["state"]]
+    kinds = set(re.findall(r'\["(\w+)", "', re.search(r"const KINDS = \[(.*?)\];", (js / "court.js").read_text()).group(1)))
+    assert kinds == set(court.TYPES)
+    vendor = (js.parent / "vendor/three.js").read_text()
+    used = {n for f in (js / "court3d").glob("*.js") for n in re.findall(r"\bT\.([A-Z]\w+)", f.read_text())}
+    exported = vendor[vendor.rindex("export{"):]
+    assert not [n for n in used if not re.search(rf"\b{n}\b", exported)]
+
+
+@pytest.mark.parametrize("kind,who,language,answers,part", [
+    ("money", "judge", "en", ["You are a liar"], "respect"), ("money", "lawyer", "en", ["I do not remember the day"], "do not remember"), ("accused", "lawyer", "en", ["I want to stay silent"], "your right"),
+    ("money", "judge", "en", ["He took my money away.", "he took my money away"], "already"), ("money", "judge", "hi", ["मैंने 5 मई 2026 को पैसे दिए"], "5 May 2026"), ("money", "judge", "bn", ["আমার কাছে রসিদ আছে স্যার"], "প্রমাণ"),
+    ("money", "lawyer", "en", ["Yes"], "short"), ("sensitive", "lawyer", "en", ["Yes"], "All right"), ("money", "judge", "en", ["He said he would come back to me"], "All right")])
+def test_court_reaction(kind, who, language, answers, part):
+    from app.services import court
+    assert part in court.reaction(kind, who, language, answers)
+
+
+def test_accused_is_not_marked_down_for_silence():
+    from app.services import court
+    result = court.feedback("accused", "en", "", [{"who": "judge", "text": "Where were you?"}, {"who": "you", "text": "I want to stay silent and ask for my advocate."}])
+    assert result["overall"] >= 80 and not {"Clear dates", "Evidence"} & {m["label"] for m in result["marks"]}

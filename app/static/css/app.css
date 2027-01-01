@@ -154,3 +154,22 @@ dialog { border: 0; border-radius: 18px; padding: 0; width: min(540px, calc(100v
 @keyframes breathe { 50% { opacity: .35; } } @keyframes pop { from { transform: scale(.97); opacity: .4; } } @keyframes arrive { from { transform: translateX(90px) scale(.3); opacity: 0; } }
 .chat.scroll { max-height: 380px; overflow-y: auto; } .bubble .when { opacity: .7; margin-top: .2rem; }
 .saath-band { background: var(--navy); color: #dfe6ee; } .saath-band .wrap { align-items: center; gap: 2rem; } .saath-band h2 { color: #fff; font-size: clamp(1.5rem, 3.4vw, 2.1rem); } .saath-band .match { background: var(--navy-2); } .saath-band .match h3 { color: #fff; font-size: 1.4rem; margin: 0 0 .2rem; } .saath-band .match .faces span { border-color: var(--navy-2); }
+
+/* Court Simulator in 3D */
+.theatre { display: grid; gap: 1rem; } .screen { position: relative; border-radius: 18px; overflow: hidden; background: #120d0a; }
+.court3d { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: max(300px, calc(100vh - 340px)); background: #120d0a; } .court3d canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; } .court3d canvas:active { cursor: grabbing; }
+.court3d.waiting { border-radius: 18px; display: grid; place-items: center; color: #d9cfbd; } .court3d.waiting p { animation: breathe 1.8s ease-in-out infinite; }
+.fade { position: absolute; inset: 0; background: #0b0806; opacity: 0; transition: opacity .4s; pointer-events: none; } .fade.on { opacity: 1; }
+.theatre .subtitle { position: absolute; left: 50%; bottom: 1.1rem; transform: translateX(-50%); width: max-content; max-width: min(820px, 92%); padding: .7rem 1.1rem; border-radius: 12px; background: rgb(11 8 6 / .8); color: #fff; font-size: 1.12rem; line-height: 1.5; text-align: center; } .theatre .subtitle b { display: block; font-size: .85rem; color: var(--gold-bright); }
+.theatre .subtitle[hidden] { display: none; }
+.theatre.flat .subtitle { position: static; transform: none; width: auto; max-width: none; border-radius: 0; }
+.screen .title { position: absolute; left: 1.6rem; bottom: 1.4rem; display: grid; color: #fff; opacity: 0; transform: translateY(8px); transition: opacity .7s .3s, transform .7s .3s; text-shadow: 0 2px 14px rgb(0 0 0 / .75); pointer-events: none; } .screen .title.on { opacity: 1; transform: none; } .title strong { font: 800 clamp(1.8rem, 5vw, 3.2rem)/1.1 var(--head); } .title span { font-size: 1.1rem; }
+.screen .skip-film { position: absolute; right: 1rem; bottom: 1rem; background: rgb(11 8 6 / .7); color: #fff; border-color: rgb(255 255 255 / .45); }
+.answer { padding: 1rem; } .answer textarea { min-height: 64px; }
+.theatre:fullscreen { background: #120d0a; gap: 0; grid-template-rows: 1fr auto; } .theatre:fullscreen .screen { border-radius: 0; min-height: 0; } .theatre:fullscreen .court3d { height: 100%; max-height: none; aspect-ratio: auto; } .theatre:fullscreen .answer { border-radius: 0; }
+@media (max-width: 720px) { .court3d { aspect-ratio: 1 / 1; } .theatre .subtitle { position: relative; left: auto; bottom: auto; transform: none; width: auto; max-width: none; border-radius: 0; font-size: 1.05rem; text-align: left; } .screen .title { left: 1rem; bottom: 4rem; } .theatre .answer { padding: .8rem; } }
+@media (prefers-reduced-motion: reduce) { .fade, .screen .title { transition: none; } }
+.theatre .breathe ~ .subtitle, .theatre .subtitle:has(~ .breathe) { z-index: 3; }
+.breathe { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: .8rem; background: rgb(11 8 6 / .62); color: #fff; } .breathe i { width: 110px; height: 110px; border-radius: 50%; background: rgb(109 190 180 / .55); border: 3px solid #bfe6e0; transform: scale(.55); transition: transform 6s ease-in-out; } .breathe i.in { transform: scale(1.15); transition-duration: 4s; } .breathe strong { font-size: 1.25rem; min-height: 1.6em; }
+@media (min-width: 721px) { .breathe { padding-bottom: 6rem; } }
+@media (prefers-reduced-motion: reduce) { .breathe i { transition: none; transform: none; } }

@@ -15,7 +15,7 @@ It gives legal information, not legal advice.
 | **Evidence** | Encrypted uploads, text reading for photos and scans, SHA-256 fingerprints, ClaimCheck (which claims have proof), conflicts between files, provenance certificate |
 | **Papers** | Demand notice, consumer complaint, police complaint, bank letter, RTI, electronic evidence certificate and more, as editable drafts and PDFs, plus one complete case file |
 | **Dates** | Time limits worked out from the facts, reminders by email, calendar export, documents and warranties |
-| **Tools** | ScamShield, LegalLens (contract check), Is it worth it? (cost and recovery), Court Simulator with voice, Provenance Pack, government portals |
+| **Tools** | ScamShield, LegalLens (contract check), Is it worth it? (cost and recovery), Court Simulator with voice, in a 3D courtroom that changes with the case and the city, with a tour, hands-free talking and a pause for breathing, Provenance Pack, government portals |
 | **People** | Share a case with a trusted person, directory of advocates with checked enrolment, SOS alerts |
 | **Private safe space** | A vault for people facing abuse, at `/daily`. It looks like an everyday page and opens with a code and PIN |
 
@@ -76,7 +76,7 @@ app/
   services/      the thinking: kb.py is the legal guide, insights.py applies it,
                  documents.py and pdf.py make papers, saath.py matches people, scam.py, lens.py, roi.py,
                  court.py, reminders.py, ai.py (optional AI, redacts first)
-  templates/     page shells            static/   styles, scripts, images
+  templates/     page shells            static/   styles, scripts, images; js/court3d/ draws the 3D courtroom
 tests/           API, legal logic and page tests
 docs/            pitch decks and concept papers
 ```
@@ -91,4 +91,4 @@ To test against Postgres, set `TEST_DATABASE_URL` to an **empty scratch database
 
 ## Licences
 
-Icons: [Lucide](https://lucide.dev) (ISC). Fonts: Inter, Plus Jakarta Sans, Noto Sans (SIL Open Font License).
+3D drawing: [three.js](https://threejs.org) (MIT), a cut-down copy in `app/static/vendor/`. Icons: [Lucide](https://lucide.dev) (ISC). Fonts: Inter, Plus Jakarta Sans, Noto Sans (SIL Open Font License).

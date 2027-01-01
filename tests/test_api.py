@@ -264,6 +264,28 @@ def test_court_session(client, case):
     assert parrot["overall"] < 50 and "same answer" in parrot["improve"][0]
 
 
+def _open(client, **body):
+    r = client.post("/api/court/sessions", json={"summary": "My phone was snatched near the market on 5 May 2026.", **body})
+    assert r.status_code == 201, r.text
+    return r.json()
+
+
+def test_court_changes_with_case_and_city(client, case):
+    for kind, room, lawyer in (("consumer", "consumer", None), ("criminal", "criminal", "Defence lawyer"), ("accused", "criminal", "Public Prosecutor"), ("employment", "labour", None), ("sensitive", "closed", None), ("cheque", "criminal", None)):
+        s = _open(client, kind=kind, city="Kolkata")
+        assert s["room"] == room and s["place"] == {"city": "Kolkata", "state": "West Bengal", "look": "calcutta"}, kind
+        assert lawyer is None or s["lawyer"] == lawyer
+        assert all("city" not in t for t in s["turns"])
+        assert client.get(f"/api/court/sessions/{s['id']}").json()["place"]["look"] == "calcutta"  # kept after leaving
+    assert "advocate" in _open(client, kind="accused")["note"]
+    assert _open(client, kind="criminal", city="Smallville <b>")["place"]["look"] == "general"
+    assert _open(client, kind="criminal", language="hi")["turns"][0]["text"] != _open(client, kind="criminal")["turns"][0]["text"]
+    mine = _open(client, case_id=case["id"], kind="")
+    assert mine["kind"] == "tenancy" and mine["room"] == "civil"
+    assert _open(client, case_id=case["id"], kind="", city="Jaipur")["place"]["look"] == "rajput"
+    assert client.post("/api/court/sessions", json={"summary": "A long enough summary of it.", "kind": "moon"}).status_code == 422
+
+
 def test_advocate_flow(client, make_client, case):
     lawyer, admin = make_client(), make_client()
     register(lawyer, "adv@example.com", name="Adv Mehta")
@@ -425,3 +447,23 @@ def test_visitor_address_comes_only_from_a_trusted_header(monkeypatch):
     for name in ("x-real-ip", "x-forwarded-for"):
         monkeypatch.setattr(get_settings(), "client_ip_header", name)
         assert client_ip(request) == "203.0.113.9"
+
+
+def test_nyaya_helps_from_the_first_question(client):
+    for language in ("en", "hi", "bn"):
+        for kind in ("consumer", "accused"):
+            assert _open(client, kind=kind, language=language)["turns"][0]["tip"]
+
+
+def test_court_reacts_and_remembers_how_nervous(client):
+    s = _open(client, kind="consumer", nervous=5)
+    assert s["nervous"] == {"before": 5, "after": None} and "nervous" not in s["turns"][0]
+    url = f"/api/court/sessions/{s['id']}"
+    say = lambda text: client.post(f"{url}/answer", json={"text": text}).json()["turns"][-1]["text"]  # noqa: E731
+    assert "5 May 2026" in say("I bought it on 5 May 2026 from the shop.")
+    assert "₹32,000" in say("I paid Rs 32,000 in cash that day.")
+    assert client.post(f"{url}/nervous", json={"level": 2}).status_code == 409  # only after the hearing
+    client.post(f"{url}/feedback")
+    assert client.post(f"{url}/nervous", json={"level": 9}).status_code == 422
+    assert client.post(f"{url}/nervous", json={"level": 2}).json()["nervous"] == {"before": 5, "after": 2}
+    assert client.get(url).json()["feedback"]["overall"] is not None

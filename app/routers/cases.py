@@ -51,7 +51,7 @@ def summary_view(db: Session, case: Case) -> dict:
             "summary": case.facts.get("summary") or case.story[:160], "respondent": case.facts.get("respondent"), "amount": case.facts.get("amount"),
             "readiness": ready["percent"], "steps_done": done, "steps_total": len(case.steps), "next_deadline": deadline_view(upcoming) if upcoming else None,
             "next_action": insights.next_action(case, case.facts, check, dates), "updated_at": case.updated_at.isoformat() + "Z", "created_at": case.created_at.isoformat() + "Z",
-            "quiet_days": (now() - case.updated_at).days, "saath_ok": get_settings().saath_enabled and saath.allowed(case)}
+            "quiet_days": (now() - case.updated_at).days, "city": case.facts.get("city") or case.facts.get("state") or "", "saath_ok": get_settings().saath_enabled and saath.allowed(case)}
 
 
 def full_view(db: Session, access: CaseAccess, preference: str = "balanced") -> dict:
