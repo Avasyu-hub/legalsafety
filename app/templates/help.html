@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="wrap narrow page">
+  <div class="page-head"><h1>Help</h1><p>Short answers to common questions.</p></div>
+  {% for q, a in (
+    ("Do I need an account?", "No. You can start as a guest, and your work stays in this browser for 90 days. Create a free account to open it on another phone, get email reminders and have more storage."),
+    ("Is this legal advice?", "No. JurisPath gives legal information and prepares drafts. It does not replace an advocate, and using it does not make anyone your lawyer. When a matter is risky or complex, the case page tells you to speak to one."),
+    ("Is it free?", "Yes. Government fees, postage and any advocate you hire are separate. You may qualify for a free legal aid advocate: call 15100."),
+    ("How do you work out my rights and routes?", "A written legal guide for India, matched to the facts you confirm. Every right names its law. If AI is switched on, it helps read your story and documents, but rights, routes and deadlines always come from the guide."),
+    ("What if the facts are wrong?", "Open the Facts tab and correct them. Your rights, routes and dates update at once."),
+    ("Can my family see my case?", "Only if you share it. In the Share tab, create a link for one person, choose whether they can only view or also add evidence, and set when it ends. You can cancel it at any time."),
+    ("What is Saath?", "It finds other people who reported the same phone number, UPI ID or GST number as you. You first see only how many. Names, contacts and proof open only between two people who both agree. Then you can prepare one joint paper."),
+    ("Can the person I complain about find me through Saath?", "They could join and pretend to be a victim. They would see that someone reported the same detail, but not your name, city, amount or story. Ask questions in messages before you agree to share, and report anyone who seems false. If even a hint could put you in danger, do not use Saath."),
+    ("What does the evidence fingerprint do?", "Each file gets a SHA-256 value when you add it. If anyone changes the file, the value no longer matches. It shows that the file is unchanged; it does not prove who made it. Always keep the original phone and file."),
+    ("Does the SOS button call the police?", "No. It cannot. It helps you call 112 and alerts the people you saved, with your location. The screen tells you what was sent and what was not."),
+    ("What is the private safe space?", "A vault for people facing abuse. The page looks like weather, recipes, cricket or a shopping list. To open the vault, tap “My saved pages” at the very bottom. It has no name or email, only a code and a PIN. We cannot open it or reset the PIN, so keep both somewhere safe. Esc or the page title hides it at once."),
+  ) %}
+  <details><summary>{{ q }}</summary><p>{{ a }}</p></details>
+  {% endfor %}
+  {% if settings.support_email %}<p class="mt">Something else? Write to <a href="mailto:{{ settings.support_email }}">{{ settings.support_email }}</a>.</p>{% endif %}
+</div>
+{% endblock %}

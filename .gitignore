@@ -1,20 +1,21 @@
+# Local data and secrets: never commit these
 .env
-backend/.env
+.env.*
+!.env.example
+var/
+*.db
+*.db-*
+*.log
 
-# Python tooling
+# Python
 __pycache__/
 *.py[cod]
-*.db
-.pytest_cache/
 .venv/
-backend/venv/
-backend/__pycache__/
-backend/utils/__pycache__/
-survivor/secure_storage/
-evidence_uploads/
-sent_case_files/
-server.log
-server_err.log
-audio_cache/
-nyaya360.db
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Editors and OS
 .vscode/
+.idea/
+.DS_Store

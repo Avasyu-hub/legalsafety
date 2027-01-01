@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ title }}{% if "JurisPath" not in title %} | JurisPath{% endif %}</title>
+  {% if about %}<meta name="description" content="{{ about }}">{% endif %}
+  <meta name="theme-color" content="#0f1c2c">
+  <meta property="og:title" content="{{ title }}">
+  {% if about %}<meta property="og:description" content="{{ about }}">{% endif %}
+  <meta property="og:image" content="{{ settings.app_url.rstrip('/') }}/static/img/intro-poster.jpg">
+  <link rel="icon" href="/static/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/static/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/app.css">
+  <script type="module" src="/static/js/site.js"></script>
+  {% if script is defined %}<script type="module" src="/static/js/{{ script }}.js"></script>{% endif %}
+  {% block script %}{% endblock %}
+</head>
+<body data-page="{{ page }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/static/img/logo.png" alt="" width="38" height="38">JurisPath</a>
+    <button id="menu" class="btn line sm menu-btn" type="button" aria-expanded="false" aria-controls="nav">{{ icon("menu") }}Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      {% for path, label, name in (("/cases", "My cases", "cases"), ("/tools", "Tools", "tools"), ("/memory", "Dates", "memory"), ("/advocates", "Advocates", "advocates"), ("/help", "Help", "help")) %}
+      <a href="{{ path }}"{% if page == name %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+      <a href="/login" id="account-link"{% if page in ("login", "account") %} aria-current="page"{% endif %}>Sign in</a>
+      <a class="btn sm" href="/start">Start a case</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+<noscript><div class="wrap page"><div class="note amber">JurisPath needs JavaScript. In an emergency call 112. For free legal aid call 15100.</div></div></noscript>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><img src="/static/img/logo.png" alt="" width="38" height="38">JurisPath</a>
+        <p>Beyond answers. Towards resolution.</p>
+        <p><strong>Emergency:</strong> <a href="tel:112">112</a> &nbsp; <strong>Women:</strong> <a href="tel:181">181</a> &nbsp; <strong>Cyber fraud:</strong> <a href="tel:1930">1930</a> &nbsp; <strong>Free legal aid:</strong> <a href="tel:15100">15100</a></p>
+      </div>
+      <div><h4>Your case</h4><ul><li><a href="/start">Start a case</a></li><li><a href="/cases">My cases</a></li>{% if settings.saath_enabled %}<li><a href="/saath">Saath: find others</a></li>{% endif %}<li><a href="/memory">Documents and dates</a></li><li><a href="/advocates">Find an advocate</a></li></ul></div>
+      <div><h4>Tools</h4><ul><li><a href="/legallens">LegalLens</a></li><li><a href="/scamshield">ScamShield</a></li><li><a href="/court">Court Simulator</a></li><li><a href="/roi">Is it worth it?</a></li><li><a href="/portals">Government portals</a></li><li><a href="/daily">Weather and daily news</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="/help">Help</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/advocate/desk">For advocates</a></li></ul></div>
+    </div>
+    <p class="legal">JurisPath gives legal information, not legal advice, and is not a law firm. Laws and forms change and differ by state. Our guide was last reviewed in {{ reviewed_on }}. Speak to an advocate before you file or sign anything important.</p>
+  </div>
+</footer>
+</body>
+</html>

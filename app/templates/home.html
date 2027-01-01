@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% set script = "home" %}
+{% block main %}
+<section class="hero">
+  <div class="wrap grid">
+    <div class="stack">
+      <h1>Something went wrong. Find out what to do next.</h1>
+      <p class="lead">Tell us in your own words. You get your rights, the right place to go in India, the papers to send, and the dates you must not miss.</p>
+      <div id="intake"><div class="loading"></div></div>
+    </div>
+    <div class="film"><video id="film" src="/static/video/intro.mp4" poster="/static/img/intro-poster.jpg" muted playsinline preload="metadata" aria-label="JurisPath: a statue of justice appears beside the words Beyond Answers, Towards Resolution"></video></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>What happens after you tell us</h2><p>No account needed to start. Your story is encrypted, and you can delete it at any time.</p></div>
+    <ol class="flow">
+      <li><h3>We find the facts</h3><p>Who, when, how much and where. You check them and fix anything we got wrong.</p></li>
+      <li><h3>You see your rights</h3><p>What clearly applies, what depends on more facts, and what may limit you, with the law named.</p></li>
+      <li><h3>You pick a route</h3><p>Helpline, portal, commission or court, compared by cost, time, effort and strength.</p></li>
+      <li><h3>You act, step by step</h3><p>Draft notices and complaints, collect proof, and get told before each deadline.</p></li>
+    </ol>
+  </div>
+</section>
+
+{% if settings.saath_enabled %}
+<section class="section saath-band">
+  <div class="wrap grid two">
+    <div><h2>Cheated for ₹20,000? You may not be the only one.</h2><p>Saath quietly checks if others have a problem with the same person or company. Names open only when you both agree. Then you act together.</p><p><a class="btn gold" href="/saath">See how Saath works</a></p></div>
+    <div class="match found"><div class="faces" aria-hidden="true"><span class="me">You</span><span>{{ icon("user") }}</span><span>{{ icon("user") }}</span></div><div class="grow"><h3>You are not alone</h3><p>What you see when others report the same phone number, UPI ID or GST number.</p></div></div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head"><h2>Common problems we help with</h2></div>
+    <div class="grid three">
+      {% for c in categories.values() %}
+      <a class="card flat" href="/start?about={{ c.key }}"><div class="tile"><span class="ico">{{ icon(c.icon) }}</span><div><h3>{{ c.label }}</h3><p>{{ c.blurb }}</p></div></div></a>
+      {% endfor %}
+      <a class="card flat" href="/legallens"><div class="tile"><span class="ico">{{ icon("file-search") }}</span><div><h3>A paper you are asked to sign</h3><p>Check a rent agreement, job offer or loan before you sign it.</p></div></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid side">
+    <div>
+      <div class="section-head"><h2>Tools you can use right now</h2><p>Each one works on its own, without starting a case.</p></div>
+      <div class="grid two">
+        {% for path, ico, name, text in (("/scamshield", "shield-alert", "ScamShield", "Check a message, link or screenshot before you pay."), ("/legallens", "file-search", "LegalLens", "Find the risky clauses before you sign."), ("/court", "gavel", "Court Simulator", "Practise answering a judge, in English, Hindi or Bengali."), ("/roi", "calculator", "Is it worth it?", "Compare the cost of each route with what you may recover.")) %}
+        <a class="card" href="{{ path }}"><div class="tile"><span class="ico navy">{{ icon(ico) }}</span><div><h3>{{ name }}</h3><p>{{ text }}</p></div></div></a>
+        {% endfor %}
+      </div>
+      <p class="mt"><a href="/tools">See all tools</a></p>
+    </div>
+    <div class="card navy">
+      <h2>In danger or just been scammed?</h2>
+      <p>Do not fill in anything first. Call now.</p>
+      <div class="stack-s">
+        <a class="btn red wide" href="tel:112">{{ icon("phone") }}112 Emergency</a>
+        <a class="btn gold wide" href="tel:1930">{{ icon("phone") }}1930 Money lost online</a>
+        <a class="btn gold wide" href="tel:181">{{ icon("phone") }}181 Women's helpline</a>
+        <a class="btn gold wide" href="tel:15100">{{ icon("phone") }}15100 Free legal aid</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

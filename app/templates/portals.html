@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="wrap page">
+  <div class="page-head"><h1>Government portals and helplines</h1><p>Official channels only. Check the address before you log in: real government sites end in .gov.in or .nic.in. RBI uses rbi.org.in.</p></div>
+  <h2>Helplines</h2>
+  <div class="grid four mb">
+    {% for number, label in helplines %}
+    <a class="card flat" href="tel:{{ number }}"><span class="big-num">{{ number }}</span><p class="small muted mt">{{ label }}</p></a>
+    {% endfor %}
+  </div>
+  {% for key, heading in (("consumer", "Shopping and services"), ("cyber", "Online fraud and phone scams"), ("money", "Banks and payments"), ("work", "Work"), ("courts", "Courts and legal aid"), ("government", "Government offices"), ("safety", "Women's safety")) %}
+  <h2 class="mt">{{ heading }}</h2>
+  <div class="grid two">
+    {% for name, url, about_portal, group, note in portals if group == key %}
+    <div class="card"><h3>{{ name }}</h3><p>{{ about_portal }}</p><p class="small muted">{{ note }}</p><a class="btn line sm" href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ icon("external-link") }}{{ url.replace("https://", "") }}</a></div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  <div class="note mt">{{ icon("info") }}<div>JurisPath is not a government service. It cannot file on these portals for you, but it prepares the text and papers you need. <a href="/start">Start a case</a></div></div>
+</div>
+{% endblock %}
